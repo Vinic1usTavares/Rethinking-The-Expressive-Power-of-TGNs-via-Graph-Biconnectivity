@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .hypothesis/
+*.egg-info/
 data/
 results/raw/
 *.pt

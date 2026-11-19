@@ -89,13 +89,14 @@ def run_case(case):
         "expected": want,
         "obtained": got,
         "ok": got == want,
-        "runtime_ms": round(runtime, 3),
     }
-    return entry
+    return entry, runtime
 
 
 def main():
-    cases = [run_case(c) for c in CASES]
+    results = [run_case(c) for c in CASES]
+    cases = [entry for entry, _ in results]
+    timings = [runtime for _, runtime in results]
     out = {
         "schema": "tgbiconn.verify/1",
         "command": "python scripts/01_verify_examples.py",
@@ -109,8 +110,8 @@ def main():
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    for c in cases:
-        print(f"{c['case']:9} {'ok' if c['ok'] else 'FALHOU'}  {c['runtime_ms']:8.2f} ms")
+    for c, ms in zip(cases, timings):
+        print(f"{c['case']:9} {'ok' if c['ok'] else 'FALHOU'}  {ms:8.2f} ms")
     s = out["summary"]
     print(f"\n{s['passed']} ok, {s['failed']} falhas -> {target.relative_to(ROOT)}")
     return 0 if s["failed"] == 0 else 1

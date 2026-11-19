@@ -68,8 +68,7 @@
         "featured_transition_cuts": [],
         "trivial_event_cuts": []
       },
-      "ok": true,
-      "runtime_ms": 0.165
+      "ok": true
     },
     {
       "case": "R2",
@@ -143,8 +142,7 @@
           1
         ]
       },
-      "ok": true,
-      "runtime_ms": 0.05
+      "ok": true
     },
     {
       "case": "R3",
@@ -236,8 +234,7 @@
           3
         ]
       },
-      "ok": true,
-      "runtime_ms": 0.093
+      "ok": true
     },
     {
       "case": "R4",
@@ -433,8 +430,7 @@
           3
         ]
       },
-      "ok": true,
-      "runtime_ms": 0.115
+      "ok": true
     },
     {
       "case": "R5",
@@ -593,8 +589,7 @@
           4
         ]
       },
-      "ok": true,
-      "runtime_ms": 0.11
+      "ok": true
     },
     {
       "case": "R6",
@@ -698,8 +693,7 @@
           4
         ]
       },
-      "ok": true,
-      "runtime_ms": 0.126
+      "ok": true
     },
     {
       "case": "R7",
@@ -914,8 +908,7 @@
           4
         ]
       },
-      "ok": true,
-      "runtime_ms": 0.142
+      "ok": true
     },
     {
       "case": "R8a-W1",
@@ -1056,8 +1049,7 @@
           2
         ]
       },
-      "ok": true,
-      "runtime_ms": 0.083
+      "ok": true
     },
     {
       "case": "R8a-W2",
@@ -1161,8 +1153,7 @@
           4
         ]
       },
-      "ok": true,
-      "runtime_ms": 0.126
+      "ok": true
     },
     {
       "case": "R8b-W1",
@@ -1273,8 +1264,7 @@
           2
         ]
       },
-      "ok": true,
-      "runtime_ms": 0.089
+      "ok": true
     },
     {
       "case": "R8b-W2",
@@ -1464,8 +1454,7 @@
           4
         ]
       },
-      "ok": true,
-      "runtime_ms": 0.148
+      "ok": true
     },
     {
       "case": "R9",
@@ -1618,8 +1607,7 @@
           3
         ]
       },
-      "ok": true,
-      "runtime_ms": 0.094
+      "ok": true
     },
     {
       "case": "R10",
@@ -1699,8 +1687,7 @@
           2
         ]
       },
-      "ok": true,
-      "runtime_ms": 0.052
+      "ok": true
     }
   ],
   "summary": {
