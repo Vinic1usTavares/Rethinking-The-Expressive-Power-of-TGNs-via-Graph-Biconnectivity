@@ -1,0 +1,42 @@
+# Biconectividade temporal em TGNs
+
+Projeto de mestrado sobre gargalos temporais em Temporal Graph Networks. O
+objetivo do núcleo é definir cortes de ator, evento e transição em streams de
+eventos, provar o que se reduz ao caso estático e verificar os rótulos por
+código antes de qualquer arquitetura neural.
+
+Os planos estão em `plans/` e o memo formal em `docs/definitions.md`.
+
+## Estado
+
+O memo de definições está na versão 0.1. O oráculo de força bruta está
+implementado e os 13 casos de R1–R10 fecham contra os rótulos do memo
+(`results/metrics/examples_R1_R10.json`). O próximo passo é o DAG de eventos com
+dominadores. Nada de rede neural foi implementado.
+
+## Estrutura
+
+```
+tgbiconn/       biblioteca (stream, alcançabilidade, DAG de eventos, oráculo)
+tests/          testes e exemplos do memo
+scripts/        verificação e geração de resultados
+results/        métricas em JSON
+```
+
+## Como rodar
+
+```
+.\venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\venv\Scripts\python.exe -m pytest -q
+.\venv\Scripts\python.exe scripts\01_verify_examples.py
+```
+
+## Decisões recentes
+
+- **D14:** o núcleo roda em Python 3.14 usando só a stdlib. O ambiente 3.11/3.12
+  com PyTorch fica para quando a extensão neural começar.
+- **D15:** "corte trivial" é um atributo do par testemunha (fonte com um único
+  evento de partida ou alvo com um único evento de chegada), não do evento
+  isolado. O conjunto de cortes não muda; o rótulo é reportado à parte.
+- **D16:** o oráculo devolve o conjunto global de cortes (com uma testemunha por
+  corte) e uma consulta por par. Os exemplos do memo usam as duas leituras.

@@ -1,0 +1,313 @@
+# 04 — Dados e experimentos
+
+**Objetivo:** validar a teoria em três frentes: (i) detecção exata em dados
+sintéticos com gargalos plantados, (ii) ganho preditivo em benchmarks reais e
+(iii) viabilidade computacional em streaming. O plano separa o que tem ground
+truth do que é avaliação downstream.
+
+**Status:** proposta inicial. Nenhum dataset baixado; nenhum experimento rodado.
+
+---
+
+## 0. Princípios
+
+1. **Synthetic primeiro.** É onde o rótulo é exato e a hipótese pode ser testada
+   sem confundir expressividade com ruído de dados.
+2. **Real depois, com estratificação.** Em dados reais não há rótulo de corte;
+   a avaliação é predição de links, estratificada por “arestas tipo ponte”
+   computadas apenas com o passado.
+3. **Mesmo orçamento para todos os baselines.** Mesmos splits, mesma busca de
+   hiperparâmetros, mesmas seeds. Nada de “o baseline não foi tunado”.
+4. **Sem vazamento temporal.** Features de um evento usam apenas eventos
+   anteriores; o split é causal.
+5. **Múltiplas seeds e intervalos de confiança.** Reportar média, desvio e IC;
+   não escolher a melhor run.
+6. **Eficiência medida.** Tempo por evento, memória e speedup entram na tabela
+   principal.
+
+---
+
+## 1. Dados sintéticos
+
+### 1.1 Famílias
+
+| ID | Família | Construção | Rótulo positivo | Papel |
+|---|---|---|---|---|
+| S1 | `T-Hourglass` | Dois clusters densos ligados por uma única sequência de eventos/ator | Atores/eventos da ponte | Teste principal de corte de ator |
+| S2 | `T-Cycle` | Dois clusters ligados por duas rotas temporalmente independentes | Nenhum (controle negativo) | Par com S1 |
+| S3 | `T-Bowtie` | Dois subgrafos densos compartilhando um único ator | Ator compartilhado | Caso clássico de articulação |
+| S4 | `T-Chain` | Caminho temporal `s → a → b → … → w` | Todos os atores internos | Sanidade; caso trivial |
+| S5 | `T-Diamond` | Duas rotas `s → w`; uma bloqueada por `Δ` ou ordem temporal | Atores da rota única | Testa sensibilidade ao tempo |
+| S6 | `T-Regular` | Grafos regulares com/sem corte, adaptados da Fig. 2(c,d) de Zhang et al. | Plantado | Caso difícil, análogo ao estático |
+| S7 | `T-Edge` | Uma aresta/evento ponte entre dois subgrafos | Evento ponte | Tarefa de corte de evento |
+| S8 | `T-Random` | Erdős–Rényi/Barabási–Albert + timestamps Poisson + gargalo plantado | Plantado | Escala e variabilidade |
+| S9 | `T-Counterexample` | Pares do programa de impossibilidade (`01`, §6) | Corte em um, não no outro | Teste de expressividade |
+| S10 | `T-Noise` | S1–S8 com jitter de timestamp, eventos espúrios e eventos faltantes | Herdado | Robustez |
+
+### 1.2 Parâmetros
+
+- `n` atores (10–1.000), `m` eventos (50–100.000).
+- `Δ` (espera máxima): 0, 1, 10, ∞.
+- Janela `W`: fração do tempo total (10%, 50%, 100%).
+- Distribuição temporal: uniforme, Poisson, rajadas.
+- Multiplicidade da ponte: 1 evento, 1 ator com vários eventos, 2 atores.
+- Ruído: 0–20% de eventos espúrios; 0–20% de eventos removidos.
+- Balanceamento: ~50% positivos/negativos; estratificar por dificuldade.
+
+### 1.3 Ground truth
+
+- **Por construção:** as famílias plantadas sabem quais atores/eventos são a
+  ponte. Esse é o rótulo primário.
+- **Por remoção exata:** para grafos pequenos (`N ≤ 100`), remover cada
+  ator/evento e recomputar a alcançabilidade; comparar com o rótulo plantado.
+  Divergência = bug no gerador ou na definição.
+- **Por dominadores:** para cortes de evento, comparar com a árvore de
+  dominadores; para cortes de ator, usar a versão exata em grafos pequenos.
+- **Por certificado:** para cada positivo, guardar um par `(s,w)` que testemunha
+  o corte; isso permite auditar o rótulo e alimentar a interpretabilidade.
+
+### 1.4 Splits
+
+- **Graph-level:** separar grafos em treino/validação/teste (70/15/15), com
+  sementes fixas. O modelo precisa generalizar para grafos novos, não decorar
+  um grafo.
+- **Hard test:** subconjunto com `T-Regular`, `T-Counterexample`, ruído alto e
+  janelas curtas. É o conjunto que separa métodos.
+- **Easy test:** `T-Chain`, `T-Bowtie` sem ruído. Serve para sanidade, não para
+  reivindicar SOTA.
+- **Balanceamento:** garantir que cada família apareça em treino e teste; o
+  hard test pode ter distribuição diferente, documentada.
+
+### 1.5 Controles
+
+- **Shuffle de timestamps:** embaralhar os tempos destruindo a ordem; espera-se
+  queda grande. Se não cair, o modelo está usando só topologia.
+- **Features aleatórias:** substituir distância/dominância por ruído; espera-se
+  nenhum ganho.
+- **Só topologia estática:** grafo subjacente + degree/betweenness estático;
+  espera-se ficar abaixo do temporal.
+- **Oráculo:** features verdadeiras de dominância; teto superior.
+- **Sem ponte plantada:** controle negativo; o modelo não deve “achar” ponte
+  onde não há.
+
+### 1.6 Tamanho e custo
+
+- Fase piloto: 1.000 grafos pequenos (`N ≤ 100`) para validar o pipeline.
+- Fase principal: 10.000–100.000 grafos, variando família e dificuldade.
+- O treino é barato (grafos pequenos); o gargalo é a geração e o rótulo exato.
+  Paralelizar a geração; cachear em disco.
+
+---
+
+## 2. Dados reais
+
+### 2.1 Benchmarks de TGN
+
+| Dataset | Atores (ordem) | Eventos (ordem) | Uso | Observação |
+|---|---|---|---|---|
+| Wikipedia | ~10^4 | ~10^5 | Link prediction transductivo | Conferir números na fonte (Rossi et al.) |
+| Reddit | ~10^4 | ~10^5–10^6 | Link prediction transductivo | Maior; pode exigir subamostra no CPU |
+| MOOC | ~10^4 | ~10^5–10^6 | Link prediction | Atores e cursos |
+| LastFM | ~10^3 | ~10^6 | Link prediction | Muitos eventos por ator |
+
+**Fonte:** código/dados de Rossi et al. (2020), licenças acadêmicas. O plano não
+fixa números exatos porque eles devem ser lidos do manifesto baixado, não
+copiados de memória.
+
+### 2.2 SocioPatterns
+
+- Contatos face-a-face, ~10^2 atores e ~10^4 eventos, licença aberta.
+- Uso: estudo de caso interpretativo (E4). Comparar atores críticos com
+  temporal betweenness e com a literatura de epidemiologia de contatos.
+- Não é benchmark de link prediction; é análise qualitativa/estrutural.
+
+### 2.3 Opcionais
+
+- TGB (`tgbl-wiki`, `tgbl-review`): benchmarks mais recentes, se o tempo
+  permitir.
+- Bitcoin/email/DBLP: redes temporais com comunidades; úteis para
+  interpretabilidade.
+- Dados com ground truth de difusão (por exemplo, cascatas): permitem medir se
+  o gargalo previsto interrompe a propagação.
+
+### 2.4 Pré-processamento
+
+- Ordenar por tempo; remover duplicatas exatas; mapear atores para inteiros.
+- Construir o stream de treino/validação/teste por corte temporal 70/15/15.
+- Negativos: amostragem aleatória e “histórica” (pares que existiram no passado
+  mas não no futuro), reportar as duas.
+- Features de evento: quando disponíveis, usar; quando não, one-hot/temporal.
+- **Verificação de vazamento:** nenhum evento de validação/teste pode ter
+  timestamp menor que o último de treino; features de um evento não podem usar
+  eventos futuros.
+
+---
+
+## 3. Baselines
+
+| Baseline | Papel | Implementação |
+|---|---|---|
+| TGN (Rossi et al.) | MP-TGN de referência | PyTorch/PyG ou reimplementação |
+| TGAT (Xu et al.) | Atenção temporal local | Reimplementação/PyG |
+| PINT (Souza et al.) | Baseline mais expressivo | Reimplementar; validar contra o artigo |
+| TGN + earliest arrival | Isola distância temporal | TGN + feature |
+| PINT + earliest arrival | Isola distância sobre PINT | PINT + feature |
+| PINT + dominância | Isola dominância | PINT + feature |
+| Temporal GD-Attention | Proposta | `tgbiconn` |
+| Graphormer-GD estático | Lower bound estático | Zhang et al., em snapshot |
+| Random features | Controle negativo | Ruído |
+| Oracle features | Teto | Dominância verdadeira |
+
+**Regra de justiça:** todos os modelos recebem o mesmo orçamento de
+hiperparâmetros (número de trials), o mesmo split e as mesmas seeds. O tuning é
+feito em validação; o teste é tocado uma vez.
+
+---
+
+## 4. Experimentos
+
+### E1 — Detecção de gargalo em synthetic (probing task)
+
+- **Tarefa:** classificar atores/eventos como corte ou não, com uma cabeça de
+  classificação sobre embeddings.
+- **Métrica primária:** acurácia **graph-level exata** — um grafo só conta como
+  correto se todos os cortes forem identificados (protocolo de Zhang et al.,
+  Tabela 2).
+- **Métricas secundárias:** F1 de nó/evento, precisão, recall, AUROC.
+- **Hipótese:** TGN/TGAT/PINT ficam abaixo de 100%; Temporal GD-Attention se
+  aproxima do teto; o gap é maior no hard test.
+- **Aceite:** proposta ≥ 95% no hard; baselines ≤ 80%; diferença significativa
+  (IC 95% não sobreposto ou teste pareado).
+
+### E2 — Ablações
+
+- (a) Só earliest arrival vs. earliest arrival + dominância (paralelo a SPD-WL
+  vs. SPD+RD de Zhang et al.).
+- (b) Janela `W` e espera `Δ`.
+- (c) Conjunto de fontes: todas, ativas em `t0`, amostradas (`k`).
+- (d) Nível: evento vs. ator.
+- (e) Incremental vs. recomputação (tempo e memória).
+- (f) Funções de atenção `φ1, φ2`, número de cabeças/camadas.
+- (g) Features estáticas vs. temporais.
+- **Aceite:** remover dominância piora ≥ 10 pontos no hard; ambas as features
+  são necessárias; incremental é idêntico e ≥ 5× mais rápido.
+
+### E3 — Predição de links em benchmarks reais
+
+- **Protocolo:** para cada evento de teste `(u,v,t)`, prever `v` dado `u,t`;
+  negativos amostrados; AP e MRR (e ROC-AUC).
+- **Settings:** transductivo e indutivo (atores nunca vistos no treino).
+- **Estratificação por ponte:** calcular, usando apenas o passado, se o evento
+  ou o ator é um corte temporal no momento do teste; separar as métricas em
+  “ponte” e “não ponte”. É a análise que testa diretamente a hipótese.
+- **Aceite:** sem regressão global; ganho significativo na strata de pontes em
+  pelo menos um dataset; reportar todos os datasets, inclusive os negativos.
+
+### E4 — Estudo de caso interpretativo (SocioPatterns)
+
+- Comparar o top-k de atores críticos com temporal betweenness (Buß et al.) e
+  com papéis de intermediação conhecidos.
+- Métricas: overlação top-k, correlação de rankings, análise qualitativa de
+  casos.
+- **Aceite:** overlação acima do acaso (baseline: permutação); pelo menos um
+  caso interpretável documentado.
+
+### E5 — Eficiência e escala
+
+- Tempo por evento, memória, speedup do incremental, custo de features.
+- Comparar com PINT no mesmo hardware.
+- **Aceite:** overhead ≤ 2× PINT por evento; speedup ≥ 5× sobre recomputação;
+  memória `O(N+M)`.
+
+### E6 — Robustez
+
+- Jitter de timestamp (±ε), eventos espúrios, eventos faltantes, mudança de
+  janela.
+- Medir degradação de acurácia e de estabilidade dos cortes.
+- **Aceite:** degradação graciosa; documentar o ponto de ruptura.
+
+### E7 — Controles negativos e sanidade
+
+- Features aleatórias, dominância embaralhada, só topologia estática.
+- Verificar que o modelo não aprende atalhos (por exemplo, grau do ator).
+- **Aceite:** controles não superam a proposta; análise de importância de
+  features coerente.
+
+---
+
+## 5. Métricas e estatística
+
+- **Synthetic:** acurácia graph-level exata (primária), F1, AUROC.
+- **Real:** AP, MRR, ROC-AUC; por dataset e por strata.
+- **Eficiência:** eventos/s, segundos/época, memória de pico, speedup.
+- **Estatística:** ≥ 5 seeds; média ± desvio; IC 95% (bootstrap ou t); teste de
+  Wilcoxon pareado; correção de Holm–Bonferroni para múltiplas comparações;
+  tamanho de efeito (Cliff's delta ou Cohen's d).
+- **Não** reportar apenas a melhor seed; reportar todas as runs ou a distribuição.
+
+---
+
+## 6. Protocolo e fairness
+
+- Mesmos splits para todos os modelos.
+- Mesmo número de trials de hiperparâmetros; mesma política de early stopping.
+- Tuning em validação; teste intocado até o final.
+- Reportar variância entre seeds.
+- Documentar qualquer subamostra (por exemplo, Reddit no CPU).
+- Se um baseline não convergir, reportar e investigar; não descartar em
+  silêncio.
+
+---
+
+## 7. Artefatos
+
+```
+results/
+  metrics/
+    synthetic_e1.json
+    ablations_e2.json
+    real_e3.json
+    case_study_e4.json
+    efficiency_e5.json
+    robustness_e6.json
+  figures/
+    e1_accuracy_by_family.png
+    e2_ablation.png
+    e3_bridge_strata.png
+    e5_scaling.png
+configs/
+  synthetic/*.yaml
+  real/*.yaml
+  ablations/*.yaml
+```
+
+Cada JSON contém: config hash, seed, commit, hardware, métricas por família/
+dataset/strata, tempo, memória.
+
+---
+
+## 8. Critérios de aceite globais
+
+- [ ] E1: gap significativo no hard test; oráculo em 100%.
+- [ ] E2: dominância necessária; incremental idêntico e ≥ 5× mais rápido.
+- [ ] E3: sem regressão; ganho na strata de pontes em ≥ 1 dataset.
+- [ ] E4: overlação com betweenness acima do acaso; caso documentado.
+- [ ] E5: overhead ≤ 2× PINT; memória O(N+M).
+- [ ] E6: degradação graciosa documentada.
+- [ ] E7: controles negativos não vencem.
+- [ ] Todos os resultados reproduzíveis por um comando em CPU (exceto treinos
+      grandes, que podem exigir GPU em nuvem).
+
+---
+
+## 9. Riscos experimentais
+
+| ID | Risco | Plano B |
+|---|---|---|
+| X1 | Nenhum ganho em dados reais | Publicar teoria + synthetic + caso de estudo; analisar a negativa |
+| X2 | PINT difícil de reproduzir | Reimplementar com cuidado; comparar com números do artigo; se falhar, usar TGN/TGAT e declarar |
+| X3 | Dados reais grandes para o hardware | Subamostrar por tempo/atores; reportar; usar GPU em nuvem |
+| X4 | Labels sintéticos triviais | Aumentar dificuldade (regular graphs, ruído, janelas curtas); validar com oráculo |
+| X5 | Vazamento temporal | Teste automatizado de split; auditoria de features |
+| X6 | Variância alta entre seeds | Mais seeds; IC; análise de poder |
+| X7 | Custo de geração/rótulo | Paralelizar; cachear; gerar sob demanda |
