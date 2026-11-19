@@ -9,10 +9,10 @@ Os planos estão em `plans/` e o memo formal em `docs/definitions.md`.
 
 ## Estado
 
-O memo de definições está na versão 0.1. O oráculo de força bruta está
-implementado e os 13 casos de R1–R10 fecham contra os rótulos do memo
-(`results/metrics/examples_R1_R10.json`). O próximo passo é o DAG de eventos com
-dominadores. Nada de rede neural foi implementado.
+O memo de definições está na versão 0.1. O oráculo de força bruta e os dominadores
+no DAG de expansão $D_{ev}^s$ estão implementados, com 110 testes passando
+(incluindo a verificação de R1–R10, testes diferenciais e redução estática T1).
+Nada de rede neural foi implementado ainda.
 
 ## Estrutura
 

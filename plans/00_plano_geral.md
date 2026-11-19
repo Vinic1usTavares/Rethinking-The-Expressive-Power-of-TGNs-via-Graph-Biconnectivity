@@ -299,7 +299,7 @@ Detalhes, gatilhos e contingência em `07_riscos_e_cronograma.md`.
 - [x] Implementar o oráculo de alcançabilidade e remoção (Python puro).
 - [x] Rodar R1–R10 e comparar os rótulos com o memo
       (`results/metrics/examples_R1_R10.json`).
-- [ ] Implementar o DAG completo `D_ev^s` e os dominadores de uma fonte;
+- [x] Implementar o DAG completo `D_ev^s` e os dominadores de uma fonte;
       comparar cortes de evento/transição com o oráculo.
 - [ ] Implementar cortes de ator exatos e a aproximação conservadora.
 - [ ] Baixar Souza et al. (2022) e colocá-lo em `references/`, se a extensão de

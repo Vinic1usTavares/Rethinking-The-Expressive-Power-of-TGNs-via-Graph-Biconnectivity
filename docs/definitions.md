@@ -1032,7 +1032,9 @@ definição é uma decisão, não uma lacuna acidental.
 - [x] R1–R10 cobrindo exemplos e não-exemplos das três noções.
 - [x] R1–R10 verificados por código, com JSON e hash
       (`results/metrics/examples_R1_R10.json`, `scripts/01_verify_examples.py`).
-- [ ] Oráculo e versão por dominadores concordam em 100 grafos aleatórios.
+- [x] Oráculo e versão por dominadores concordam em grafos aleatórios
+      (`tests/test_dominators.py`).
+- [x] Redução T1 ao estático verificada contra networkx (`tests/test_biconnectivity.py`).
 - [x] $κ$ conferido por força bruta em R1 ($κ=2$) e R3 ($κ=1$); a versão por
       fluxo fica como auditoria redundante.
 - [x] Varredura de alcançabilidade corrigida para chegada mais tardia (§7.1) e
