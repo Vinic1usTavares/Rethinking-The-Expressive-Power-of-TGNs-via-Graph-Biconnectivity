@@ -1,0 +1,1710 @@
+{
+  "schema": "tgbiconn.verify/1",
+  "command": "python scripts/01_verify_examples.py",
+  "cases": [
+    {
+      "case": "R1",
+      "graph": {
+        "n_actors": 3,
+        "n_events": 4,
+        "hash": "sha256:5e7af00a78a23f284cf83eddf3e49bebb307dc766453fd5c456199ee51d5c612"
+      },
+      "window": [
+        0,
+        10
+      ],
+      "delta": "inf",
+      "tie_break": "id",
+      "labels": {
+        "actor_cuts": [
+          {
+            "actor": "a",
+            "witness": [
+              "s",
+              "w"
+            ]
+          }
+        ],
+        "event_cuts": [],
+        "transition_cuts": [],
+        "trivial": {
+          "event_cuts": []
+        }
+      },
+      "featured": {
+        "pair": [
+          "s",
+          "w"
+        ],
+        "actor_cuts": [
+          "a"
+        ],
+        "event_cuts": [],
+        "transition_cuts": []
+      },
+      "expected": {
+        "actor_cuts": [
+          "a"
+        ],
+        "event_cuts": [],
+        "transition_cuts": [],
+        "featured_actor_cuts": [
+          "a"
+        ],
+        "featured_event_cuts": [],
+        "featured_transition_cuts": [],
+        "trivial_event_cuts": []
+      },
+      "obtained": {
+        "actor_cuts": [
+          "a"
+        ],
+        "event_cuts": [],
+        "transition_cuts": [],
+        "featured_actor_cuts": [
+          "a"
+        ],
+        "featured_event_cuts": [],
+        "featured_transition_cuts": [],
+        "trivial_event_cuts": []
+      },
+      "ok": true,
+      "runtime_ms": 0.165
+    },
+    {
+      "case": "R2",
+      "graph": {
+        "n_actors": 3,
+        "n_events": 1,
+        "hash": "sha256:4ff5c7817e753292dc3d599af638d63345badd0331698e9e294e72c22e89911c"
+      },
+      "window": [
+        0,
+        5
+      ],
+      "delta": "inf",
+      "tie_break": "id",
+      "labels": {
+        "actor_cuts": [],
+        "event_cuts": [
+          {
+            "event": 1,
+            "witness": [
+              "u",
+              "v"
+            ]
+          }
+        ],
+        "transition_cuts": [],
+        "trivial": {
+          "event_cuts": [
+            1
+          ]
+        }
+      },
+      "featured": {
+        "pair": [
+          "u",
+          "v"
+        ],
+        "actor_cuts": [],
+        "event_cuts": [
+          1
+        ],
+        "transition_cuts": []
+      },
+      "expected": {
+        "actor_cuts": [],
+        "event_cuts": [
+          1
+        ],
+        "transition_cuts": [],
+        "featured_actor_cuts": [],
+        "featured_event_cuts": [
+          1
+        ],
+        "featured_transition_cuts": [],
+        "trivial_event_cuts": [
+          1
+        ]
+      },
+      "obtained": {
+        "actor_cuts": [],
+        "event_cuts": [
+          1
+        ],
+        "transition_cuts": [],
+        "featured_actor_cuts": [],
+        "featured_event_cuts": [
+          1
+        ],
+        "featured_transition_cuts": [],
+        "trivial_event_cuts": [
+          1
+        ]
+      },
+      "ok": true,
+      "runtime_ms": 0.05
+    },
+    {
+      "case": "R3",
+      "graph": {
+        "n_actors": 3,
+        "n_events": 3,
+        "hash": "sha256:7fbd4cb47483be56d1eb05050f8af3a7e9bd47b02437d3cf204b228ba5e3a625"
+      },
+      "window": [
+        0,
+        5
+      ],
+      "delta": "inf",
+      "tie_break": "id",
+      "labels": {
+        "actor_cuts": [
+          {
+            "actor": "a",
+            "witness": [
+              "s",
+              "w"
+            ]
+          }
+        ],
+        "event_cuts": [
+          {
+            "event": 3,
+            "witness": [
+              "s",
+              "w"
+            ]
+          }
+        ],
+        "transition_cuts": [],
+        "trivial": {
+          "event_cuts": [
+            3
+          ]
+        }
+      },
+      "featured": {
+        "pair": [
+          "s",
+          "w"
+        ],
+        "actor_cuts": [
+          "a"
+        ],
+        "event_cuts": [
+          3
+        ],
+        "transition_cuts": []
+      },
+      "expected": {
+        "actor_cuts": [
+          "a"
+        ],
+        "event_cuts": [
+          3
+        ],
+        "transition_cuts": [],
+        "featured_actor_cuts": [
+          "a"
+        ],
+        "featured_event_cuts": [
+          3
+        ],
+        "featured_transition_cuts": [],
+        "trivial_event_cuts": [
+          3
+        ]
+      },
+      "obtained": {
+        "actor_cuts": [
+          "a"
+        ],
+        "event_cuts": [
+          3
+        ],
+        "transition_cuts": [],
+        "featured_actor_cuts": [
+          "a"
+        ],
+        "featured_event_cuts": [
+          3
+        ],
+        "featured_transition_cuts": [],
+        "trivial_event_cuts": [
+          3
+        ]
+      },
+      "ok": true,
+      "runtime_ms": 0.093
+    },
+    {
+      "case": "R4",
+      "graph": {
+        "n_actors": 4,
+        "n_events": 3,
+        "hash": "sha256:605500f52d92ac354f5453d9e25eedca9a8c3d73e809c3a962acae5829c4ea71"
+      },
+      "window": [
+        0,
+        5
+      ],
+      "delta": "inf",
+      "tie_break": "id",
+      "labels": {
+        "actor_cuts": [
+          {
+            "actor": "a",
+            "witness": [
+              "s",
+              "b"
+            ]
+          },
+          {
+            "actor": "b",
+            "witness": [
+              "s",
+              "w"
+            ]
+          }
+        ],
+        "event_cuts": [
+          {
+            "event": 1,
+            "witness": [
+              "s",
+              "a"
+            ]
+          },
+          {
+            "event": 2,
+            "witness": [
+              "s",
+              "b"
+            ]
+          },
+          {
+            "event": 3,
+            "witness": [
+              "s",
+              "w"
+            ]
+          }
+        ],
+        "transition_cuts": [
+          {
+            "tail_event": 1,
+            "head_event": 2,
+            "witness": [
+              "s",
+              "b"
+            ]
+          },
+          {
+            "tail_event": 2,
+            "head_event": 3,
+            "witness": [
+              "s",
+              "w"
+            ]
+          }
+        ],
+        "trivial": {
+          "event_cuts": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "featured": {
+        "pair": [
+          "s",
+          "w"
+        ],
+        "actor_cuts": [
+          "a",
+          "b"
+        ],
+        "event_cuts": [
+          1,
+          2,
+          3
+        ],
+        "transition_cuts": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "expected": {
+        "actor_cuts": [
+          "a",
+          "b"
+        ],
+        "event_cuts": [
+          1,
+          2,
+          3
+        ],
+        "transition_cuts": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "featured_actor_cuts": [
+          "a",
+          "b"
+        ],
+        "featured_event_cuts": [
+          1,
+          2,
+          3
+        ],
+        "featured_transition_cuts": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "trivial_event_cuts": [
+          1,
+          2,
+          3
+        ]
+      },
+      "obtained": {
+        "actor_cuts": [
+          "a",
+          "b"
+        ],
+        "event_cuts": [
+          1,
+          2,
+          3
+        ],
+        "transition_cuts": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "featured_actor_cuts": [
+          "a",
+          "b"
+        ],
+        "featured_event_cuts": [
+          1,
+          2,
+          3
+        ],
+        "featured_transition_cuts": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "trivial_event_cuts": [
+          1,
+          2,
+          3
+        ]
+      },
+      "ok": true,
+      "runtime_ms": 0.115
+    },
+    {
+      "case": "R5",
+      "graph": {
+        "n_actors": 4,
+        "n_events": 4,
+        "hash": "sha256:a876b7b4562db59d2713fb5346b7c9e9f12e8843e147afc7537376eaf53de443"
+      },
+      "window": [
+        0,
+        5
+      ],
+      "delta": "inf",
+      "tie_break": "id",
+      "labels": {
+        "actor_cuts": [
+          {
+            "actor": "a",
+            "witness": [
+              "s",
+              "w"
+            ]
+          }
+        ],
+        "event_cuts": [
+          {
+            "event": 1,
+            "witness": [
+              "s",
+              "w"
+            ]
+          },
+          {
+            "event": 2,
+            "witness": [
+              "s",
+              "w"
+            ]
+          },
+          {
+            "event": 3,
+            "witness": [
+              "s",
+              "b"
+            ]
+          },
+          {
+            "event": 4,
+            "witness": [
+              "b",
+              "w"
+            ]
+          }
+        ],
+        "transition_cuts": [
+          {
+            "tail_event": 1,
+            "head_event": 2,
+            "witness": [
+              "s",
+              "w"
+            ]
+          }
+        ],
+        "trivial": {
+          "event_cuts": [
+            3,
+            4
+          ]
+        }
+      },
+      "featured": {
+        "pair": [
+          "s",
+          "w"
+        ],
+        "actor_cuts": [
+          "a"
+        ],
+        "event_cuts": [
+          1,
+          2
+        ],
+        "transition_cuts": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "expected": {
+        "actor_cuts": [
+          "a"
+        ],
+        "event_cuts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "transition_cuts": [
+          [
+            1,
+            2
+          ]
+        ],
+        "featured_actor_cuts": [
+          "a"
+        ],
+        "featured_event_cuts": [
+          1,
+          2
+        ],
+        "featured_transition_cuts": [
+          [
+            1,
+            2
+          ]
+        ],
+        "trivial_event_cuts": [
+          3,
+          4
+        ]
+      },
+      "obtained": {
+        "actor_cuts": [
+          "a"
+        ],
+        "event_cuts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "transition_cuts": [
+          [
+            1,
+            2
+          ]
+        ],
+        "featured_actor_cuts": [
+          "a"
+        ],
+        "featured_event_cuts": [
+          1,
+          2
+        ],
+        "featured_transition_cuts": [
+          [
+            1,
+            2
+          ]
+        ],
+        "trivial_event_cuts": [
+          3,
+          4
+        ]
+      },
+      "ok": true,
+      "runtime_ms": 0.11
+    },
+    {
+      "case": "R6",
+      "graph": {
+        "n_actors": 4,
+        "n_events": 4,
+        "hash": "sha256:46f476699b750ed2b6d6af04e6d71505a77e640a478398549f19c430c8e29246"
+      },
+      "window": [
+        0,
+        5
+      ],
+      "delta": "inf",
+      "tie_break": "id",
+      "labels": {
+        "actor_cuts": [],
+        "event_cuts": [
+          {
+            "event": 1,
+            "witness": [
+              "s",
+              "a"
+            ]
+          },
+          {
+            "event": 2,
+            "witness": [
+              "a",
+              "w"
+            ]
+          },
+          {
+            "event": 3,
+            "witness": [
+              "s",
+              "b"
+            ]
+          },
+          {
+            "event": 4,
+            "witness": [
+              "b",
+              "w"
+            ]
+          }
+        ],
+        "transition_cuts": [],
+        "trivial": {
+          "event_cuts": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      },
+      "featured": {
+        "pair": [
+          "s",
+          "w"
+        ],
+        "actor_cuts": [],
+        "event_cuts": [],
+        "transition_cuts": []
+      },
+      "expected": {
+        "actor_cuts": [],
+        "event_cuts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "transition_cuts": [],
+        "featured_actor_cuts": [],
+        "featured_event_cuts": [],
+        "featured_transition_cuts": [],
+        "trivial_event_cuts": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "obtained": {
+        "actor_cuts": [],
+        "event_cuts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "transition_cuts": [],
+        "featured_actor_cuts": [],
+        "featured_event_cuts": [],
+        "featured_transition_cuts": [],
+        "trivial_event_cuts": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "ok": true,
+      "runtime_ms": 0.126
+    },
+    {
+      "case": "R7",
+      "graph": {
+        "n_actors": 4,
+        "n_events": 4,
+        "hash": "sha256:c9fc9da30f5dee34fd95dec407ec6b2348432bec049f7b63b8a4776212ba1bba"
+      },
+      "window": [
+        0,
+        6
+      ],
+      "delta": "inf",
+      "tie_break": "id",
+      "labels": {
+        "actor_cuts": [
+          {
+            "actor": "v",
+            "witness": [
+              "s",
+              "w"
+            ]
+          },
+          {
+            "actor": "w",
+            "witness": [
+              "s",
+              "y"
+            ]
+          },
+          {
+            "actor": "y",
+            "witness": [
+              "v",
+              "s"
+            ]
+          }
+        ],
+        "event_cuts": [
+          {
+            "event": 1,
+            "witness": [
+              "s",
+              "v"
+            ]
+          },
+          {
+            "event": 2,
+            "witness": [
+              "s",
+              "w"
+            ]
+          },
+          {
+            "event": 3,
+            "witness": [
+              "s",
+              "y"
+            ]
+          },
+          {
+            "event": 4,
+            "witness": [
+              "v",
+              "s"
+            ]
+          }
+        ],
+        "transition_cuts": [
+          {
+            "tail_event": 1,
+            "head_event": 2,
+            "witness": [
+              "s",
+              "w"
+            ]
+          },
+          {
+            "tail_event": 2,
+            "head_event": 3,
+            "witness": [
+              "s",
+              "y"
+            ]
+          },
+          {
+            "tail_event": 3,
+            "head_event": 4,
+            "witness": [
+              "v",
+              "s"
+            ]
+          }
+        ],
+        "trivial": {
+          "event_cuts": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      },
+      "featured": {
+        "pair": [
+          "s",
+          "w"
+        ],
+        "actor_cuts": [
+          "v"
+        ],
+        "event_cuts": [
+          1,
+          2
+        ],
+        "transition_cuts": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "expected": {
+        "actor_cuts": [
+          "v",
+          "w",
+          "y"
+        ],
+        "event_cuts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "transition_cuts": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "featured_actor_cuts": [
+          "v"
+        ],
+        "featured_event_cuts": [
+          1,
+          2
+        ],
+        "featured_transition_cuts": [
+          [
+            1,
+            2
+          ]
+        ],
+        "trivial_event_cuts": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "obtained": {
+        "actor_cuts": [
+          "v",
+          "w",
+          "y"
+        ],
+        "event_cuts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "transition_cuts": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "featured_actor_cuts": [
+          "v"
+        ],
+        "featured_event_cuts": [
+          1,
+          2
+        ],
+        "featured_transition_cuts": [
+          [
+            1,
+            2
+          ]
+        ],
+        "trivial_event_cuts": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "ok": true,
+      "runtime_ms": 0.142
+    },
+    {
+      "case": "R8a-W1",
+      "graph": {
+        "n_actors": 4,
+        "n_events": 2,
+        "hash": "sha256:cbc2c195564035c3d05df1ddc14d31d890c5a590b1d902db6242d28c9e68e903"
+      },
+      "window": [
+        0,
+        4
+      ],
+      "delta": "inf",
+      "tie_break": "id",
+      "labels": {
+        "actor_cuts": [
+          {
+            "actor": "a",
+            "witness": [
+              "s",
+              "w"
+            ]
+          }
+        ],
+        "event_cuts": [
+          {
+            "event": 1,
+            "witness": [
+              "s",
+              "a"
+            ]
+          },
+          {
+            "event": 2,
+            "witness": [
+              "s",
+              "w"
+            ]
+          }
+        ],
+        "transition_cuts": [
+          {
+            "tail_event": 1,
+            "head_event": 2,
+            "witness": [
+              "s",
+              "w"
+            ]
+          }
+        ],
+        "trivial": {
+          "event_cuts": [
+            1,
+            2
+          ]
+        }
+      },
+      "featured": {
+        "pair": [
+          "s",
+          "w"
+        ],
+        "actor_cuts": [
+          "a"
+        ],
+        "event_cuts": [
+          1,
+          2
+        ],
+        "transition_cuts": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "expected": {
+        "actor_cuts": [
+          "a"
+        ],
+        "event_cuts": [
+          1,
+          2
+        ],
+        "transition_cuts": [
+          [
+            1,
+            2
+          ]
+        ],
+        "featured_actor_cuts": [
+          "a"
+        ],
+        "featured_event_cuts": [
+          1,
+          2
+        ],
+        "featured_transition_cuts": [
+          [
+            1,
+            2
+          ]
+        ],
+        "trivial_event_cuts": [
+          1,
+          2
+        ]
+      },
+      "obtained": {
+        "actor_cuts": [
+          "a"
+        ],
+        "event_cuts": [
+          1,
+          2
+        ],
+        "transition_cuts": [
+          [
+            1,
+            2
+          ]
+        ],
+        "featured_actor_cuts": [
+          "a"
+        ],
+        "featured_event_cuts": [
+          1,
+          2
+        ],
+        "featured_transition_cuts": [
+          [
+            1,
+            2
+          ]
+        ],
+        "trivial_event_cuts": [
+          1,
+          2
+        ]
+      },
+      "ok": true,
+      "runtime_ms": 0.083
+    },
+    {
+      "case": "R8a-W2",
+      "graph": {
+        "n_actors": 4,
+        "n_events": 4,
+        "hash": "sha256:1da2765a2c285a5c8e3614cf8368dddca6b2ab03dda70bf761cf2a3f5569648b"
+      },
+      "window": [
+        0,
+        10
+      ],
+      "delta": "inf",
+      "tie_break": "id",
+      "labels": {
+        "actor_cuts": [],
+        "event_cuts": [
+          {
+            "event": 1,
+            "witness": [
+              "s",
+              "a"
+            ]
+          },
+          {
+            "event": 2,
+            "witness": [
+              "a",
+              "w"
+            ]
+          },
+          {
+            "event": 3,
+            "witness": [
+              "s",
+              "b"
+            ]
+          },
+          {
+            "event": 4,
+            "witness": [
+              "b",
+              "w"
+            ]
+          }
+        ],
+        "transition_cuts": [],
+        "trivial": {
+          "event_cuts": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      },
+      "featured": {
+        "pair": [
+          "s",
+          "w"
+        ],
+        "actor_cuts": [],
+        "event_cuts": [],
+        "transition_cuts": []
+      },
+      "expected": {
+        "actor_cuts": [],
+        "event_cuts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "transition_cuts": [],
+        "featured_actor_cuts": [],
+        "featured_event_cuts": [],
+        "featured_transition_cuts": [],
+        "trivial_event_cuts": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "obtained": {
+        "actor_cuts": [],
+        "event_cuts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "transition_cuts": [],
+        "featured_actor_cuts": [],
+        "featured_event_cuts": [],
+        "featured_transition_cuts": [],
+        "trivial_event_cuts": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "ok": true,
+      "runtime_ms": 0.126
+    },
+    {
+      "case": "R8b-W1",
+      "graph": {
+        "n_actors": 5,
+        "n_events": 2,
+        "hash": "sha256:45e06e4e04d54b3bbcadd70266f3b185172780684abe6ab1ee553190a776abc4"
+      },
+      "window": [
+        0,
+        4
+      ],
+      "delta": "inf",
+      "tie_break": "id",
+      "labels": {
+        "actor_cuts": [
+          {
+            "actor": "b",
+            "witness": [
+              "s",
+              "w"
+            ]
+          }
+        ],
+        "event_cuts": [
+          {
+            "event": 1,
+            "witness": [
+              "s",
+              "b"
+            ]
+          },
+          {
+            "event": 2,
+            "witness": [
+              "s",
+              "w"
+            ]
+          }
+        ],
+        "transition_cuts": [
+          {
+            "tail_event": 1,
+            "head_event": 2,
+            "witness": [
+              "s",
+              "w"
+            ]
+          }
+        ],
+        "trivial": {
+          "event_cuts": [
+            1,
+            2
+          ]
+        }
+      },
+      "featured": {
+        "pair": [
+          "s",
+          "x"
+        ],
+        "actor_cuts": [],
+        "event_cuts": [],
+        "transition_cuts": []
+      },
+      "expected": {
+        "actor_cuts": [
+          "b"
+        ],
+        "event_cuts": [
+          1,
+          2
+        ],
+        "transition_cuts": [
+          [
+            1,
+            2
+          ]
+        ],
+        "featured_actor_cuts": [],
+        "featured_event_cuts": [],
+        "featured_transition_cuts": [],
+        "trivial_event_cuts": [
+          1,
+          2
+        ]
+      },
+      "obtained": {
+        "actor_cuts": [
+          "b"
+        ],
+        "event_cuts": [
+          1,
+          2
+        ],
+        "transition_cuts": [
+          [
+            1,
+            2
+          ]
+        ],
+        "featured_actor_cuts": [],
+        "featured_event_cuts": [],
+        "featured_transition_cuts": [],
+        "trivial_event_cuts": [
+          1,
+          2
+        ]
+      },
+      "ok": true,
+      "runtime_ms": 0.089
+    },
+    {
+      "case": "R8b-W2",
+      "graph": {
+        "n_actors": 5,
+        "n_events": 4,
+        "hash": "sha256:f5edf7a96f24f542e3d4743f4a15e2575da1208b1e5be08b179123e1a8e3c8d3"
+      },
+      "window": [
+        0,
+        10
+      ],
+      "delta": "inf",
+      "tie_break": "id",
+      "labels": {
+        "actor_cuts": [
+          {
+            "actor": "a",
+            "witness": [
+              "s",
+              "x"
+            ]
+          },
+          {
+            "actor": "b",
+            "witness": [
+              "s",
+              "w"
+            ]
+          }
+        ],
+        "event_cuts": [
+          {
+            "event": 1,
+            "witness": [
+              "s",
+              "b"
+            ]
+          },
+          {
+            "event": 2,
+            "witness": [
+              "s",
+              "w"
+            ]
+          },
+          {
+            "event": 3,
+            "witness": [
+              "s",
+              "a"
+            ]
+          },
+          {
+            "event": 4,
+            "witness": [
+              "s",
+              "x"
+            ]
+          }
+        ],
+        "transition_cuts": [
+          {
+            "tail_event": 1,
+            "head_event": 2,
+            "witness": [
+              "s",
+              "w"
+            ]
+          },
+          {
+            "tail_event": 3,
+            "head_event": 4,
+            "witness": [
+              "s",
+              "x"
+            ]
+          }
+        ],
+        "trivial": {
+          "event_cuts": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      },
+      "featured": {
+        "pair": [
+          "s",
+          "x"
+        ],
+        "actor_cuts": [
+          "a"
+        ],
+        "event_cuts": [
+          3,
+          4
+        ],
+        "transition_cuts": [
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "expected": {
+        "actor_cuts": [
+          "a",
+          "b"
+        ],
+        "event_cuts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "transition_cuts": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "featured_actor_cuts": [
+          "a"
+        ],
+        "featured_event_cuts": [
+          3,
+          4
+        ],
+        "featured_transition_cuts": [
+          [
+            3,
+            4
+          ]
+        ],
+        "trivial_event_cuts": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "obtained": {
+        "actor_cuts": [
+          "a",
+          "b"
+        ],
+        "event_cuts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "transition_cuts": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "featured_actor_cuts": [
+          "a"
+        ],
+        "featured_event_cuts": [
+          3,
+          4
+        ],
+        "featured_transition_cuts": [
+          [
+            3,
+            4
+          ]
+        ],
+        "trivial_event_cuts": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "ok": true,
+      "runtime_ms": 0.148
+    },
+    {
+      "case": "R9",
+      "graph": {
+        "n_actors": 4,
+        "n_events": 3,
+        "hash": "sha256:26219968abc4fc825f50ef42aa02e9276c9b8b4769ba9220d1046b18c01e16dc"
+      },
+      "window": [
+        0,
+        4
+      ],
+      "delta": "inf",
+      "tie_break": "id",
+      "labels": {
+        "actor_cuts": [
+          {
+            "actor": "v",
+            "witness": [
+              "s1",
+              "w"
+            ]
+          }
+        ],
+        "event_cuts": [
+          {
+            "event": 1,
+            "witness": [
+              "s1",
+              "v"
+            ]
+          },
+          {
+            "event": 2,
+            "witness": [
+              "s1",
+              "w"
+            ]
+          },
+          {
+            "event": 3,
+            "witness": [
+              "s2",
+              "w"
+            ]
+          }
+        ],
+        "transition_cuts": [
+          {
+            "tail_event": 1,
+            "head_event": 2,
+            "witness": [
+              "s1",
+              "w"
+            ]
+          }
+        ],
+        "trivial": {
+          "event_cuts": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "featured": {
+        "pair": [
+          "s1",
+          "w"
+        ],
+        "actor_cuts": [
+          "v"
+        ],
+        "event_cuts": [
+          1,
+          2
+        ],
+        "transition_cuts": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "expected": {
+        "actor_cuts": [
+          "v"
+        ],
+        "event_cuts": [
+          1,
+          2,
+          3
+        ],
+        "transition_cuts": [
+          [
+            1,
+            2
+          ]
+        ],
+        "featured_actor_cuts": [
+          "v"
+        ],
+        "featured_event_cuts": [
+          1,
+          2
+        ],
+        "featured_transition_cuts": [
+          [
+            1,
+            2
+          ]
+        ],
+        "trivial_event_cuts": [
+          1,
+          2,
+          3
+        ]
+      },
+      "obtained": {
+        "actor_cuts": [
+          "v"
+        ],
+        "event_cuts": [
+          1,
+          2,
+          3
+        ],
+        "transition_cuts": [
+          [
+            1,
+            2
+          ]
+        ],
+        "featured_actor_cuts": [
+          "v"
+        ],
+        "featured_event_cuts": [
+          1,
+          2
+        ],
+        "featured_transition_cuts": [
+          [
+            1,
+            2
+          ]
+        ],
+        "trivial_event_cuts": [
+          1,
+          2,
+          3
+        ]
+      },
+      "ok": true,
+      "runtime_ms": 0.094
+    },
+    {
+      "case": "R10",
+      "graph": {
+        "n_actors": 3,
+        "n_events": 2,
+        "hash": "sha256:f3ae3603e35255dd483418113a23bb711ac086b5d1bfd94cdf34bd681021fc10"
+      },
+      "window": [
+        0,
+        10
+      ],
+      "delta": "inf",
+      "tie_break": "id",
+      "labels": {
+        "actor_cuts": [],
+        "event_cuts": [
+          {
+            "event": 1,
+            "witness": [
+              "u",
+              "v"
+            ]
+          },
+          {
+            "event": 2,
+            "witness": [
+              "v",
+              "w"
+            ]
+          }
+        ],
+        "transition_cuts": [],
+        "trivial": {
+          "event_cuts": [
+            1,
+            2
+          ]
+        }
+      },
+      "featured": {
+        "pair": [
+          "u",
+          "w"
+        ],
+        "actor_cuts": [],
+        "event_cuts": [],
+        "transition_cuts": []
+      },
+      "expected": {
+        "actor_cuts": [],
+        "event_cuts": [
+          1,
+          2
+        ],
+        "transition_cuts": [],
+        "featured_actor_cuts": [],
+        "featured_event_cuts": [],
+        "featured_transition_cuts": [],
+        "trivial_event_cuts": [
+          1,
+          2
+        ]
+      },
+      "obtained": {
+        "actor_cuts": [],
+        "event_cuts": [
+          1,
+          2
+        ],
+        "transition_cuts": [],
+        "featured_actor_cuts": [],
+        "featured_event_cuts": [],
+        "featured_transition_cuts": [],
+        "trivial_event_cuts": [
+          1,
+          2
+        ]
+      },
+      "ok": true,
+      "runtime_ms": 0.052
+    }
+  ],
+  "summary": {
+    "passed": 13,
+    "failed": 0
+  }
+}
