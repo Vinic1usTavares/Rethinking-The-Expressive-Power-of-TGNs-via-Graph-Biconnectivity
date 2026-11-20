@@ -308,6 +308,10 @@ Para grafos pequenos (`N ≤ 50`, `|V| ≤ 10`):
   inserção.
 - Invariância a deslocamento temporal e a renomeação de atores.
 
+Implementados em `tests/test_reachability.py`, `test_dominators.py`,
+`test_biconnectivity.py` e `test_edge_cases.py`. A parte incremental continua
+pendente.
+
 ### 7.3 Testes diferenciais
 
 - Comparar a implementação de dominadores com `networkx.immediate_dominators`

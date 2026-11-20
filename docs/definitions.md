@@ -1037,6 +1037,9 @@ definição é uma decisão, não uma lacuna acidental.
 - [x] Redução T1 ao estático verificada contra networkx (`tests/test_biconnectivity.py`).
 - [x] Cortes de ator exatos no DAG e aproximação conservadora sem falsos positivos
       (`tgbiconn/biconnectivity.py`); R1 mostra que a aproximação é estrita.
+- [x] Casos-limite (stream vazio, evento único, simultâneos, Δ=0, atores
+      isolados) e invariâncias de deslocamento/renomeação
+      (`tests/test_edge_cases.py`).
 - [x] $κ$ conferido por força bruta em R1 ($κ=2$) e R3 ($κ=1$); a versão por
       fluxo fica como auditoria redundante.
 - [x] Varredura de alcançabilidade corrigida para chegada mais tardia (§7.1) e

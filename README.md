@@ -11,9 +11,9 @@ Os planos estão em `plans/` e o memo formal em `docs/definitions.md`.
 
 O memo de definições está na versão 0.1. O oráculo de força bruta, os dominadores
 no DAG de expansão $D_{ev}^s$ e os cortes de ator estão implementados. A suíte
-tem 115 testes (R1–R10, testes diferenciais e redução estática T1) e as checagens
-aleatórias ficam em `results/metrics/random_checks.json`. Nada de rede neural foi
-implementado ainda.
+tem 122 testes (R1–R10, testes diferenciais, redução estática T1 e casos-limite)
+e as checagens aleatórias ficam em `results/metrics/random_checks.json`. Nada de
+rede neural foi implementado ainda.
 
 ## Estrutura
 
