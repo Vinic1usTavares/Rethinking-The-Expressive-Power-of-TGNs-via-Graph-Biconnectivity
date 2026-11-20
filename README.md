@@ -18,22 +18,21 @@ rede neural foi implementado ainda.
 ## Estrutura
 
 ```
-tgbiconn/       biblioteca (stream, alcançabilidade, DAG de eventos, oráculo)
+tgbiconn/       stream, alcançabilidade, DAG/dominadores, oráculo e cortes
 tests/          testes e exemplos do memo
-scripts/        verificação e geração de resultados
-results/        métricas em JSON
+scripts/        verificações, medições e runner único
+results/        métricas em JSON (ver `results/README.md`)
 ```
 
 ## Como rodar
 
 ```
 .\venv\Scripts\python.exe -m pip install -e ".[dev]"
-.\venv\Scripts\python.exe -m pytest -q
-.\venv\Scripts\python.exe scripts\01_verify_examples.py
-.\venv\Scripts\python.exe scripts\02_random_checks.py
-.\venv\Scripts\python.exe scripts\03_scale_benchmark.py
-.\venv\Scripts\python.exe scripts\04_approximation_error.py
+.\venv\Scripts\python.exe scripts\00_check_all.py
 ```
+
+O runner executa `pytest` e as três verificações que geram os JSON versionados.
+Para rodar separadamente:
 
 ## Decisões recentes
 
