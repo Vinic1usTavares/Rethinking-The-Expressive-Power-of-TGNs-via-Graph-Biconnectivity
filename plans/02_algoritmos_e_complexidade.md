@@ -162,6 +162,12 @@ subconjunto dos cortes de ator, sem falsos positivos, mas com falsos negativos.
 alcançabilidade em bitset. Custo `O(|V|·N²/word)`; viável para `N` até alguns
 milhares.
 
+**Implementação atual.** `biconnectivity.exact_actor_cuts` faz a remoção de `S_v`
+no DAG de cada fonte, com uma passada topológica por par (fonte, ator). Em
+`N = 1000`, `V = 50` e `Δ = ∞` o caso denso leva dezenas de segundos; com `Δ`
+pequeno o custo cai junto com o número de arcos. O gargalo é `|V|²` remoções, não
+a construção do DAG.
+
 **Formulação como corte de grupo.** `v` é corte de ator sse existe `(s,w)` tal
 que `S_v` é um **dominador de conjunto** de `w` a partir de `s`. O problema:
 encontrar todos os grupos `S_v` que dominam algum par. É uma variante de
@@ -367,8 +373,9 @@ Nenhum número digitado à mão.
 - [x] Dominadores de uma fonte corretos em DAG e em grafo geral (diferencial com
       NetworkX).
 - [x] Cortes de evento corretos contra o oráculo em 100% dos casos.
-- [~] Cortes de ator: aproximação conservadora sem falsos positivos e versão
-      exata no DAG; falta o benchmark em `N` da ordem de 10³.
+- [x] Cortes de ator: aproximação conservadora sem falsos positivos e versão
+      exata no DAG; a medição em `N = 10³` está em `scripts/03_scale_benchmark.py`.
+      Dominadores de grupo (T12) continuam em aberto.
 - [ ] Atualização incremental idêntica à recomputação após cada inserção em 100
       sequências aleatórias.
 - [ ] Benchmark de escala com curvas de tempo/memória e speedup.

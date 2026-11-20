@@ -133,8 +133,8 @@ O hardware é relevante: o plano assume **CPU-first** e uso de GPU em nuvem
    (`scripts/01_verify_examples.py`).
 5. [x] Implementar o DAG `D_ev^s`, cortes de evento/transição por dominadores e
    comparar com o oráculo (`scripts/02_random_checks.py`).
-6. Medir os cortes de ator exatos em `N` da ordem de 10³ e investigar
-   dominadores de grupo (T12).
+6. [~] Medir os cortes de ator exatos em `N` da ordem de 10³
+   (`scripts/03_scale_benchmark.py`); investigar dominadores de grupo (T12).
 7. Construir o primeiro par sintético `T-Hourglass` × `T-Cycle` e verificar se
    o temporal-WL os distingue (extensão).
 8. Criar o ambiente Python 3.11/3.12 com PyTorch CPU e PyG (extensão).

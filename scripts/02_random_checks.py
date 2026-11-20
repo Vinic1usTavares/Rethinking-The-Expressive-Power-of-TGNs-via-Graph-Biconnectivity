@@ -115,7 +115,7 @@ def check_stream(checks, stream, delta, tag):
 def check_idom(checks, stream, delta, tag):
     for s in range(stream.num_actors):
         dag = dom.build_dag(stream, s, delta)
-        ours = dom.immediate_dominators(dag, dom.dominators(dag))
+        ours = dom.immediate_dominators(dag)
         graph = nx.DiGraph()
         graph.add_nodes_from(range(len(dag.succ)))
         graph.add_edges_from((u, v) for u, vs in enumerate(dag.succ) for v in vs)

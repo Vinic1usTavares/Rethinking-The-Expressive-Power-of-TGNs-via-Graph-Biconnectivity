@@ -80,38 +80,47 @@ def build_dag(stream: EventStream, source: int, delta: float = math.inf) -> Dag:
     )
 
 
-def dominators(dag: Dag) -> list[int]:
-    """Conjunto de dominadores de cada nó, como bitset; 0 se inalcançável."""
-    dom = [0] * len(dag.succ)
-    dom[dag.root] = 1 << dag.root
+def reachable(dag: Dag) -> list[bool]:
+    reach = [False] * len(dag.succ)
+    reach[dag.root] = True
     for v in dag.topo[1:]:
-        preds = [u for u in dag.pred[v] if dom[u]]
-        if not preds:
-            continue
-        m = dom[preds[0]]
-        for u in preds[1:]:
-            m &= dom[u]
-        dom[v] = m | (1 << v)
-    return dom
+        reach[v] = any(reach[u] for u in dag.pred[v])
+    return reach
 
 
-def immediate_dominators(dag: Dag, dom: list[int]) -> list[int]:
+def _intersect(a: int, b: int, idom: list[int], pos: list[int]) -> int:
+    while a != b:
+        while pos[a] > pos[b]:
+            a = idom[a]
+        while pos[b] > pos[a]:
+            b = idom[b]
+    return a
+
+
+def immediate_dominators(
+    dag: Dag, reach: list[bool] | None = None
+) -> list[int]:
+    """Interseção na árvore parcial, na ordem topológica.
+
+    A ordem topológica põe todo dominador antes do dominado, então serve como
+    numeração de pós-ordem para a subida em `_intersect`.
+    """
+    if reach is None:
+        reach = reachable(dag)
     idom = [-1] * len(dag.succ)
     idom[dag.root] = dag.root
+    pos = [0] * len(dag.succ)
+    for i, v in enumerate(dag.topo):
+        pos[v] = i
+
     for v in dag.topo[1:]:
-        if not dom[v]:
+        if not reach[v]:
             continue
-        cand = dom[v] & ~(1 << v)
-        best = -1
-        best_size = -1
-        while cand:
-            low = cand & -cand
-            u = low.bit_length() - 1
-            size = dom[u].bit_count()
-            if size > best_size:
-                best, best_size = u, size
-            cand ^= low
-        idom[v] = best
+        preds = [u for u in dag.pred[v] if reach[u]]
+        x = preds[0]
+        for p in preds[1:]:
+            x = _intersect(x, p, idom, pos)
+        idom[v] = x
     return idom
 
 
@@ -128,11 +137,12 @@ def source_cuts(
     """Cortes de evento e transição por alvo, para uma fonte."""
     n = len(stream)
     dag = build_dag(stream, source, delta)
-    idom = immediate_dominators(dag, dominators(dag))
+    reach = reachable(dag)
+    idom = immediate_dominators(dag, reach)
     out: dict[int, dict[str, set]] = {}
 
     for w, omega in enumerate(dag.omega_node):
-        if w == source or idom[omega] == -1:
+        if w == source or not reach[omega]:
             continue
         events: set[int] = set()
         transitions: set[tuple[int, int]] = set()
