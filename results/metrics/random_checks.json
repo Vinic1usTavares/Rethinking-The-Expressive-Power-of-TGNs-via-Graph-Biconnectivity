@@ -1,0 +1,47 @@
+{
+  "schema": "tgbiconn.checks/1",
+  "command": "python scripts/02_random_checks.py",
+  "seed": 20261120,
+  "params": {
+    "streams": 100,
+    "static_graphs": 100,
+    "deltas": [
+      0,
+      1,
+      2,
+      "inf"
+    ]
+  },
+  "checks": {
+    "actor_conservative_subset": {
+      "checked": 400,
+      "failed": 0
+    },
+    "actor_cuts_vs_oracle": {
+      "checked": 400,
+      "failed": 0
+    },
+    "event_cuts_vs_oracle": {
+      "checked": 400,
+      "failed": 0
+    },
+    "idom_vs_networkx": {
+      "checked": 1384,
+      "failed": 0
+    },
+    "t1_vs_articulation_points": {
+      "checked": 100,
+      "failed": 0
+    },
+    "transition_cuts_vs_oracle": {
+      "checked": 400,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "summary": {
+    "checks": 3084,
+    "failed": 0,
+    "ok": true
+  }
+}

@@ -362,12 +362,13 @@ Nenhum número digitado à mão.
 
 ## 11. Critérios de aceite
 
-- [ ] Oráculo de força bruta implementado e validado em 100 grafos pequenos.
-- [ ] Dominadores de uma fonte corretos em DAG e em grafo geral (diferencial com
+- [x] Oráculo de força bruta implementado e validado em 100 grafos pequenos
+      (`scripts/02_random_checks.py`).
+- [x] Dominadores de uma fonte corretos em DAG e em grafo geral (diferencial com
       NetworkX).
-- [ ] Cortes de evento corretos contra o oráculo em 100% dos casos.
-- [ ] Cortes de ator: pelo menos a aproximação conservadora correta (sem falsos
-      positivos) e a versão exata para `N ≤ 10³`.
+- [x] Cortes de evento corretos contra o oráculo em 100% dos casos.
+- [~] Cortes de ator: aproximação conservadora sem falsos positivos e versão
+      exata no DAG; falta o benchmark em `N` da ordem de 10³.
 - [ ] Atualização incremental idêntica à recomputação após cada inserção em 100
       sequências aleatórias.
 - [ ] Benchmark de escala com curvas de tempo/memória e speedup.

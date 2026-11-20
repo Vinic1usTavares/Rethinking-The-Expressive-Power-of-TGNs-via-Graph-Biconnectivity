@@ -301,7 +301,8 @@ Detalhes, gatilhos e contingência em `07_riscos_e_cronograma.md`.
       (`results/metrics/examples_R1_R10.json`).
 - [x] Implementar o DAG completo `D_ev^s` e os dominadores de uma fonte;
       comparar cortes de evento/transição com o oráculo.
-- [ ] Implementar cortes de ator exatos e a aproximação conservadora.
+- [x] Implementar cortes de ator exatos e a aproximação conservadora
+      (`tgbiconn/biconnectivity.py`); falta o benchmark de escala.
 - [ ] Baixar Souza et al. (2022) e colocá-lo em `references/`, se a extensão de
       expressividade for retomada.
 - [ ] Ler Zhang et al. (2023) com fichamento em `06_bibliografia_comentada.md`.

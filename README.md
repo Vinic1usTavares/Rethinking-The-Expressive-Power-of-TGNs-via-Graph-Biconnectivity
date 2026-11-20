@@ -9,10 +9,11 @@ Os planos estão em `plans/` e o memo formal em `docs/definitions.md`.
 
 ## Estado
 
-O memo de definições está na versão 0.1. O oráculo de força bruta e os dominadores
-no DAG de expansão $D_{ev}^s$ estão implementados, com 110 testes passando
-(incluindo a verificação de R1–R10, testes diferenciais e redução estática T1).
-Nada de rede neural foi implementado ainda.
+O memo de definições está na versão 0.1. O oráculo de força bruta, os dominadores
+no DAG de expansão $D_{ev}^s$ e os cortes de ator estão implementados. A suíte
+tem 115 testes (R1–R10, testes diferenciais e redução estática T1) e as checagens
+aleatórias ficam em `results/metrics/random_checks.json`. Nada de rede neural foi
+implementado ainda.
 
 ## Estrutura
 
@@ -29,6 +30,7 @@ results/        métricas em JSON
 .\venv\Scripts\python.exe -m pip install -e ".[dev]"
 .\venv\Scripts\python.exe -m pytest -q
 .\venv\Scripts\python.exe scripts\01_verify_examples.py
+.\venv\Scripts\python.exe scripts\02_random_checks.py
 ```
 
 ## Decisões recentes

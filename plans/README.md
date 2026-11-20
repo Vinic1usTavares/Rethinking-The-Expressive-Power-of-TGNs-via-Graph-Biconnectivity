@@ -61,7 +61,7 @@ Para um colaborador novo: `00`, `01` e `06`. Antes de rodar um experimento:
 | Item | Situação |
 |---|---|
 | Referências | 2 PDFs em `references/` |
-| Código | `tgbiconn/` com stream, alcançabilidade, arestas de continuação e oráculo; sem dominadores |
+| Código | `tgbiconn/` com stream, alcançabilidade, arestas de continuação, oráculo, dominadores e cortes de ator |
 | Planos | esta pasta |
 | Git | `main` com commit inicial; `references/` versionado |
 | Python | 3.14.4 no `venv/`, com pytest/hypothesis/networkx; núcleo só com stdlib |
@@ -131,8 +131,10 @@ O hardware é relevante: o plano assume **CPU-first** e uso de GPU em nuvem
    bruta e rótulos de corte por remoção.
 4. [x] Rodar os exemplos R1–R10 do memo e comparar os rótulos
    (`scripts/01_verify_examples.py`).
-5. Implementar o DAG `D_ev^s`, cortes de evento/transição por dominadores e
-   comparar com o oráculo.
-6. Construir o primeiro par sintético `T-Hourglass` × `T-Cycle` e verificar se
+5. [x] Implementar o DAG `D_ev^s`, cortes de evento/transição por dominadores e
+   comparar com o oráculo (`scripts/02_random_checks.py`).
+6. Medir os cortes de ator exatos em `N` da ordem de 10³ e investigar
+   dominadores de grupo (T12).
+7. Construir o primeiro par sintético `T-Hourglass` × `T-Cycle` e verificar se
    o temporal-WL os distingue (extensão).
-7. Criar o ambiente Python 3.11/3.12 com PyTorch CPU e PyG (extensão).
+8. Criar o ambiente Python 3.11/3.12 com PyTorch CPU e PyG (extensão).

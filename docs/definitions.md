@@ -1033,8 +1033,10 @@ definição é uma decisão, não uma lacuna acidental.
 - [x] R1–R10 verificados por código, com JSON e hash
       (`results/metrics/examples_R1_R10.json`, `scripts/01_verify_examples.py`).
 - [x] Oráculo e versão por dominadores concordam em grafos aleatórios
-      (`tests/test_dominators.py`).
+      (`tests/test_dominators.py`, `scripts/02_random_checks.py`).
 - [x] Redução T1 ao estático verificada contra networkx (`tests/test_biconnectivity.py`).
+- [x] Cortes de ator exatos no DAG e aproximação conservadora sem falsos positivos
+      (`tgbiconn/biconnectivity.py`); R1 mostra que a aproximação é estrita.
 - [x] $κ$ conferido por força bruta em R1 ($κ=2$) e R3 ($κ=1$); a versão por
       fluxo fica como auditoria redundante.
 - [x] Varredura de alcançabilidade corrigida para chegada mais tardia (§7.1) e
@@ -1044,7 +1046,8 @@ definição é uma decisão, não uma lacuna acidental.
 
 ### 10.2 Próximo passo
 
-O oráculo está implementado e R1–R10 fecham. O próximo passo é o DAG completo
-$D_ev^s$ (com $r_s$ e $ω_w$) e os dominadores de uma fonte; comparar os cortes de
-evento e transição com o oráculo em grafos aleatórios. A ordem importa: o oráculo
-continua sendo a referência; o algoritmo rápido é o objeto testado.
+$D_ev^s$, dominadores de uma fonte e cortes de evento/transição estão fechados
+contra o oráculo. Os cortes de ator têm versão exata no DAG e uma aproximação
+conservadora; falta medir a versão exata em $N$ da ordem de $10^3$ e investigar
+dominadores de grupo. A ordem continua: o oráculo é a referência, o algoritmo
+rápido é o objeto testado.
