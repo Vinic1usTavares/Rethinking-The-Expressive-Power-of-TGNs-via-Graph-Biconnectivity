@@ -1037,6 +1037,8 @@ definição é uma decisão, não uma lacuna acidental.
 - [x] Redução T1 ao estático verificada contra networkx (`tests/test_biconnectivity.py`).
 - [x] Cortes de ator exatos no DAG e aproximação conservadora sem falsos positivos
       (`tgbiconn/biconnectivity.py`); R1 mostra que a aproximação é estrita.
+      Recall medido entre 0,76 e 0,79 em 200 streams
+      (`scripts/04_approximation_error.py`).
 - [x] Casos-limite (stream vazio, evento único, simultâneos, Δ=0, atores
       isolados) e invariâncias de deslocamento/renomeação
       (`tests/test_edge_cases.py`).

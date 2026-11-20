@@ -1,0 +1,170 @@
+{
+  "schema": "tgbiconn.approx/1",
+  "command": "python scripts/04_approximation_error.py",
+  "seed": 20261120,
+  "streams": 200,
+  "deltas": [
+    "0",
+    "1",
+    "2",
+    "inf"
+  ],
+  "by_delta": {
+    "0": {
+      "cases": 200,
+      "exact": 21,
+      "conservative": 16,
+      "missed": 5,
+      "recall": 0.7619,
+      "cases_with_miss": 5
+    },
+    "1": {
+      "cases": 200,
+      "exact": 69,
+      "conservative": 54,
+      "missed": 15,
+      "recall": 0.7826,
+      "cases_with_miss": 15
+    },
+    "2": {
+      "cases": 200,
+      "exact": 90,
+      "conservative": 71,
+      "missed": 19,
+      "recall": 0.7889,
+      "cases_with_miss": 19
+    },
+    "inf": {
+      "cases": 200,
+      "exact": 102,
+      "conservative": 78,
+      "missed": 24,
+      "recall": 0.7647,
+      "cases_with_miss": 24
+    }
+  },
+  "examples": [
+    {
+      "case": "R1",
+      "exact": [
+        "a"
+      ],
+      "conservative": [],
+      "missed": [
+        "a"
+      ]
+    },
+    {
+      "case": "R2",
+      "exact": [],
+      "conservative": [],
+      "missed": []
+    },
+    {
+      "case": "R3",
+      "exact": [
+        "a"
+      ],
+      "conservative": [
+        "a"
+      ],
+      "missed": []
+    },
+    {
+      "case": "R4",
+      "exact": [
+        "a",
+        "b"
+      ],
+      "conservative": [
+        "a",
+        "b"
+      ],
+      "missed": []
+    },
+    {
+      "case": "R5",
+      "exact": [
+        "a"
+      ],
+      "conservative": [
+        "a"
+      ],
+      "missed": []
+    },
+    {
+      "case": "R6",
+      "exact": [],
+      "conservative": [],
+      "missed": []
+    },
+    {
+      "case": "R7",
+      "exact": [
+        "v",
+        "w",
+        "y"
+      ],
+      "conservative": [
+        "v",
+        "w",
+        "y"
+      ],
+      "missed": []
+    },
+    {
+      "case": "R8a-W1",
+      "exact": [
+        "a"
+      ],
+      "conservative": [
+        "a"
+      ],
+      "missed": []
+    },
+    {
+      "case": "R8a-W2",
+      "exact": [],
+      "conservative": [],
+      "missed": []
+    },
+    {
+      "case": "R8b-W1",
+      "exact": [
+        "b"
+      ],
+      "conservative": [
+        "b"
+      ],
+      "missed": []
+    },
+    {
+      "case": "R8b-W2",
+      "exact": [
+        "a",
+        "b"
+      ],
+      "conservative": [
+        "a",
+        "b"
+      ],
+      "missed": []
+    },
+    {
+      "case": "R9",
+      "exact": [
+        "v"
+      ],
+      "conservative": [
+        "v"
+      ],
+      "missed": []
+    },
+    {
+      "case": "R10",
+      "exact": [],
+      "conservative": [],
+      "missed": []
+    }
+  ]
+}

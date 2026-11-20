@@ -32,6 +32,7 @@ results/        métricas em JSON
 .\venv\Scripts\python.exe scripts\01_verify_examples.py
 .\venv\Scripts\python.exe scripts\02_random_checks.py
 .\venv\Scripts\python.exe scripts\03_scale_benchmark.py
+.\venv\Scripts\python.exe scripts\04_approximation_error.py
 ```
 
 ## Decisões recentes
