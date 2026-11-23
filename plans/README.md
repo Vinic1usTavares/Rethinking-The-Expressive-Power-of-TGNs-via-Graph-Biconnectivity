@@ -56,14 +56,16 @@ Para um colaborador novo: `00`, `01` e `06`. Antes de rodar um experimento:
 
 ---
 
-## Estado atual (2026-11-19)
+## Estado atual (2026-11-23)
 
 | Item | Situação |
 |---|---|
-| Referências | 2 PDFs em `references/` |
-| Código | `tgbiconn/` com stream, alcançabilidade, arestas de continuação, oráculo, dominadores e cortes de ator |
+| Referências | 2 PDFs em `references/`; falta Souza et al. (2022) |
+| Código | `tgbiconn/` com stream, alcançabilidade, arestas de continuação, oráculo, dominadores, cortes de ator e aproximação |
+| Testes | 122 passando; checagens aleatórias e de escala em `scripts/` |
+| Resultados | 3 JSON determinísticos em `results/metrics/`; benchmark em `results/raw/` |
 | Planos | esta pasta |
-| Git | `main` com commit inicial; `references/` versionado |
+| Git | `main` com 9 commits, sincronizado com `origin/main`; `references/` versionado |
 | Python | 3.14.4 no `venv/`, com pytest/hypothesis/networkx; núcleo só com stdlib |
 | Hardware | Ryzen 5 5500U (6C/12T), 15,4 GB RAM, GPU integrada AMD Radeon, **sem CUDA** |
 | Dados | nenhum baixado |
