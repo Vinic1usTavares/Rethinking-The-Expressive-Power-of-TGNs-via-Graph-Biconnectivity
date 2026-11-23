@@ -1,0 +1,18 @@
+{
+  "schema": "tgbiconn.incremental-check/1",
+  "command": "python scripts/05_incremental_check.py",
+  "seed": 20261123,
+  "sequences": 100,
+  "deltas": [
+    0,
+    1,
+    "inf"
+  ],
+  "idom_checks": 4851,
+  "cut_checks": 4851,
+  "failures": [],
+  "summary": {
+    "failed": 0,
+    "ok": true
+  }
+}

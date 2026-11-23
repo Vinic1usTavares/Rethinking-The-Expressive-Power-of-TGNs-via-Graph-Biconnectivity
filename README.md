@@ -10,9 +10,9 @@ Os planos estão em `plans/` e o memo formal em `docs/definitions.md`.
 ## Estado
 
 O memo de definições está na versão 0.1. O oráculo de força bruta, os dominadores
-no DAG de expansão $D_{ev}^s$ e os cortes de ator estão implementados. A suíte
-tem 122 testes (R1–R10, testes diferenciais, redução estática T1 e casos-limite)
-e as checagens aleatórias ficam em `results/metrics/random_checks.json`. Nada de
+no DAG de expansão $D_{ev}^s$, os cortes de ator e os dominadores incrementais
+estão implementados. A suíte tem 225 testes (R1–R10, diferenciais, T1,
+casos-limite e incremental) e as checagens ficam em `results/metrics/`. Nada de
 rede neural foi implementado ainda.
 
 ## Estrutura
@@ -31,8 +31,23 @@ results/        métricas em JSON (ver `results/README.md`)
 .\venv\Scripts\python.exe scripts\00_check_all.py
 ```
 
-O runner executa `pytest` e as três verificações que geram os JSON versionados.
-Para rodar separadamente:
+O runner executa `pytest` e as verificações que geram os JSON versionados.
+Para o benchmark incremental (grava em `results/raw/`):
+
+```
+.\venv\Scripts\python.exe scripts\06_incremental_benchmark.py
+```
+
+Para rodar as verificações separadamente:
+
+```
+.\venv\Scripts\python.exe scripts\01_verify_examples.py
+.\venv\Scripts\python.exe scripts\02_random_checks.py
+.\venv\Scripts\python.exe scripts\04_approximation_error.py
+.\venv\Scripts\python.exe scripts\05_incremental_check.py
+```
+
+Os benchmarks `03` (escala) e `06` (incremental) gravam tempos em `results/raw/`.
 
 ## Decisões recentes
 

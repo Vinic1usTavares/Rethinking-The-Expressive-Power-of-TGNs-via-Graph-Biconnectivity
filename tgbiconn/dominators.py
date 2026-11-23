@@ -124,6 +124,38 @@ def immediate_dominators(
     return idom
 
 
+def idom_labels(
+    dag: Dag, stream: EventStream, idom: list[int] | None = None
+) -> dict[tuple, tuple | None]:
+    """Mapa nó -> pai, com rótulos estáveis (eid, ator, arco)."""
+    if idom is None:
+        idom = immediate_dominators(dag)
+    node_event = {node: i for i, node in enumerate(dag.event_node)}
+    omega_of = {node: w for w, node in enumerate(dag.omega_node)}
+    arc_of = {dag.first_arc + k: arc for k, arc in enumerate(dag.arc_node)}
+
+    def label(node: int):
+        if node == -1:
+            return None
+        if node == dag.root:
+            return ("root",)
+        if node in node_event:
+            return ("event", stream.events[node_event[node]].eid)
+        if node in arc_of:
+            i, j = arc_of[node]
+            return ("arc", stream.events[i].eid, stream.events[j].eid)
+        return ("omega", omega_of[node])
+
+    out: dict[tuple, tuple | None] = {("root",): ("root",)}
+    for i, node in enumerate(dag.event_node):
+        out[("event", stream.events[i].eid)] = label(idom[node])
+    for node, (i, j) in arc_of.items():
+        out[("arc", stream.events[i].eid, stream.events[j].eid)] = label(idom[node])
+    for w, omega in enumerate(dag.omega_node):
+        out[("omega", w)] = label(idom[omega])
+    return out
+
+
 def _ancestors(idom: list[int], node: int, root: int):
     x = idom[node]
     while x != root and x != -1:

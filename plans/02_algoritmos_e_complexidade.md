@@ -226,6 +226,19 @@ atualizada incrementalmente:
   timestamp maior; isso simplifica a atualização. Inserções fora de ordem
   (eventos atrasados) exigem reprocessamento parcial.
 
+**Implementado (2026-11-23).** `incremental.IncrementalDominators` recebe
+eventos em ordem `(t, eid)`. Como o evento novo só tem arcos de entrada e um
+arco para `ω_head(e)`, o idom muda apenas no próprio evento e nesse sorvedouro;
+os demais nós são preservados. O custo por inserção é o número de arcos de
+entrada vezes a altura da árvore. Inserções fora de ordem e `eid` repetido são
+rejeitados.
+
+Medido com `scripts/06_incremental_benchmark.py` (uma fonte, inserções uma a
+uma): o ganho contra reconstruir o DAG e recalcular o idom ficou entre ~160× e
+~5400× nas configurações de 200 a 2000 eventos. A verificação de igualdade está
+em `scripts/05_incremental_check.py` (100 sequências, todas as fontes e
+`Δ ∈ {0,1,∞}`) e em `tests/test_incremental.py`.
+
 ### 4.2 Janela deslizante (inserção + expiração)
 
 Deleção é o caso difícil. Opções, em ordem de complexidade:
@@ -387,7 +400,9 @@ Nenhum número digitado à mão.
 - [x] Cortes de ator: aproximação conservadora sem falsos positivos e versão
       exata no DAG; a medição em `N = 10³` está em `scripts/03_scale_benchmark.py`.
       Dominadores de grupo (T12) continuam em aberto.
-- [ ] Atualização incremental idêntica à recomputação após cada inserção em 100
-      sequências aleatórias.
-- [ ] Benchmark de escala com curvas de tempo/memória e speedup.
-- [ ] Relatório de complexidade e de limitações em `results/metrics/`.
+- [x] Atualização incremental idêntica à recomputação após cada inserção em 100
+      sequências aleatórias (`scripts/05_incremental_check.py`,
+      `tests/test_incremental.py`).
+- [~] Benchmark de escala com curvas de tempo e speedup; falta a curva de
+      memória (`scripts/03_scale_benchmark.py`, `scripts/06_incremental_benchmark.py`).
+- [x] Relatório de complexidade e de limitações em `results/README.md`.

@@ -63,7 +63,8 @@ Rethinking-.../
 │   ├── temporal_graph.py        # EventStream, janelas, splits
 │   ├── expansion.py             # D_ev, D_es, mapeamentos
 │   ├── reachability.py          # BFS temporal, alcançabilidade, última partida
-│   ├── dominators.py            # LT, DAG, incremental
+│   ├── dominators.py            # idom no DAG, cortes de evento/transição
+│   ├── incremental.py           # dominadores incrementais (inserção ordenada)
 │   ├── biconnectivity.py        # cortes de evento/ator/transição, certificados
 │   ├── features.py              # matrizes de distância/dominância
 │   ├── synthetic.py             # geradores e rótulos exatos
@@ -218,6 +219,10 @@ diferença é quais features usam. Isso permite ablações limpas.
 
 **Gate de engenharia:** P0–P2 precisam estar estáveis antes de qualquer treino.
 Um bug no oráculo contamina os rótulos e invalida o projeto.
+
+**Status (2026-11-23):** P0–P2 concluídos; P3 com o essencial (cortes de ator
+exato e aproximado, sem `features.py`); P4 concluído para inserção em ordem
+`(t, eid)`; P5 e P6 pendentes.
 
 ---
 
