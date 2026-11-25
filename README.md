@@ -49,6 +49,17 @@ Para rodar as verificações separadamente:
 
 Os benchmarks `03` (escala) e `06` (incremental) gravam tempos em `results/raw/`.
 
+## Ver os exemplos
+
+Para abrir os casos R1–R10 no navegador, com o DAG de expansão e remoção
+interativa:
+
+```
+.\venv\Scripts\python.exe scripts\07_examples_view.py
+```
+
+O script gera `docs/examples.html` (autocontido e fora do Git).
+
 ## Decisões recentes
 
 - **D14:** o núcleo roda em Python 3.14 usando só a stdlib. O ambiente 3.11/3.12

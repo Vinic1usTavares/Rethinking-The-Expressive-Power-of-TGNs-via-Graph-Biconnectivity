@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplos R1–R10 — biconectividade temporal</title>
+<style>
+:root {
+  --ink: #1c1c1a;
+  --muted: #6b6b66;
+  --line: #d9d7d0;
+  --bg: #f6f5f1;
+  --card: #ffffff;
+  --accent: #b45309;
+  --accent-soft: #fff7ed;
+  --blue: #1d4ed8;
+  --red: #b91c1c;
+  --green: #15803d;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+header {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 30px 20px 6px;
+}
+h1 {
+  margin: 0 0 6px;
+  font-size: 27px;
+  letter-spacing: -0.02em;
+}
+.lede {
+  margin: 0;
+  max-width: 820px;
+  color: var(--muted);
+}
+.lede + .lede { margin-top: 6px; }
+.small { font-size: 13px; }
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px 20px 70px;
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+aside {
+  position: sticky;
+  top: 14px;
+}
+.side-title {
+  margin: 0 0 8px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+#case-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+#case-nav button {
+  text-align: left;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  padding: 5px 9px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+#case-nav button:hover { background: #ece9e2; }
+#case-nav button.active {
+  background: var(--card);
+  border-color: var(--line);
+  font-weight: 650;
+}
+.content { min-width: 0; }
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 10px;
+}
+.tabs {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--card);
+}
+.tabs button {
+  border: 0;
+  background: transparent;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--muted);
+}
+.tabs button + button { border-left: 1px solid var(--line); }
+.tabs button.active {
+  background: var(--ink);
+  color: #fff;
+}
+.hint { color: var(--muted); font-size: 12px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px 14px;
+}
+.case-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+  margin-bottom: 12px;
+}
+.case-head h2 {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: -0.01em;
+}
+.meta { color: var(--muted); font-size: 13px; }
+.meta b { color: var(--ink); font-weight: 600; }
+.status {
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  font-size: 14px;
+}
+.status.cut { border-color: #f0c08a; background: var(--accent-soft); }
+.status.ok { border-color: #bbd7c1; background: #f0fdf4; }
+.status.bad { border-color: #f3b4b4; background: #fef2f2; }
+.status code, code {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.94em;
+}
+button.chip {
+  border: 1px solid var(--line);
+  background: #faf9f6;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--ink);
+}
+button.chip:hover { border-color: #bbb8ae; }
+button.chip.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: #8a4b08;
+}
+button.chip.dag { font-family: ui-monospace, Consolas, monospace; }
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 2px 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.swatch {
+  display: inline-block;
+  width: 18px;
+  height: 0;
+  border-top: 2px solid #3f3f3a;
+}
+.swatch.cut { border-color: var(--accent); }
+.swatch.off { border-top: 2px dashed #c9c7bf; }
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1px solid #4f5bd5;
+  border-radius: 3px;
+  background: #eef2ff;
+}
+.dot.arc { border-color: #7c3aed; background: #f5f3ff; border-radius: 50%; }
+.dot.omega { border-color: #be123c; background: #fff1f2; border-radius: 50%; }
+.dot.root { border-color: #0369a1; background: #e0f2fe; border-radius: 50%; }
+.arcs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 2px;
+}
+.panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(238px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 11px;
+  background: #fcfbf8;
+}
+.panel h3 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 650;
+}
+.row {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 6px;
+  font-size: 13px;
+  margin: 3px 0;
+}
+.row .k { color: var(--muted); }
+.panel ul, .panel ol { margin: 2px 0; padding-left: 17px; }
+.panel li { margin: 2px 0; font-size: 13px; }
+.paths li { word-break: break-word; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.badge {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 7px;
+  font-size: 12px;
+  background: #faf9f6;
+  white-space: nowrap;
+}
+.badge.cut {
+  border-color: #f0c08a;
+  background: var(--accent-soft);
+  color: #8a4b08;
+}
+.badge.trivial {
+  border-style: dashed;
+  color: var(--muted);
+  background: transparent;
+}
+.mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+.muted { color: var(--muted); }
+.note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+svg { display: block; width: 100%; height: auto; }
+svg text {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+.row-line { stroke: #ece9e2; stroke-width: 1; }
+.tick { stroke: #e7e5df; stroke-width: 1; }
+.tick-label { font-size: 10px; fill: #8a8a82; }
+.axis-label { font-size: 10px; fill: #8a8a82; letter-spacing: 0.06em; }
+.actor-label { font-size: 12px; fill: #3f3f3a; }
+.actor-label.clickable { cursor: pointer; }
+.actor-label.clickable:hover { fill: var(--accent); }
+.actor-label.featured { font-weight: 700; }
+.actor-label.featured-cut { fill: var(--accent); }
+.actor-label.removed { fill: #c9c7bf; text-decoration: line-through; }
+.event { cursor: pointer; }
+.event-line { stroke: #3f3f3a; stroke-width: 1.6; }
+.event-line.cut { stroke: var(--accent); stroke-width: 2.4; }
+.event-line.removed { stroke: #c9c7bf; stroke-width: 1.3; stroke-dasharray: 5 4; }
+.event-label { font-size: 10.5px; fill: #3f3f3a; }
+.event-label.cut { fill: var(--accent); font-weight: 700; }
+.event-label.removed { fill: #c9c7bf; }
+.edge { stroke: #8a8a82; stroke-width: 1.2; fill: none; }
+.edge.off { stroke: #d5d2ca; stroke-dasharray: 4 3; }
+.edge.dom { stroke: var(--accent); stroke-width: 2.3; }
+.node rect, .node circle, .node ellipse { stroke-width: 1.4; }
+.node-event rect { fill: #eef2ff; stroke: #4f5bd5; }
+.node-arc rect { fill: #f5f3ff; stroke: #7c3aed; }
+.node-omega ellipse { fill: #fff1f2; stroke: #be123c; }
+.node-omega ellipse.inner { fill: none; stroke-width: 1; }
+.node-root circle { fill: #e0f2fe; stroke: #0369a1; }
+.node.off { opacity: 0.42; }
+.node.off rect, .node.off circle, .node.off ellipse { stroke-dasharray: 4 3; }
+.node.on-chain rect, .node.on-chain circle, .node.on-chain ellipse {
+  stroke: var(--accent);
+  stroke-width: 2.4;
+}
+.node.target ellipse { stroke-width: 3; }
+.node-text { font-size: 11px; fill: #262622; }
+.node-text.small { font-size: 8px; }
+.dag-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.dag-controls .group { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.compare {
+  margin-top: 26px;
+}
+.compare h2 {
+  font-size: 18px;
+  margin: 0 0 4px;
+}
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+.mini {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.mini:hover { border-color: #bdb9ae; }
+.mini h3 { margin: 0 0 2px; font-size: 15px; }
+.mini .take { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); }
+.mini-labels { margin-top: 4px; font-size: 12px; color: var(--muted); }
+@media (max-width: 820px) {
+  main { grid-template-columns: 1fr; }
+  aside { position: static; }
+  #case-nav { flex-direction: row; flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Exemplos R1–R10</h1>
+  <p class="lede">
+    Os casos do memo, com o stream, o DAG de expansão e os rótulos do oráculo.
+    Clique em um ator, evento ou transição para removê-lo: a página recalcula a
+    alcançabilidade e mostra qual par quebrou.
+  </p>
+  <p class="lede small">
+    A visão <b>DAG</b> mostra <span class="mono">D<sub>ev</sub><sup>s</sup></span>
+    para uma fonte: raiz, eventos, arcos de continuação e sorvedouros. A cadeia
+    laranja é o caminho de dominadores do alvo; os nós de evento nela são os
+    cortes de evento, e os nós de arco são os cortes de transição.
+  </p>
+</header>
+<main>
+  <aside>
+    <h2 class="side-title">Casos</h2>
+    <nav id="case-nav"></nav>
+  </aside>
+  <div class="content">
+    <div class="bar">
+      <div id="view-tabs" class="tabs"></div>
+      <span class="hint">stream = definição por remoção · DAG = dominadores</span>
+    </div>
+    <div id="status"></div>
+    <div id="view"></div>
+    <section id="compare" class="compare"></section>
+  </div>
+</main>
+<script>
+const DATA = __DATA__;
+const CASES = DATA.cases;
+const BY_NAME = new Map(CASES.map(c => [c.name, c]));
+const state = {
+  name: CASES[0].name,
+  view: "stream",
+  removal: null,
+  dagSource: null,
+  dagTarget: null,
+};
+
+const esc = s => String(s).replace(/[&<>"]/g, ch => (
+  { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]
+));
+const fmt = n => String(n);
+const fmtDelta = d => (d === "inf" ? "∞" : String(d));
+const kap = v => (v === "inf" ? "∞" : String(v));
+
+function arcsOf(c) {
+  if (!c._arcs) {
+    const byEid = new Map(c.events.map((e, i) => [e.eid, i]));
+    c._arcs = c.arcs.map(a => ({
+      i: byEid.get(a.tail),
+      j: byEid.get(a.head),
+      tail: a.tail,
+      head: a.head,
+    }));
+  }
+  return c._arcs;
+}
+
+function reachableFrom(c, s, removal) {
+  const events = c.events;
+  const ok = events.map((e, i) => {
+    if (!removal) return true;
+    if (removal.kind === "event" && removal.index === i) return false;
+    if (removal.kind === "actor" && (e.u === removal.index || e.v === removal.index)) return false;
+    return true;
+  });
+  const byTail = new Map();
+  for (const a of arcsOf(c)) {
+    if (!byTail.has(a.i)) byTail.set(a.i, []);
+    byTail.get(a.i).push(a);
+  }
+  const seen = new Set();
+  const stack = [];
+  events.forEach((e, i) => {
+    if (ok[i] && e.u === s) { seen.add(i); stack.push(i); }
+  });
+  while (stack.length) {
+    const i = stack.pop();
+    for (const a of byTail.get(i) || []) {
+      if (!ok[a.j]) continue;
+      if (removal && removal.kind === "transition"
+          && removal.tail === a.tail && removal.head === a.head) continue;
+      if (!seen.has(a.j)) { seen.add(a.j); stack.push(a.j); }
+    }
+  }
+  const actors = new Set([s]);
+  for (const i of seen) actors.add(events[i].v);
+  return actors;
+}
+
+function brokenPairs(c, removal) {
+  const out = [];
+  for (let s = 0; s < c.actors.length; s++) {
+    if (removal.kind === "actor" && removal.index === s) continue;
+    const before = reachableFrom(c, s, null);
+    const after = reachableFrom(c, s, removal);
+    for (let w = 0; w < c.actors.length; w++) {
+      if (w === s) continue;
+      if (removal.kind === "actor" && removal.index === w) continue;
+      if (before.has(w) && !after.has(w)) out.push([s, w]);
+    }
+  }
+  return out;
+}
+
+function degrees(c) {
+  const out = new Array(c.actors.length).fill(0);
+  const inn = new Array(c.actors.length).fill(0);
+  for (const e of c.events) { out[e.u] += 1; inn[e.v] += 1; }
+  return { out, inn };
+}
+
+function isTrivial(c, s, w) {
+  const { out, inn } = degrees(c);
+  return out[s] === 1 || inn[w] === 1;
+}
+
+function eventIndex(c, eid) {
+  return c.events.findIndex(e => e.eid === eid);
+}
+
+function pathsFor(c, s, w, limit = 20) {
+  const byTail = new Map();
+  for (const a of arcsOf(c)) {
+    if (!byTail.has(a.i)) byTail.set(a.i, []);
+    byTail.get(a.i).push(a);
+  }
+  const found = [];
+  let truncated = false;
+  function dfs(i, path) {
+    if (found.length >= limit) { truncated = true; return; }
+    const e = c.events[i];
+    if (e.v === w) { found.push(path.slice()); return; }
+    for (const a of byTail.get(i) || []) {
+      path.push(a.j);
+      dfs(a.j, path);
+      path.pop();
+      if (found.length >= limit) { truncated = true; return; }
+    }
+  }
+  c.events.forEach((e, i) => { if (e.u === s) dfs(i, [i]); });
+  const seen = new Set();
+  const unique = [];
+  for (const p of found) {
+    const key = p.join(",");
+    if (!seen.has(key)) { seen.add(key); unique.push(p); }
+  }
+  unique.sort((a, b) => a.length - b.length || a.join(",").localeCompare(b.join(",")));
+  return { paths: unique, truncated };
+}
+
+function isEventRemoved(c, i, removal) {
+  if (!removal) return false;
+  const e = c.events[i];
+  if (removal.kind === "event") return removal.index === i;
+  if (removal.kind === "actor") return e.u === removal.index || e.v === removal.index;
+  return false;
+}
+
+function timelineSVG(c, opts = {}) {
+  const compact = !!opts.compact;
+  const removal = compact ? null : state.removal;
+  const width = compact ? 360 : 840;
+  const rowH = compact ? 28 : 44;
+  const left = compact ? 46 : 78;
+  const right = 22;
+  const top = compact ? 18 : 26;
+  const bottom = compact ? 22 : 38;
+  const height = top + c.actors.length * rowH + bottom;
+  const t0 = c.window[0], t1 = c.window[1];
+  const plotW = width - left - right;
+  const xOf = t => left + (t1 === t0 ? plotW / 2 : ((t - t0) / (t1 - t0)) * plotW);
+  const rowY = a => top + a * rowH + rowH / 2;
+  const mid = "arrow-" + c.name.replace(/[^a-zA-Z0-9]/g, "-") + (compact ? "-c" : "-f");
+  const times = [...new Set([t0, t1, ...c.events.map(e => e.t)])].sort((a, b) => a - b);
+  const groups = new Map();
+  c.events.forEach((e, i) => {
+    if (!groups.has(e.t)) groups.set(e.t, []);
+    groups.get(e.t).push(i);
+  });
+  const featuredEvents = new Set(c.pair.event_cuts);
+  const featuredActors = new Set(c.pair.actor_cuts);
+  const parts = [];
+  parts.push(`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(c.name)}">`);
+  parts.push(`<defs>
+    <marker id="${mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3f3f3a"/>
+    </marker>
+    <marker id="${mid}-cut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b45309"/>
+    </marker>
+  </defs>`);
+  parts.push(`<text x="0" y="11" class="axis-label">tempo →</text>`);
+  for (const t of times) {
+    const x = xOf(t);
+    parts.push(`<line x1="${x}" y1="${top}" x2="${x}" y2="${height - bottom}" class="tick"/>`);
+    if (!compact || times.length <= 6) {
+      parts.push(`<text x="${x}" y="${height - bottom + 14}" text-anchor="middle" class="tick-label">${fmt(t)}</text>`);
+    }
+  }
+  c.actors.forEach((a, idx) => {
+    const y = rowY(idx);
+    parts.push(`<line x1="${left}" y1="${y}" x2="${width - right}" y2="${y}" class="row-line"/>`);
+    const cls = ["actor-label"];
+    if (a === c.featured[0] || a === c.featured[1]) cls.push("featured");
+    if (featuredActors.has(a)) cls.push("featured-cut");
+    if (removal && removal.kind === "actor" && removal.index === idx) cls.push("removed");
+    if (!compact) cls.push("clickable");
+    const attr = compact ? "" : ` data-action="remove-actor" data-actor="${idx}"`;
+    parts.push(`<text x="${left - 8}" y="${y + 4}" text-anchor="end" class="${cls.join(" ")}"${attr}>${esc(a)}</text>`);
+  });
+  c.events.forEach((e, i) => {
+    const group = groups.get(e.t);
+    const k = group.indexOf(i);
+    const jitter = (k - (group.length - 1) / 2) * (compact ? 5 : 11);
+    const x = xOf(e.t) + jitter;
+    const y1 = rowY(e.u), y2 = rowY(e.v);
+    const removed = isEventRemoved(c, i, removal);
+    const cut = featuredEvents.has(e.eid);
+    const lineCls = ["event-line"];
+    const textCls = ["event-label"];
+    if (cut) { lineCls.push("cut"); textCls.push("cut"); }
+    if (removed) { lineCls.push("removed"); textCls.push("removed"); }
+    const marker = removed ? "" : ` marker-end="url(#${cut ? mid + "-cut" : mid})"`;
+    const attr = compact ? "" : ` data-action="remove-event" data-index="${i}" data-eid="${e.eid}"`;
+    parts.push(`<g class="event"${attr}>`);
+    parts.push(`<title>e${e.eid}: ${esc(c.actors[e.u])}→${esc(c.actors[e.v])} @ ${fmt(e.t)}</title>`);
+    parts.push(`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" class="${lineCls.join(" ")}"${marker}/>`);
+    parts.push(`<text x="${x + 5}" y="${(y1 + y2) / 2 + 4}" class="${textCls.join(" ")}">e${e.eid}</text>`);
+    parts.push(`</g>`);
+  });
+  parts.push(`</svg>`);
+  return parts.join("");
+}
+
+function removalName(c, r) {
+  if (r.kind === "actor") return c.actors[r.index];
+  if (r.kind === "event") return "e" + r.eid;
+  return `e${r.tail}→e${r.head}`;
+}
+
+function oracleHas(c, r) {
+  if (r.kind === "actor") {
+    return c.labels.actor_cuts.some(x => x.actor === c.actors[r.index]);
+  }
+  if (r.kind === "event") {
+    return c.labels.event_cuts.some(x => x.event === r.eid);
+  }
+  return c.labels.transition_cuts.some(x => x.tail === r.tail && x.head === r.head);
+}
+
+function witnessFor(c, r, broken) {
+  if (!broken.length) return null;
+  if (r.kind === "event") {
+    return broken.find(([s, w]) => !isTrivial(c, s, w)) || broken[0];
+  }
+  return broken[0];
+}
+
+function statusHTML(c) {
+  const r = state.removal;
+  if (!r) {
+    return `<div class="status"><span class="muted">
+      Clique em um ator, em um evento ou em uma transição para remover.
+      A página recalcula a alcançabilidade e mostra qual par quebrou.
+    </span></div>`;
+  }
+  const broken = brokenPairs(c, r);
+  const witness = witnessFor(c, r, broken);
+  const isCut = broken.length > 0;
+  const agrees = isCut === oracleHas(c, r);
+  const cls = agrees ? (isCut ? "cut" : "ok") : "bad";
+  const kindName = { actor: "ator", event: "evento", transition: "transição" }[r.kind];
+  const pairs = broken.length
+    ? broken.slice(0, 4).map(([s, w]) => `${esc(c.actors[s])}→${esc(c.actors[w])}`).join(", ")
+      + (broken.length > 4 ? ` +${broken.length - 4}` : "")
+    : "nenhum";
+  let verdict;
+  if (isCut) {
+    const triv = r.kind === "event" && isTrivial(c, witness[0], witness[1]);
+    verdict = `sim — testemunha <b>${esc(c.actors[witness[0]])}→${esc(c.actors[witness[1]])}</b>`
+      + (triv ? ` <span class="badge trivial">trivial por grau</span>` : "");
+  } else {
+    verdict = "não — nenhum par alcançável foi separado";
+  }
+  const extra = r.kind === "actor"
+    ? ` <span class="small muted">(pares com o ator como extremo são excluídos, por A1)</span>`
+    : "";
+  const oracle = agrees ? (oracleHas(c, r) ? "sim" : "não") : "DIVERGE";
+  return `<div class="status ${cls}">
+    <b>Removido:</b> ${kindName} <code>${esc(removalName(c, r))}</code>.
+    <b>Pares quebrados:</b> ${pairs}.
+    <b>É corte de ${kindName}:</b> ${verdict}.${extra}
+    <b>Oráculo:</b> ${oracle}.
+    <button class="chip" data-action="reset">restaurar</button>
+  </div>`;
+}
+
+function headHTML(c) {
+  return `<div class="case-head">
+    <h2>${esc(c.name)}</h2>
+    <span class="meta">W = [${fmt(c.window[0])}, ${fmt(c.window[1])}]</span>
+    <span class="meta">Δ = ${fmtDelta(c.delta)}</span>
+    <span class="meta">par destacado: <b>${esc(c.featured[0])}→${esc(c.featured[1])}</b></span>
+    <span class="meta">${c.events.length} eventos · ${c.actors.length} atores</span>
+  </div>`;
+}
+
+function featuredHTML(c) {
+  const f = c.pair;
+  const actor = f.actor_cuts.length
+    ? f.actor_cuts.map(a => `<span class="badge cut">${esc(a)}</span> <span class="mono muted">κ=${kap(f.kappa[a] ?? "?")}</span>`).join(" ")
+    : `<span class="muted">—</span>`;
+  const events = f.event_cuts.length
+    ? f.event_cuts.map(e => `<span class="badge cut">e${e}</span>`).join(" ")
+    : `<span class="muted">—</span>`;
+  const trans = f.transition_cuts.length
+    ? f.transition_cuts.map(([a, b]) => `<span class="badge cut">e${a}→e${b}</span>`).join(" ")
+    : `<span class="muted">—</span>`;
+  return `<div class="panel">
+    <h3>para o par ${esc(f.pair[0])}→${esc(f.pair[1])}</h3>
+    <div class="row"><span class="k">ator</span><span>${actor}</span></div>
+    <div class="row"><span class="k">evento</span><span>${events}</span></div>
+    <div class="row"><span class="k">transição</span><span>${trans}</span></div>
+  </div>`;
+}
+
+function listOrDash(items, render) {
+  if (!items.length) return `<p class="muted">—</p>`;
+  return `<ul>${items.map(x => `<li>${render(x)}</li>`).join("")}</ul>`;
+}
+
+function globalHTML(c) {
+  const { actor_cuts, event_cuts, transition_cuts } = c.labels;
+  return `<div class="panel">
+    <h3>conjunto global</h3>
+    <div class="row"><span class="k">ator</span><div>${listOrDash(actor_cuts, x =>
+      `<span class="badge cut">${esc(x.actor)}</span> <span class="mono muted">${esc(x.witness[0])}→${esc(x.witness[1])}</span>`)}
+    </div></div>
+    <div class="row"><span class="k">evento</span><div>${listOrDash(event_cuts, x =>
+      `<span class="badge cut">e${x.event}</span>${x.trivial ? ' <span class="badge trivial">trivial</span>' : ''} <span class="mono muted">${esc(x.witness[0])}→${esc(x.witness[1])}</span>`)}
+    </div></div>
+    <div class="row"><span class="k">transição</span><div>${listOrDash(transition_cuts, x =>
+      `<span class="badge cut">e${x.tail}→e${x.head}</span> <span class="mono muted">${esc(x.witness[0])}→${esc(x.witness[1])}</span>`)}
+    </div></div>
+  </div>`;
+}
+
+function pathsHTML(c) {
+  const s = c.actors.indexOf(c.featured[0]);
+  const w = c.actors.indexOf(c.featured[1]);
+  const { paths, truncated } = pathsFor(c, s, w, 20);
+  const title = `caminhos ${esc(c.featured[0])}→${esc(c.featured[1])}`;
+  if (!paths.length) {
+    return `<div class="panel"><h3>${title}</h3><p class="muted">o par não é alcançável.</p></div>`;
+  }
+  const count = `${paths.length}${truncated ? "+" : ""}`;
+  return `<div class="panel"><h3>${title} (${count})</h3>
+    <ol class="paths">${paths.map(p =>
+      `<li class="mono">${p.map(i => "e" + c.events[i].eid).join(" → ")}</li>`).join("")}
+    </ol></div>`;
+}
+
+function reachableHTML(c) {
+  const pairs = [];
+  for (let s = 0; s < c.actors.length; s++) {
+    const reach = reachableFrom(c, s, null);
+    for (let w = 0; w < c.actors.length; w++) {
+      if (w !== s && reach.has(w)) {
+        pairs.push(`<span class="badge mono">${esc(c.actors[s])}→${esc(c.actors[w])}</span>`);
+      }
+    }
+  }
+  return `<div class="panel"><h3>pares alcançáveis</h3>
+    ${pairs.length ? `<div class="chips">${pairs.join(" ")}</div>` : `<p class="muted">—</p>`}
+  </div>`;
+}
+
+function transitionButtons(c) {
+  if (!c.arcs.length) {
+    return `<p class="note">sem arcos de continuação neste caso.</p>`;
+  }
+  const chips = c.arcs.map(a => {
+    const on = state.removal && state.removal.kind === "transition"
+      && state.removal.tail === a.tail && state.removal.head === a.head;
+    return `<button class="chip ${on ? "active" : ""}"
+      data-action="remove-transition" data-tail="${a.tail}" data-head="${a.head}">e${a.tail}→e${a.head}</button>`;
+  }).join(" ");
+  return `<div class="arcs"><span class="small muted">continuações:</span> ${chips}</div>`;
+}
+
+function renderStream(c) {
+  return `<div class="card">
+    ${headHTML(c)}
+    <div class="legend">
+      <span><i class="swatch cut"></i>corte do par destacado</span>
+      <span><i class="swatch"></i>evento</span>
+      <span><i class="swatch off"></i>removido</span>
+      <span>clique no ator, no evento ou na continuação para remover</span>
+    </div>
+    ${timelineSVG(c)}
+    ${transitionButtons(c)}
+    <div class="panels">
+      ${featuredHTML(c)}
+      ${globalHTML(c)}
+      ${pathsHTML(c)}
+      ${reachableHTML(c)}
+    </div>
+    <p class="note">
+      A remoção de evento ou transição não exclui os extremos do par: o análogo
+      é a ponte, não a articulação. A trivialidade é do par testemunha (fonte com
+      grau de saída 1 ou alvo com grau de entrada 1), não do evento.
+    </p>
+  </div>`;
+}
+
+function ensureDag(c) {
+  if (state.dagSource === null) {
+    const f = c.actors.indexOf(c.featured[0]);
+    state.dagSource = f >= 0 ? f : 0;
+  }
+  const d = c.dags[String(state.dagSource)];
+  const reachable = d.nodes
+    .filter(n => n.kind === "omega" && n.reach && n.actor !== state.dagSource)
+    .map(n => n.actor);
+  const fw = c.actors.indexOf(c.featured[1]);
+  if (state.dagTarget === null || !reachable.includes(state.dagTarget)) {
+    state.dagTarget = reachable.includes(fw) ? fw : (reachable.length ? reachable[0] : null);
+  }
+  return d;
+}
+
+function dagControls(c, d) {
+  const sources = c.actors.map((a, i) =>
+    `<button class="chip dag ${i === state.dagSource ? "active" : ""}"
+      data-action="dag-source" data-source="${i}">r<sub>${esc(a)}</sub></button>`).join("");
+  const targets = d.nodes
+    .filter(n => n.kind === "omega" && n.reach && n.actor !== state.dagSource)
+    .map(n =>
+      `<button class="chip dag ${n.actor === state.dagTarget ? "active" : ""}"
+        data-action="dag-target" data-target="${n.actor}">ω<sub>${esc(c.actors[n.actor])}</sub></button>`).join("")
+    || `<span class="muted">nenhum</span>`;
+  return `<div class="dag-controls">
+    <span class="group"><span>fonte</span>${sources}</span>
+    <span class="group"><span>alvo</span>${targets}</span>
+  </div>`;
+}
+
+function edgePath(p, q) {
+  const dx = q.x - p.x, dy = q.y - p.y;
+  const len = Math.hypot(dx, dy) || 1;
+  const x1 = p.x + (dx / len) * 30;
+  const y1 = p.y + (dy / len) * 16;
+  const x2 = q.x - (dx / len) * 30;
+  const y2 = q.y - (dy / len) * 16;
+  const bend = Math.max(28, Math.abs(x2 - x1) / 2);
+  return `M ${x1} ${y1} C ${x1 + bend} ${y1}, ${x2 - bend} ${y2}, ${x2} ${y2}`;
+}
+
+function dagCutsHTML(d, chain, tgt) {
+  const byId = new Map(d.nodes.map(n => [n.id, n]));
+  const events = [];
+  const transitions = [];
+  for (const id of chain) {
+    const n = byId.get(id);
+    if (!n) continue;
+    if (n.kind === "event") events.push(n.eid);
+    if (n.kind === "arc") transitions.push([n.tail, n.head]);
+  }
+  events.sort((a, b) => a - b);
+  transitions.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const target = d.nodes.find(n => n.kind === "omega" && n.actor === tgt);
+  const targetLabel = target ? target.label : `ω_${tgt}`;
+  const ev = events.length
+    ? events.map(e => `<span class="badge cut">e${e}</span>`).join(" ")
+    : `<span class="muted">—</span>`;
+  const tr = transitions.length
+    ? transitions.map(([a, b]) => `<span class="badge cut">e${a}→e${b}</span>`).join(" ")
+    : `<span class="muted">—</span>`;
+  return `<div class="panels">
+    <div class="panel">
+      <h3>cadeia de dominadores de ${esc(targetLabel)}</h3>
+      <div class="row"><span class="k">eventos</span><span>${ev}</span></div>
+      <div class="row"><span class="k">transições</span><span>${tr}</span></div>
+    </div>
+  </div>`;
+}
+
+function dagSVG(c, d, tgt) {
+  const byId = new Map(d.nodes.map(n => [n.id, n]));
+  const target = d.nodes.find(n => n.kind === "omega" && n.actor === tgt);
+  const chain = new Set();
+  let x = target ? target.id : -1;
+  while (x >= 0 && !chain.has(x)) {
+    chain.add(x);
+    if (x === d.root) break;
+    x = byId.get(x).idom;
+  }
+
+  const layerOf = new Map();
+  for (const n of d.nodes) layerOf.set(n.id, n.reach ? 0 : -1);
+  layerOf.set(d.root, 0);
+  for (const v of d.topo) {
+    const nv = byId.get(v);
+    if (!nv || !nv.reach) continue;
+    const lv = layerOf.get(v);
+    for (const [a, b] of d.edges) {
+      if (a !== v) continue;
+      const nb = byId.get(b);
+      if (nb && nb.reach) layerOf.set(b, Math.max(layerOf.get(b), lv + 1));
+    }
+  }
+  let maxReach = 0;
+  for (const n of d.nodes) {
+    if (n.reach) maxReach = Math.max(maxReach, layerOf.get(n.id));
+  }
+
+  const groups = new Map();
+  for (const n of d.nodes) {
+    const l = n.reach ? layerOf.get(n.id) : maxReach + 1;
+    if (!groups.has(l)) groups.set(l, []);
+    groups.get(l).push(n);
+  }
+  for (const arr of groups.values()) arr.sort((a, b) => a.id - b.id);
+
+  const layerKeys = [...groups.keys()].sort((a, b) => a - b);
+  const maxCount = Math.max(...layerKeys.map(k => groups.get(k).length));
+  const colW = 154, rowH = 54, left = 50, top = 32;
+  const width = Math.max(640, left * 2 + (layerKeys.length - 1) * colW + 60);
+  const height = Math.max(230, top * 2 + maxCount * rowH);
+  const pos = new Map();
+  layerKeys.forEach((k, li) => {
+    const arr = groups.get(k);
+    const offset = ((maxCount - arr.length) / 2) * rowH;
+    arr.forEach((n, i) => {
+      pos.set(n.id, { x: left + li * colW, y: top + offset + i * rowH });
+    });
+  });
+
+  const mid = "dag-" + c.name.replace(/[^a-zA-Z0-9]/g, "-") + "-" + tgt;
+  const parts = [];
+  parts.push(`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="DAG de ${esc(c.name)}">`);
+  parts.push(`<defs>
+    <marker id="${mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a8a82"/>
+    </marker>
+    <marker id="${mid}-cut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b45309"/>
+    </marker>
+  </defs>`);
+
+  for (const [a, b] of d.edges) {
+    const na = byId.get(a), nb = byId.get(b);
+    const p = pos.get(a), q = pos.get(b);
+    if (!p || !q) continue;
+    const off = !na.reach || !nb.reach;
+    const dom = !off && chain.has(a) && chain.has(b) && nb.idom === a;
+    const cls = "edge" + (off ? " off" : "") + (dom ? " dom" : "");
+    const marker = off ? "" : ` marker-end="url(#${dom ? mid + "-cut" : mid})"`;
+    parts.push(`<path d="${edgePath(p, q)}" class="${cls}"${marker}/>`);
+  }
+
+  for (const n of d.nodes) {
+    const p = pos.get(n.id);
+    const cls = ["node", `node-${n.kind}`];
+    if (!n.reach) cls.push("off");
+    if (chain.has(n.id)) cls.push("on-chain");
+    if (n.kind === "omega" && n.actor === tgt) cls.push("target");
+    const attr = `class="${cls.join(" ")}"`;
+    if (n.kind === "root") {
+      parts.push(`<g ${attr}><title>${esc(n.label)}</title>
+        <circle cx="${p.x}" cy="${p.y}" r="14"/>
+        <text x="${p.x}" y="${p.y + 4}" text-anchor="middle" class="node-text">r</text></g>`);
+    } else if (n.kind === "event") {
+      parts.push(`<g ${attr}><title>e${n.eid}: ${esc(n.tail)}→${esc(n.head)} @ ${fmt(n.t)}</title>
+        <rect x="${p.x - 27}" y="${p.y - 14}" width="54" height="28" rx="6"/>
+        <text x="${p.x}" y="${p.y + 4}" text-anchor="middle" class="node-text">e${n.eid}</text></g>`);
+    } else if (n.kind === "arc") {
+      parts.push(`<g ${attr}><title>${esc(n.label)}</title>
+        <rect x="${p.x - 25}" y="${p.y - 11}" width="50" height="22" rx="5"/>
+        <text x="${p.x}" y="${p.y + 3}" text-anchor="middle" class="node-text small">${esc(n.label)}</text></g>`);
+    } else {
+      parts.push(`<g ${attr}><title>${esc(n.label)}</title>
+        <ellipse cx="${p.x}" cy="${p.y}" rx="22" ry="14"/>
+        <ellipse cx="${p.x}" cy="${p.y}" rx="17" ry="10" class="inner"/>
+        <text x="${p.x}" y="${p.y + 4}" text-anchor="middle" class="node-text">${esc(n.label)}</text></g>`);
+    }
+  }
+
+  parts.push(`</svg>`);
+  parts.push(`<div class="legend" style="margin-top:6px">
+    <span><i class="dot root"></i>raiz</span>
+    <span><i class="dot"></i>evento</span>
+    <span><i class="dot arc"></i>continuação</span>
+    <span><i class="dot omega"></i>sorvedouro</span>
+    <span><i class="swatch cut"></i>cadeia do alvo</span>
+    <span><i class="swatch off"></i>não alcançável</span>
+  </div>`);
+  parts.push(dagCutsHTML(d, chain, tgt));
+  return parts.join("");
+}
+
+function renderDag(c) {
+  const d = ensureDag(c);
+  const controls = dagControls(c, d);
+  const body = state.dagTarget === null
+    ? `<p class="note">nenhum alvo é alcançável a partir de
+       <b>${esc(c.actors[state.dagSource])}</b>; o par não existe.</p>`
+    : dagSVG(c, d, state.dagTarget);
+  return `<div class="card">
+    ${headHTML(c)}
+    ${controls}
+    ${body}
+    <p class="note">
+      A árvore é por fonte: a raiz <span class="mono">r<sub>s</sub></span> liga
+      só os eventos com cauda <span class="mono">s</span>. Os sorvedouros
+      <span class="mono">ω<sub>w</sub></span> representam os alvos. A cadeia
+      laranja é percorrida de <span class="mono">ω<sub>w</sub></span> até a raiz
+      por <span class="mono">idom</span>; por isso ela lista exatamente os cortes
+      daquele par.
+    </p>
+  </div>`;
+}
+
+const TAKE = {
+  "R8a-W1": "W1: só existe o caminho por a; a é corte para (s,w).",
+  "R8a-W2": "W2: o caminho por b aparece; a deixa de ser corte para (s,w).",
+  "R8b-W1": "W1: (s,x) nem é alcançável; não há corte para esse par.",
+  "R8b-W2": "W2: o único caminho até x passa por a, que passa a ser corte.",
+};
+
+function names(items) {
+  return items.length ? items.join(", ") : "—";
+}
+
+function miniCard(c) {
+  const actors = names(c.labels.actor_cuts.map(x => x.actor));
+  const events = names(c.labels.event_cuts.map(x => "e" + x.event));
+  const transitions = names(c.labels.transition_cuts.map(x => `e${x.tail}→e${x.head}`));
+  return `<article class="mini" data-action="case" data-case="${c.name}">
+    <h3>${esc(c.name)}</h3>
+    <div class="meta">W = [${fmt(c.window[0])}, ${fmt(c.window[1])}] · par ${esc(c.featured[0])}→${esc(c.featured[1])}</div>
+    ${timelineSVG(c, { compact: true })}
+    <div class="mini-labels">
+      ator: ${esc(actors)}<br>
+      evento: ${esc(events)}<br>
+      transição: ${esc(transitions)}
+    </div>
+    <p class="take">${esc(TAKE[c.name] || "")}</p>
+  </article>`;
+}
+
+function compareHTML() {
+  const names4 = ["R8a-W1", "R8a-W2", "R8b-W1", "R8b-W2"];
+  return `<h2>R8 — a janela muda o resultado</h2>
+    <p class="small muted">O mesmo par pode ganhar ou perder um corte quando W cresce; o conjunto global não é monótono (T5).</p>
+    <div class="compare-grid">${names4.map(n => miniCard(BY_NAME.get(n))).join("")}</div>`;
+}
+
+function sameRemoval(a, b) {
+  if (!a || !b || a.kind !== b.kind) return false;
+  if (a.kind === "actor") return a.index === b.index;
+  if (a.kind === "event") return a.index === b.index;
+  return a.tail === b.tail && a.head === b.head;
+}
+
+function toggleRemoval(next) {
+  state.removal = sameRemoval(state.removal, next) ? null : next;
+  render();
+}
+
+function render() {
+  const c = BY_NAME.get(state.name);
+  document.querySelectorAll("#case-nav button").forEach(b => {
+    b.classList.toggle("active", b.dataset.case === c.name);
+  });
+  document.querySelectorAll("#view-tabs button").forEach(b => {
+    b.classList.toggle("active", b.dataset.view === state.view);
+  });
+  document.getElementById("status").innerHTML =
+    state.view === "stream" ? statusHTML(c) : "";
+  document.getElementById("view").innerHTML =
+    state.view === "stream" ? renderStream(c) : renderDag(c);
+}
+
+document.addEventListener("click", ev => {
+  const el = ev.target.closest("[data-action]");
+  if (!el) return;
+  const action = el.dataset.action;
+  if (action === "case") {
+    state.name = el.dataset.case;
+    state.removal = null;
+    state.dagSource = null;
+    state.dagTarget = null;
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else if (action === "view") {
+    if (state.view !== el.dataset.view) {
+      state.view = el.dataset.view;
+      state.removal = null;
+    }
+    render();
+  } else if (action === "reset") {
+    state.removal = null;
+    render();
+  } else if (action === "remove-actor") {
+    toggleRemoval({ kind: "actor", index: Number(el.dataset.actor) });
+  } else if (action === "remove-event") {
+    toggleRemoval({
+      kind: "event",
+      index: Number(el.dataset.index),
+      eid: Number(el.dataset.eid),
+    });
+  } else if (action === "remove-transition") {
+    toggleRemoval({
+      kind: "transition",
+      tail: Number(el.dataset.tail),
+      head: Number(el.dataset.head),
+    });
+  } else if (action === "dag-source") {
+    state.dagSource = Number(el.dataset.source);
+    state.dagTarget = null;
+    render();
+  } else if (action === "dag-target") {
+    state.dagTarget = Number(el.dataset.target);
+    render();
+  }
+});
+
+document.getElementById("case-nav").innerHTML = CASES
+  .map(c => `<button data-action="case" data-case="${c.name}">${c.name}</button>`)
+  .join("");
+document.getElementById("view-tabs").innerHTML = `
+  <button data-action="view" data-view="stream">stream</button>
+  <button data-action="view" data-view="dag">DAG</button>`;
+document.getElementById("compare").innerHTML = compareHTML();
+render();
+</script>
+</body>
+</html>
