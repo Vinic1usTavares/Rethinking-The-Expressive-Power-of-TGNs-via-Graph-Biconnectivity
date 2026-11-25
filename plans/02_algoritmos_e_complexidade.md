@@ -4,7 +4,9 @@
 algoritmos exatos, com análise de complexidade e estratégia de manutenção
 incremental. Este plano é o elo entre a teoria e a implementação.
 
-**Status:** proposta inicial. Nenhum algoritmo implementado ou medido.
+**Status:** propostas (3.1)–(3.7) implementadas e verificadas contra o oráculo;
+features em (3.8). Dominadores de grupo (T12) e manutenção com deleção seguem em
+aberto.
 
 ---
 
@@ -206,6 +208,27 @@ e propõe aproximação com garantia.
 - **Recomendação:** reportar E como primária e UT como métrica barata. E é a que
   se reduz ao estático (T1); UT é mais forte e não se reduz. US fica para
   análise, não para produção.
+
+### 3.8 Features temporais
+
+Implementado em `tgbiconn/features.py` (2026-11-25).
+
+- `earliest_arrival`: uma passada nos eventos alcançáveis; a fonte recebe `-inf`
+  e atores inalcançáveis recebem `None`.
+- `latest_departure`: passada reversa no DAG de eventos; conta o primeiro evento
+  do caminho e exclui o caminho vazio.
+- `dominance_features`: reexporta `source_cuts` por alvo, para uso como feature.
+- `criticality_scores`: conta quantos pares alcançáveis cada evento e cada
+  transição separa; `reachable_pairs` é o denominador.
+- `kappa_flow`/`kappa_table`: corte mínimo de vértices no DAG, com capacidade 1
+  nos eventos incidentes ao ator e `K+1` nos demais nós, fluxo limitado a `K+1`;
+  resultado acima de `K` vira `∞`. Custo `O(|V|²·MF)` para a tabela; é auditoria
+  do oráculo, não o algoritmo de produção.
+
+A checagem `scripts/08_features_check.py` compara `κ` com `oracle.kappa` em 40
+streams e `Δ ∈ {0,1,∞}`, a criticalidade com a contagem por remoção e as
+distâncias com os exemplos R4, R5 e R10. Saída em
+`results/metrics/features_checks.json`.
 
 ---
 

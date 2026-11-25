@@ -909,6 +909,11 @@ verificar $R1$ ($κ=2$) e $R3$ ($κ=1$). O algoritmo de produção para ator con
 sendo o oráculo/ bitsets; a caracterização por fluxo é a definição operacional
 de $κ$, não a implementação principal.
 
+Implementado em `tgbiconn/features.py` (`kappa_flow`, `kappa_table`). A checagem
+`scripts/08_features_check.py` compara a versão por fluxo com `oracle.kappa` em
+40 streams e $Δ ∈ {0,1,∞}$; a saída fica em
+`results/metrics/features_checks.json`.
+
 ### 7.6 Complexidade
 
 | Operação | Custo | Observação |
@@ -1042,8 +1047,11 @@ definição é uma decisão, não uma lacuna acidental.
 - [x] Casos-limite (stream vazio, evento único, simultâneos, Δ=0, atores
       isolados) e invariâncias de deslocamento/renomeação
       (`tests/test_edge_cases.py`).
-- [x] $κ$ conferido por força bruta em R1 ($κ=2$) e R3 ($κ=1$); a versão por
-      fluxo fica como auditoria redundante.
+- [x] $κ$ conferido por força bruta em R1 ($κ=2$) e R3 ($κ=1$) e pela versão
+      por fluxo em 40 streams aleatórios (`scripts/08_features_check.py`).
+- [x] Features temporais de chegada, partida, dominância e criticalidade
+      verificadas contra força bruta e exemplos do memo
+      (`tgbiconn/features.py`, `tests/test_features.py`).
 - [x] Varredura de alcançabilidade corrigida para chegada mais tardia (§7.1) e
       comparada com BFS no DAG em 200 streams aleatórios.
 - [ ] Revisão do orientador registrada.
@@ -1051,8 +1059,8 @@ definição é uma decisão, não uma lacuna acidental.
 
 ### 10.2 Próximo passo
 
-$D_ev^s$, dominadores de uma fonte e cortes de evento/transição estão fechados
-contra o oráculo. Os cortes de ator têm versão exata no DAG e uma aproximação
-conservadora; falta medir a versão exata em $N$ da ordem de $10^3$ e investigar
-dominadores de grupo. A ordem continua: o oráculo é a referência, o algoritmo
-rápido é o objeto testado.
+$D_ev^s$, dominadores de uma fonte, cortes de evento/transição e as features
+temporais estão fechados contra o oráculo e a força bruta. Os cortes de ator têm
+versão exata no DAG e uma aproximação conservadora; falta medir a versão exata em
+$N$ da ordem de $10^3$ e investigar dominadores de grupo. A ordem continua: o
+oráculo é a referência, o algoritmo rápido é o objeto testado.

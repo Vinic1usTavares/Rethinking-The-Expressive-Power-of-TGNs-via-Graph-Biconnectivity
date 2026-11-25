@@ -1,0 +1,115 @@
+{
+  "schema": "tgbiconn.features-check/1",
+  "command": "python scripts/08_features_check.py",
+  "seed": 20261125,
+  "params": {
+    "streams": 40,
+    "deltas": [
+      0,
+      1,
+      "inf"
+    ]
+  },
+  "checks": {
+    "criticality_vs_bruteforce": {
+      "checked": 120,
+      "failed": 0
+    },
+    "dominance_vs_source_cuts": {
+      "checked": 432,
+      "failed": 0
+    },
+    "kappa_flow_vs_oracle": {
+      "checked": 5460,
+      "failed": 0
+    }
+  },
+  "distance_examples": {
+    "R4": {
+      "target": "w",
+      "earliest_arrival": {
+        "s": "-inf",
+        "a": 1,
+        "b": 2,
+        "w": 3
+      },
+      "latest_departure": {
+        "s": 1,
+        "a": 2,
+        "b": 3,
+        "w": null
+      },
+      "ok": true
+    },
+    "R5": {
+      "target": "w",
+      "earliest_arrival": {
+        "s": "-inf",
+        "a": 1,
+        "b": 3,
+        "w": 2
+      },
+      "latest_departure": {
+        "s": 1,
+        "a": 2,
+        "b": 2,
+        "w": null
+      },
+      "ok": true
+    },
+    "R10": {
+      "target": "w",
+      "earliest_arrival": {
+        "u": "-inf",
+        "v": 5,
+        "w": null
+      },
+      "latest_departure": {
+        "u": null,
+        "v": 1,
+        "w": null
+      },
+      "ok": true
+    }
+  },
+  "kappa_examples": {
+    "R1": {
+      "pair": [
+        "s",
+        "w"
+      ],
+      "got": {
+        "s": "inf",
+        "a": 2,
+        "w": "inf"
+      },
+      "want": {
+        "a": 2
+      },
+      "ok": true
+    },
+    "R3": {
+      "pair": [
+        "s",
+        "w"
+      ],
+      "got": {
+        "s": "inf",
+        "a": 1,
+        "w": "inf"
+      },
+      "want": {
+        "a": 1
+      },
+      "ok": true
+    }
+  },
+  "failures": [],
+  "summary": {
+    "checks": 6012,
+    "failed": 0,
+    "distance_examples_ok": true,
+    "kappa_examples_ok": true,
+    "ok": true
+  }
+}

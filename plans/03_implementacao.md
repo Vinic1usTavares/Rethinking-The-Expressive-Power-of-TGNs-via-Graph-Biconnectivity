@@ -188,10 +188,21 @@ def persistence(stream, window, step) -> dict[int, float]: ...
 ### 3.6 `Features`
 
 ```python
-def distance_features(dag, sources, window) -> np.ndarray: ...
-def dominance_features(dag, sources) -> np.ndarray: ...
-def criticality_scores(...) -> dict[int, float]: ...
+def earliest_arrival(stream, source, delta=inf) -> list[float | None]: ...
+def latest_departure(stream, target, delta=inf) -> list[float | None]: ...
+def dominance_features(stream, source, delta=inf) -> dict[int, dict[str, set]]: ...
+def criticality_scores(stream, delta=inf) -> dict[str, object]: ...
+def kappa_flow(stream, delta, source, target, actor) -> float: ...
+def kappa_table(stream, delta, source, target) -> dict[int, float]: ...
 ```
+
+`earliest_arrival` marca a fonte com `-inf` e atores inalcançáveis com `None`.
+`latest_departure` conta o primeiro evento do caminho e exclui o caminho vazio.
+`criticality_scores` conta pares alcançáveis separados por cada evento e
+transição; `reachable_pairs` é o denominador. `kappa_flow` usa Dinic com
+node-splitting: capacidade 1 nos eventos incidentes ao ator e `K+1` nos demais
+nós, com fluxo limitado a `K+1`; o resultado é `∞` quando passa de `K`. É
+auditoria, não o algoritmo de produção.
 
 ### 3.7 Modelos
 
@@ -220,8 +231,7 @@ diferença é quais features usam. Isso permite ablações limpas.
 **Gate de engenharia:** P0–P2 precisam estar estáveis antes de qualquer treino.
 Um bug no oráculo contamina os rótulos e invalida o projeto.
 
-**Status (2026-11-23):** P0–P2 concluídos; P3 com o essencial (cortes de ator
-exato e aproximado, sem `features.py`); P4 concluído para inserção em ordem
+**Status (2026-11-25):** P0–P3 concluídos; P4 concluído para inserção em ordem
 `(t, eid)`; P5 e P6 pendentes.
 
 ---

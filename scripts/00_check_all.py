@@ -11,6 +11,7 @@ COMMANDS = (
     ([sys.executable, "scripts/02_random_checks.py"], "checagens aleatorias"),
     ([sys.executable, "scripts/05_incremental_check.py"], "incremental"),
     ([sys.executable, "scripts/04_approximation_error.py"], "aproximacao de ator"),
+    ([sys.executable, "scripts/08_features_check.py"], "features"),
 )
 
 

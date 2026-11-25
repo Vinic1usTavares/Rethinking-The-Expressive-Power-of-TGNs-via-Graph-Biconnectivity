@@ -8,6 +8,7 @@ máquina.
 |---|---|---|
 | `metrics/examples_R1_R10.json` | rótulos dos 13 casos do memo, com testemunha, hash e comparação com o esperado | `scripts/01_verify_examples.py` |
 | `metrics/random_checks.json` | 100 streams aleatórios contra o oráculo e 100 grafos estáticos contra `networkx` | `scripts/02_random_checks.py` |
+| `metrics/features_checks.json` | κ por fluxo contra o oráculo, criticalidade contra força bruta e distâncias de R4/R5/R10 | `scripts/08_features_check.py` |
 | `metrics/actor_approximation.json` | recall da aproximação conservadora de cortes de ator, por `Δ`, e tabela dos exemplos | `scripts/04_approximation_error.py` |
 | `metrics/incremental_checks.json` | 100 sequências com comparação da árvore e dos cortes após cada inserção | `scripts/05_incremental_check.py` |
 
@@ -32,6 +33,10 @@ Benchmarks (gravam em `results/raw/`):
   contra o oráculo; aproximação conservadora como subconjunto; `idom` contra
   `networkx.immediate_dominators`; redução T1 contra
   `networkx.articulation_points`.
+- **features_checks:** `κ` por fluxo contra `oracle.kappa` em 40 streams e
+  `Δ ∈ {0,1,∞}`; criticalidade contra a contagem por remoção de evento/transição;
+  `dominance_features` contra `dominators.source_cuts`; chegadas mais cedo e
+  partidas mais tarde nos exemplos R4, R5 e R10; tabela `κ` de R1 e R3.
 - **actor_approximation:** a conservadora nunca produz falso positivo; o número
   reportado é o recall (cortes exatos recuperados). Em 200 streams, ficou entre
   0,76 e 0,79. R1 é o único exemplo do memo em que ela perde um corte.

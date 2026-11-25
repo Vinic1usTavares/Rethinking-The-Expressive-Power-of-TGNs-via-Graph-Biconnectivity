@@ -10,10 +10,11 @@ Os planos estão em `plans/` e o memo formal em `docs/definitions.md`.
 ## Estado
 
 O memo de definições está na versão 0.1. O oráculo de força bruta, os dominadores
-no DAG de expansão $D_{ev}^s$, os cortes de ator e os dominadores incrementais
-estão implementados. A suíte tem 225 testes (R1–R10, diferenciais, T1,
-casos-limite e incremental) e as checagens ficam em `results/metrics/`. Nada de
-rede neural foi implementado ainda.
+no DAG de expansão $D_{ev}^s$, os cortes de ator, os dominadores incrementais e
+as features temporais (distâncias, dominância, criticalidade e $\kappa$ por fluxo)
+estão implementados. A suíte tem 268 testes (R1–R10, diferenciais, T1,
+casos-limite, incremental e features) e as checagens ficam em
+`results/metrics/`. Nada de rede neural foi implementado ainda.
 
 ## Estrutura
 
@@ -45,6 +46,7 @@ Para rodar as verificações separadamente:
 .\venv\Scripts\python.exe scripts\02_random_checks.py
 .\venv\Scripts\python.exe scripts\04_approximation_error.py
 .\venv\Scripts\python.exe scripts\05_incremental_check.py
+.\venv\Scripts\python.exe scripts\08_features_check.py
 ```
 
 Os benchmarks `03` (escala) e `06` (incremental) gravam tempos em `results/raw/`.
