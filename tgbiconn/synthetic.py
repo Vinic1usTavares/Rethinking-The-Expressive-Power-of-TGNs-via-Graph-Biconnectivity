@@ -28,6 +28,7 @@ class SyntheticGraph:
     planted: dict[str, frozenset]
     labels: dict[str, frozenset]
     params: dict
+    global_labels: dict[str, frozenset]
 
 
 def _labels(stream: EventStream, delta: float, source: int, target: int):
@@ -41,7 +42,7 @@ def _build(
     actors: list[str],
     events: list[tuple[str, str, float, int]],
     delta: float,
-    planted: dict[str, frozenset],
+    planted: dict[str, frozenset] | None,
     params: dict,
     source: str = "s",
     target: str = "w",
@@ -53,6 +54,12 @@ def _build(
         actors,
     )
     labels = _labels(stream, delta, ids[source], ids[target])
+    if planted is None:
+        planted = labels
+    global_labels = {
+        "actors": frozenset(oracle.actor_cuts(stream, delta)),
+        "events": frozenset(oracle.event_cuts(stream, delta)),
+    }
     top = max((e.t for e in stream.events), default=0)
     return SyntheticGraph(
         family=family,
@@ -65,6 +72,7 @@ def _build(
         planted=planted,
         labels=labels,
         params=params,
+        global_labels=global_labels,
     )
 
 
@@ -237,11 +245,60 @@ def t_diamond(
     )
 
 
+COUNTEREXAMPLE_TRIANGLES = (
+    (0, 1, 3.0), (0, 2, 2.0), (1, 2, 1.0),
+    (3, 4, 3.0), (3, 5, 2.0), (4, 5, 1.0),
+)
+COUNTEREXAMPLE_CYCLE = (
+    (0, 1, 2.0), (1, 2, 1.0), (2, 3, 3.0),
+    (3, 4, 2.0), (4, 5, 1.0), (5, 0, 3.0),
+)
+COUNTEREXAMPLE_NAMES = ("u1", "v1", "w1", "u2", "v2", "w2")
+COUNTEREXAMPLE_NAMES_CYCLE = ("u1p", "w1p", "v1p", "u2p", "w2p", "v2p")
+
+
+def t_counterexample(seed: int = 0) -> SyntheticGraph:
+    """S9: Figura S4, dois triangulos temporais x um ciclo de 6.
+
+    Cada aresta nao-dirigida vira dois eventos dirigidos no mesmo instante, para
+    caber no modelo dirigido. O WL colide e o rotulo global de ator difere; use
+    `global_labels`, nao `labels`, nesta familia.
+    """
+    side = "triangles" if seed % 2 == 0 else "cycle"
+    edges = (
+        COUNTEREXAMPLE_TRIANGLES if side == "triangles"
+        else COUNTEREXAMPLE_CYCLE
+    )
+    names = (
+        COUNTEREXAMPLE_NAMES if side == "triangles"
+        else COUNTEREXAMPLE_NAMES_CYCLE
+    )
+    events = []
+    eid = 0
+    for u, v, t in edges:
+        events.append((names[u], names[v], t, eid))
+        eid += 1
+        events.append((names[v], names[u], t, eid))
+        eid += 1
+    return _build(
+        "S9",
+        seed,
+        list(names),
+        events,
+        math.inf,
+        None,
+        {"side": side},
+        source=names[0],
+        target=names[1],
+    )
+
+
 FAMILIES = {
     "S1": "T-Hourglass",
     "S2": "T-Cycle",
     "S4": "T-Chain",
     "S5": "T-Diamond",
+    "S9": "T-Counterexample",
 }
 
 
@@ -261,4 +318,6 @@ def generate(family: str, seed: int = 0) -> SyntheticGraph:
         return t_chain(seed, length=rng.randint(2, 5))
     if family == "S5":
         return t_diamond(seed, block=rng.choice(("order", "delta")))
+    if family == "S9":
+        return t_counterexample(seed)
     raise ValueError(f"família desconhecida: {family}")

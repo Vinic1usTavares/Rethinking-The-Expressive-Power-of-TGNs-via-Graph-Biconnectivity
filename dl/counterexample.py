@@ -12,24 +12,19 @@ from __future__ import annotations
 from itertools import permutations
 from typing import Iterable
 
+from tgbiconn.synthetic import (
+    COUNTEREXAMPLE_CYCLE as SIX_CYCLE,
+    COUNTEREXAMPLE_NAMES as NAMES,
+    COUNTEREXAMPLE_NAMES_CYCLE as NAMES_CYCLE,
+    COUNTEREXAMPLE_TRIANGLES as TWO_TRIANGLES,
+)
 from tgbiconn.temporal_graph import Event, EventStream
 
 from .temporal_wl import wl_colors, wl_signature
 
 
-NAMES = ("u1", "v1", "w1", "u2", "v2", "w2")
-NAMES_CYCLE = ("u1p", "w1p", "v1p", "u2p", "w2p", "v2p")
 # u1->u1p, v1->v1p, w1->w1p, u2->u2p, v2->v2p, w2->w2p
 BIJECTION = {0: 0, 1: 2, 2: 1, 3: 3, 4: 5, 5: 4}
-
-TWO_TRIANGLES = (
-    (0, 1, 3), (0, 2, 2), (1, 2, 1),
-    (3, 4, 3), (3, 5, 2), (4, 5, 1),
-)
-SIX_CYCLE = (
-    (0, 1, 2), (1, 2, 1), (2, 3, 3),
-    (3, 4, 2), (4, 5, 1), (5, 0, 3),
-)
 
 
 def build(edges: Iterable[tuple[int, int, float]], names) -> EventStream:

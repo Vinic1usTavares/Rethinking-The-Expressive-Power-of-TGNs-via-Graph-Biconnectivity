@@ -22,6 +22,7 @@ def test_families_registry():
         "S2": "T-Cycle",
         "S4": "T-Chain",
         "S5": "T-Diamond",
+        "S9": "T-Counterexample",
     }
 
 
@@ -112,7 +113,7 @@ def test_generate_is_deterministic_and_consistent(family, seed):
 
 def test_generate_rejects_unknown_family():
     with pytest.raises(ValueError):
-        synthetic.generate("S9")
+        synthetic.generate("S99")
 
 
 def test_invalid_parameters():

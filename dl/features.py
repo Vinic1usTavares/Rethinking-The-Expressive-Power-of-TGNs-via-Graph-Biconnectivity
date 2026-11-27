@@ -143,7 +143,10 @@ def events_reaching_target(
 
 
 def event_features(
-    stream: EventStream, delta: float, source: int, target: int
+    stream: EventStream,
+    delta: float,
+    source: int | None = None,
+    target: int | None = None,
 ) -> np.ndarray:
     if not len(stream):
         return np.zeros((0, len(EVENT_COLUMNS)), dtype=np.float32)
@@ -152,11 +155,27 @@ def event_features(
     in_deg = [0] * n
     last_tail = [None] * n
     last_head = [None] * n
-    from_s = reachable_events(stream, source, delta)
-    to_w = events_reaching_target(stream, target, delta)
+    from_s = (
+        reachable_events(stream, source, delta)
+        if source is not None
+        else [False] * n
+    )
+    to_w = (
+        events_reaching_target(stream, target, delta)
+        if target is not None
+        else [False] * n
+    )
     delta_inf, delta_norm = _delta_context(delta)
-    src_out_total = sum(1 for e in stream.events if e.u == source)
-    tgt_in_total = sum(1 for e in stream.events if e.v == target)
+    src_out_total = (
+        sum(1 for e in stream.events if e.u == source)
+        if source is not None
+        else 0
+    )
+    tgt_in_total = (
+        sum(1 for e in stream.events if e.v == target)
+        if target is not None
+        else 0
+    )
 
     rows = []
     prev_t = None
@@ -199,8 +218,8 @@ def event_features(
 def actor_features(
     stream: EventStream,
     delta: float,
-    source: int,
-    target: int,
+    source: int | None = None,
+    target: int | None = None,
     t_max: float | None = None,
 ) -> np.ndarray:
     n = stream.num_actors
@@ -225,14 +244,21 @@ def actor_features(
     now = t_max if t_max is not None else (
         stream.events[-1].t if len(stream) else 0.0
     )
-    if len(stream):
+    if source is not None and len(stream):
         arrival = core_features.earliest_arrival(stream, source, delta)
     else:
         arrival = [None] * n
-    to_w = events_reaching_target(stream, target, delta)
-    forward = actor_forward_gaps(stream, delta, source, target)
+    if target is not None:
+        to_w = events_reaching_target(stream, target, delta)
+    else:
+        to_w = [False] * n
+    if source is not None and target is not None:
+        forward = actor_forward_gaps(stream, delta, source, target)
+    else:
+        forward = [(None, False)] * n
     actor_to_w = [False] * n
-    actor_to_w[target] = True
+    if target is not None:
+        actor_to_w[target] = True
     for event, ok in zip(stream.events, to_w):
         if ok:
             actor_to_w[event.u] = True
@@ -261,8 +287,8 @@ def actor_features(
                 _squash(gap) if gap is not None else 1.0,
                 float(gap_ok),
                 _log1p(n),
-                _log1p(out_deg[source]),
-                _log1p(in_deg[target]),
+                _log1p(out_deg[source] if source is not None else 0),
+                _log1p(in_deg[target] if target is not None else 0),
                 delta_inf,
                 delta_norm,
             ]
