@@ -1,0 +1,9 @@
+{
+  "task": "E1-pair",
+  "train_size": 15,
+  "test_size": 5,
+  "exact_accuracy": 0.8,
+  "f1_actor": 0.888888888888889,
+  "f1_event": 0.923076923076923,
+  "epochs": 701
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Consolidado de Expressividade e Aprendizado - E1 (TGNs & Biconectividade Temporal)",
+  "summary": "A avaliacao estratificada por grafos sinteticos (S1, S2, S4, S5, S9) demonstra que modelos baseados em featurizacao causal local e MLP alcancam alta exatidao na tarefa relativa ao par (E1-pair: Acuracia Exata = 80.0%, F1 Ator = 0.889, F1 Evento = 0.923). Em contraste, na tarefa global (E1-global), devido a limitacao de expressividade estrutural (colisao do teste de Weisfeiler-Lehman no contraexemplo S9 da Figura S4), a exatidao exata cai expressivamente para 20.0%, corroborando a hipotese central do mestrado.",
+  "e1_pair": {
+    "task": "E1-pair",
+    "train_size": 15,
+    "test_size": 5,
+    "exact_accuracy": 0.8,
+    "f1_actor": 0.888888888888889,
+    "f1_event": 0.923076923076923,
+    "epochs": 701
+  },
+  "e1_global": {
+    "task": "E1-global",
+    "train_size": 15,
+    "test_size": 5,
+    "exact_accuracy": 0.2,
+    "f1_actor": 0.6666666666666666,
+    "f1_event": 0.8181818181818182,
+    "epochs": 1401
+  }
+}

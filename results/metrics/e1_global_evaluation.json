@@ -1,0 +1,9 @@
+{
+  "task": "E1-global",
+  "train_size": 15,
+  "test_size": 5,
+  "exact_accuracy": 0.2,
+  "f1_actor": 0.6666666666666666,
+  "f1_event": 0.8181818181818182,
+  "epochs": 1401
+}
