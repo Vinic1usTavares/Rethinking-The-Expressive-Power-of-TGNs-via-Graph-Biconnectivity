@@ -1,0 +1,9 @@
+{
+  "family": "S9",
+  "task": "global",
+  "num_graphs": 10,
+  "exact_accuracy": 0.0,
+  "f1_actor": 0.4,
+  "f1_event": 0.9,
+  "final_loss": 0.9242332577705383
+}

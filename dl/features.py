@@ -158,12 +158,12 @@ def event_features(
     from_s = (
         reachable_events(stream, source, delta)
         if source is not None
-        else [False] * n
+        else [False] * len(stream.events)
     )
     to_w = (
         events_reaching_target(stream, target, delta)
         if target is not None
-        else [False] * n
+        else [False] * len(stream.events)
     )
     delta_inf, delta_norm = _delta_context(delta)
     src_out_total = (
