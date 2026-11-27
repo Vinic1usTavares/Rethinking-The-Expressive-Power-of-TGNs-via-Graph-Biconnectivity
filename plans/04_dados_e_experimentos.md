@@ -108,10 +108,21 @@ real baixado.
   prefixo e sufixos diferentes.
 - Baseline MLP sem mensagens overfita 10 grafos: acurácia graph-level exata
   100% (101 épocas, F1 de ator e evento 1.0).
-- WL temporal dirigido: nenhuma colisão entre T-Hourglass e T-Cycle na grade
-  1..3. Em 2.700 grafos aleatórios com empates, 1 colisão; ela vem da ordem de
-  `eid` entre eventos simultâneos, que o WL ignora. Com timestamps distintos,
-  0 colisões em 4.305 grafos.
+- WL temporal dirigido: a comparação T-Hourglass × T-Cycle na grade 1..3 não
+  serve como C1, porque as duas famílias sempre diferem em `n` e `m`; a
+  diferença de tamanho já separa as assinaturas. O par válido é o da Figura S4
+  de Souza et al. (2022): dois triângulos temporais disjuntos × um ciclo de 6,
+  com TCTs locais isomorfas e mesmo `n`/`m`.
+- Nesse par, o WL não-dirigido (tempo estritamente crescente, eventos
+  simultâneos em paralelo) colide em todas as rodadas 0..6 e as cores dos nós
+  correspondentes são iguais. Os rótulos globais de corte de ator diferem:
+  nenhum ator nos triângulos, todos os 6 no ciclo (`scripts/12` e
+  `results/metrics/wl_counterexample.json`). É um limite de expressividade para
+  a tarefa global “existe ator de corte?”, não para o par consultado.
+- Em 2.700 grafos aleatórios com empates, 1 colisão; ela vem da ordem de `eid`
+  entre eventos simultâneos, que o WL ignora. Com timestamps distintos, 0
+  colisões em 4.305 grafos. Para a tarefa relativa ao par, os testes feitos não
+  produziram colisão estrutural; a colisão estrutural aparece na tarefa global.
 
 ---
 

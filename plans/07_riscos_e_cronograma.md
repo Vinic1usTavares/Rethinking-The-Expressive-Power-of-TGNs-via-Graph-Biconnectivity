@@ -48,6 +48,11 @@ não vender a definição errada como “a” generalização.
 A auditoria de `01`, §6.1, existe para descobrir isso cedo, na fase de extensão,
 não no fim do projeto.
 
+**Status (2026-11-27):** a comparação 1:1 S1×S2 não era válida (tamanhos
+diferentes). O par verificado da Figura S4 colide no WL e tem rótulos globais de
+corte de ator diferentes. Plano B ativado para a tarefa global; a tarefa
+relativa ao par continua sem contraexemplo estrutural nos testes feitos.
+
 ### R3 — All-sources é caro demais
 
 | Campo | Conteúdo |

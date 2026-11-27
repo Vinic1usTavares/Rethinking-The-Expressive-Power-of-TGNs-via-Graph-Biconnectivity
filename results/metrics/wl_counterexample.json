@@ -1,0 +1,46 @@
+{
+  "variant": "undirected_strict_time",
+  "n": 6,
+  "m": 6,
+  "rounds": 6,
+  "wl_same": true,
+  "node_colors_match": {
+    "u1": true,
+    "v1": true,
+    "w1": true,
+    "u2": true,
+    "v2": true,
+    "w2": true
+  },
+  "two_triangles": {
+    "reachable_pairs": 12,
+    "actor_cuts": [],
+    "event_cuts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "six_cycle": {
+    "reachable_pairs": 20,
+    "actor_cuts": [
+      "u1p",
+      "w1p",
+      "v1p",
+      "u2p",
+      "w2p",
+      "v2p"
+    ],
+    "event_cuts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  }
+}

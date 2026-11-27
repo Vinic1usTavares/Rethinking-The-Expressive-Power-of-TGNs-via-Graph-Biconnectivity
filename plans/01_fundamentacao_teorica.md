@@ -353,6 +353,12 @@ A construção precisa ser **verificada por código**: calcular as cores do WL e
 rótulos de corte, e salvar um JSON com o par e o resultado. Um contraexemplo
 “no papel” não conta.
 
+**Status (2026-11-27):** C1 não é testável com os geradores atuais de S1/S2,
+porque eles sempre diferem em `n` e `m`. O par verificado é o da Figura S4 de
+Souza et al.: o WL não-dirigido colide e os rótulos globais de corte de ator
+diferem (nenhum × todos). Isso refuta H2 na forma global, mas não na forma
+relativa ao par consultado; a distinção está em `04`, §1.7.
+
 ### 6.3 Estratégia de prova
 
 - Lema 1: o temporal-WL é local — a cor de um ator após `T` iterações depende

@@ -13,6 +13,7 @@ import random
 from collections import defaultdict
 from pathlib import Path
 
+from dl import counterexample
 from dl.temporal_wl import wl_signature
 from tgbiconn import oracle, synthetic
 from tgbiconn.reachability import reachable_by_search
@@ -31,6 +32,10 @@ def part_a():
         for right in range(1, 4):
             a = synthetic.t_hourglass(left=left, right=right)
             b = synthetic.t_cycle(left=left, right=right)
+            same_size = (
+                a.stream.num_actors == b.stream.num_actors
+                and len(a.stream) == len(b.stream)
+            )
             for rounds in range(5):
                 sa = wl_signature(
                     a.stream,
@@ -45,19 +50,33 @@ def part_a():
                     target=b.target,
                 )
                 same = sa == sb
-                rows.append(
-                    {
-                        "left": left,
-                        "right": right,
-                        "rounds": rounds,
-                        "same": same,
-                        "n_a": a.stream.num_actors,
-                        "n_b": b.stream.num_actors,
-                    }
-                )
-                if same:
-                    hits.append(rows[-1])
-    return {"comparisons": rows, "hits": hits}
+                row = {
+                    "left": left,
+                    "right": right,
+                    "rounds": rounds,
+                    "same": same,
+                    "same_size": same_size,
+                    "n_a": a.stream.num_actors,
+                    "n_b": b.stream.num_actors,
+                    "m_a": len(a.stream),
+                    "m_b": len(b.stream),
+                }
+                rows.append(row)
+                # so conta colisao quando n e m batem; caso contrario a
+                # diferenca de tamanho ja separa as assinaturas.
+                if same and same_size:
+                    hits.append(row)
+    return {
+        "comparisons": rows,
+        "hits": hits,
+        "num_matched_pairs": sum(
+            1 for row in rows if row["same_size"] and row["rounds"] == 0
+        ),
+        "note": (
+            "S1 e S2 diferem em n e m em toda a grade; a comparacao 1:1 "
+            "nao testa o C1. O par valido esta em wl_counterexample.json."
+        ),
+    }
 
 
 def random_stream(rng, n, m, t_max):
@@ -180,6 +199,7 @@ def main() -> int:
         8000, seed=1, distinct_times=True, include_eid=True,
         deltas=(math.inf, 1.0, 2.0),
     )
+    counter = counterexample.report(rounds=6)
 
     if distinct["num_ambiguous"] == 0 and distinct_eid["num_ambiguous"] == 0:
         if ties["num_ambiguous"] > 0:
@@ -191,19 +211,28 @@ def main() -> int:
     else:
         conclusion = "positivo_estrutural"
 
+    global_positive = counter["wl_same"] and (
+        counter["two_triangles"]["actor_cuts"]
+        != counter["six_cycle"]["actor_cuts"]
+    )
     out = {
         "variant": "directed",
         "conclusion": conclusion,
+        "conclusion_global": (
+            "positivo_estrutural" if global_positive else "negativo"
+        ),
         "s1_vs_s2": a,
         "random_with_ties": ties,
         "random_distinct_times": distinct,
         "random_distinct_times_with_eid": distinct_eid,
+        "counterexample": counter,
     }
     path = Path("results/metrics/wl_search.json")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, indent=2), encoding="utf-8")
 
-    print(f"S1xS2 colisoes: {len(a['hits'])}")
+    print(f"S1xS2 com mesmo tamanho: {a['num_matched_pairs']} pares")
+    print(f"S1xS2 colisoes validas: {len(a['hits'])}")
     print(
         f"com empates: {ties['num_reachable']} grafos, "
         f"{ties['num_groups']} assinaturas, "
@@ -218,7 +247,14 @@ def main() -> int:
         f"tempos distintos + eid: {distinct_eid['num_reachable']} grafos, "
         f"{distinct_eid['num_ambiguous']} ambiguas"
     )
-    print(f"conclusao: {conclusion}")
+    print(f"conclusao par consultado: {conclusion}")
+    print(f"conclusao tarefa global: {out['conclusion_global']}")
+    if global_positive:
+        print(
+            "  WL igual; atores de corte: "
+            f"{len(counter['two_triangles']['actor_cuts'])} vs "
+            f"{len(counter['six_cycle']['actor_cuts'])}"
+        )
     return 0
 
 

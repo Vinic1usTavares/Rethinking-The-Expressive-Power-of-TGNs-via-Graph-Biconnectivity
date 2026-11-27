@@ -12,6 +12,7 @@ COMMANDS = (
     ([sys.executable, "scripts/05_incremental_check.py"], "incremental"),
     ([sys.executable, "scripts/04_approximation_error.py"], "aproximacao de ator"),
     ([sys.executable, "scripts/08_features_check.py"], "features"),
+    ([sys.executable, "scripts/12_wl_counterexample.py"], "contraexemplo WL"),
 )
 
 
