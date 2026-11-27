@@ -28,25 +28,32 @@ class GraphSample:
     event_ids: np.ndarray
 
 
-def build_sample(graph: SyntheticGraph) -> GraphSample:
+def build_sample(graph: SyntheticGraph, task: str = "pair") -> GraphSample:
     stream = graph.stream
-    actor_x, event_x = snapshot(
-        stream, graph.delta, graph.source, graph.target
-    )
+    if task == "global":
+        actor_x, event_x = snapshot(stream, graph.delta, None, None)
+        target_labels = graph.global_labels
+        actor_mask = np.ones(stream.num_actors, dtype=bool)
+    else:
+        actor_x, event_x = snapshot(
+            stream, graph.delta, graph.source, graph.target
+        )
+        target_labels = graph.labels
+        actor_mask = np.ones(stream.num_actors, dtype=bool)
+        actor_mask[[graph.source, graph.target]] = False
+
     n = stream.num_actors
     m = len(stream)
     actor_y = np.zeros(n, dtype=np.float32)
-    for v in graph.labels["actors"]:
+    for v in target_labels["actors"]:
         actor_y[int(v)] = 1.0
     event_y = np.zeros(m, dtype=np.float32)
     eid_to_index = {
         event.eid: i for i, event in enumerate(stream.events)
     }
-    for eid in graph.labels["events"]:
+    for eid in target_labels["events"]:
         event_y[eid_to_index[int(eid)]] = 1.0
 
-    actor_mask = np.ones(n, dtype=bool)
-    actor_mask[[graph.source, graph.target]] = False
     event_mask = np.ones(m, dtype=bool)
     return GraphSample(
         family=graph.family,
