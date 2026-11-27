@@ -5,7 +5,9 @@ sintéticos com gargalos plantados, (ii) ganho preditivo em benchmarks reais e
 (iii) viabilidade computacional em streaming. O plano separa o que tem ground
 truth do que é avaliação downstream.
 
-**Status:** proposta inicial. Nenhum dataset baixado; nenhum experimento rodado.
+**Status:** piloto sintético em andamento. Gerador S1/S2/S4/S5, features
+cortadas em `t_max`, baseline MLP e WL temporal implementados. Nenhum dataset
+real baixado.
 
 ---
 
@@ -96,6 +98,20 @@ truth do que é avaliação downstream.
 - Fase principal: 10.000–100.000 grafos, variando família e dificuldade.
 - O treino é barato (grafos pequenos); o gargalo é a geração e o rótulo exato.
   Paralelizar a geração; cachear em disco.
+
+### 1.7 Piloto atual
+
+- `tgbiconn/synthetic.py` gera S1, S2, S4 e S5; `planted` e `labels` batem com
+  o oráculo por remoção em todos os parâmetros testados.
+- `dl/` contém features por evento/ator cortadas em `t_max`, arrays com máscaras
+  e split por grafo. O teste de vazamento compara dois streams com o mesmo
+  prefixo e sufixos diferentes.
+- Baseline MLP sem mensagens overfita 10 grafos: acurácia graph-level exata
+  100% (101 épocas, F1 de ator e evento 1.0).
+- WL temporal dirigido: nenhuma colisão entre T-Hourglass e T-Cycle na grade
+  1..3. Em 2.700 grafos aleatórios com empates, 1 colisão; ela vem da ordem de
+  `eid` entre eventos simultâneos, que o WL ignora. Com timestamps distintos,
+  0 colisões em 4.305 grafos.
 
 ---
 
