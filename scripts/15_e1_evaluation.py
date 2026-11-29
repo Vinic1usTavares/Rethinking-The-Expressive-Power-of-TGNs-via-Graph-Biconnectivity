@@ -64,7 +64,7 @@ def run_experiment(task: str = "pair", epochs: int = 2500) -> dict:
     }
     out_path = Path(f"results/metrics/e1_{task}_evaluation.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(metrics, indent=2, ensure_ascii=False), encoding="utf-8")
+    out_path.write_text(json.dumps(metrics, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
     return metrics
 
 

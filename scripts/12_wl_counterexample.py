@@ -17,7 +17,7 @@ def main() -> int:
     out = counterexample.report(rounds=6)
     path = Path("results/metrics/wl_counterexample.json")
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(out, indent=2), encoding="utf-8")
+    path.write_text(json.dumps(out, indent=2), encoding="utf-8", newline="\n")
 
     print("WL igual:", out["wl_same"])
     print("cores correspondentes iguais:", all(out["node_colors_match"].values()))

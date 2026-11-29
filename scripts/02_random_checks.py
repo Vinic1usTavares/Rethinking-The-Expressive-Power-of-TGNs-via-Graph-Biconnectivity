@@ -191,7 +191,7 @@ def main():
 
     target = ROOT / "results" / "metrics" / "random_checks.json"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    target.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
     for name, item in summary.items():
         print(f"{name:32} {item['checked']:5} checagens  {item['failed']:3} falhas")

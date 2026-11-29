@@ -275,7 +275,7 @@ def main():
     target = ROOT / "results" / "metrics" / "features_checks.json"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(
-        json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
     )
 
     for name, item in summary.items():

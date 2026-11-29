@@ -95,7 +95,7 @@ def main():
     }
     target = ROOT / "results" / "metrics" / "actor_approximation.json"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    target.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
     print(f"{'delta':>6} {'casos':>6} {'exatos':>7} {'cons':>5} {'perdidos':>9} {'recall':>8}")
     for name, item in by_delta.items():

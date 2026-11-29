@@ -41,7 +41,7 @@ def main() -> int:
 
     out_path = Path("results/metrics/e2_delta_robustness.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
+    out_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
     print(f"Resultados E2 salvos em {out_path}")
     return 0
 

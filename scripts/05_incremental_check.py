@@ -97,7 +97,7 @@ def main():
     }
     target = ROOT / "results" / "metrics" / "incremental_checks.json"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    target.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
     print(f"{idom_checks} comparações de idom, {cut_checks} de cortes")
     print(f"{len(failures)} falhas -> {target.relative_to(ROOT)}")

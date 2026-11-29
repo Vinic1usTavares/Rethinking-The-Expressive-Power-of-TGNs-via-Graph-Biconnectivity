@@ -176,7 +176,7 @@ def main():
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     html = TEMPLATE.read_text(encoding="utf-8").replace("__DATA__", data)
     TARGET.parent.mkdir(parents=True, exist_ok=True)
-    TARGET.write_text(html, encoding="utf-8")
+    TARGET.write_text(html, encoding="utf-8", newline="\n")
 
     total_events = sum(len(c["events"]) for c in cases)
     print(f"{len(cases)} casos, {total_events} eventos")

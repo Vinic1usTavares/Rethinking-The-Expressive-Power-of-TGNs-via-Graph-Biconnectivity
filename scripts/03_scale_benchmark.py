@@ -88,7 +88,7 @@ def main():
     }
     target = ROOT / "results" / "raw" / "scale_benchmark.json"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    target.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
     print(f"{'N':>6} {'V':>4} {'delta':>6} {'M':>8} {'evento':>8} {'trans':>8} {'ator':>8}")
     for r in rows:

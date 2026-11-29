@@ -229,7 +229,7 @@ def main() -> int:
     }
     path = Path("results/metrics/wl_search.json")
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(out, indent=2), encoding="utf-8")
+    path.write_text(json.dumps(out, indent=2), encoding="utf-8", newline="\n")
 
     print(f"S1xS2 com mesmo tamanho: {a['num_matched_pairs']} pares")
     print(f"S1xS2 colisoes validas: {len(a['hits'])}")

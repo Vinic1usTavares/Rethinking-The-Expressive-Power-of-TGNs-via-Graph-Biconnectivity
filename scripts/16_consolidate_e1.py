@@ -29,7 +29,7 @@ def main() -> int:
 
     out_path = Path("results/metrics/e1_consolidated_report.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    out_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
     print(f"Relatorio consolidado salvo em {out_path}")
     print(json.dumps(report, indent=2, ensure_ascii=False))
     return 0

@@ -11,6 +11,9 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "hypothesis>=6", "networkx>=3"]
+# O torch CPU é instalado à parte:
+# pip install torch --index-url https://download.pytorch.org/whl/cpu
+dl = ["numpy>=1.26", "matplotlib>=3.8"]
 
 [tool.setuptools.packages.find]
 include = ["tgbiconn*", "dl*"]

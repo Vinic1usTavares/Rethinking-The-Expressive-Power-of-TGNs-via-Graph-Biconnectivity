@@ -12,20 +12,26 @@ Os planos estão em `plans/` e o memo formal em `docs/definitions.md`.
 O memo de definições está na versão 0.1. O oráculo de força bruta, os dominadores
 no DAG de expansão $D_{ev}^s$, os cortes de ator, os dominadores incrementais e
 as features temporais (distâncias, dominância, criticalidade e $\kappa$ por fluxo)
-estão implementados. A suíte tem 268 testes (R1–R10, diferenciais, T1,
-casos-limite, incremental e features) e as checagens ficam em
-`results/metrics/`. Nada de rede neural foi implementado ainda.
+estão implementados. A suíte tem 360 testes (R1–R10, diferenciais, T1,
+casos-limite, incremental, features e DL) e as checagens ficam em
+`results/metrics/`.
+
+A extensão neural tem um piloto com **MLP sobre features causais**, sem message
+passing. TGN, TGAT e PINT ainda **não** foram implementados. O E1 será refeito
+com 100 grafos × 5 seeds e as figuras de E1 serão geradas a partir dos JSONs
+(ver `plans/04_dados_e_experimentos.md`).
 
 ## Estrutura
 
 ```
 tgbiconn/       stream, alcançabilidade, DAG/dominadores, oráculo e cortes
+dl/             features causais, dados, MLP, WL temporal e contraexemplo
 tests/          testes e exemplos do memo
 scripts/        verificações, medições e runner único
 results/        métricas em JSON (ver `results/README.md`)
 ```
 
-## Como rodar
+## Como rodar (núcleo)
 
 ```
 .\venv\Scripts\python.exe -m pip install -e ".[dev]"
@@ -38,6 +44,23 @@ Para o benchmark incremental (grava em `results/raw/`):
 ```
 .\venv\Scripts\python.exe scripts\06_incremental_benchmark.py
 ```
+
+## Ambiente neural (Python 3.12)
+
+O núcleo continua só com a stdlib. A extensão neural usa um ambiente separado,
+`venv312/`, que é ignorado pelo Git:
+
+```
+py -3.12 -m venv venv312
+.\venv312\Scripts\python.exe -m pip install -U pip
+.\venv312\Scripts\python.exe -m pip install -e ".[dev,dl]"
+.\venv312\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+.\venv312\Scripts\python.exe scripts\00_check_env.py
+.\venv312\Scripts\python.exe -m pytest -q
+```
+
+O extra `dl` instala `numpy` e `matplotlib`; o `torch` é instalado à parte para
+garantir a roda CPU.
 
 Para rodar as verificações separadamente:
 

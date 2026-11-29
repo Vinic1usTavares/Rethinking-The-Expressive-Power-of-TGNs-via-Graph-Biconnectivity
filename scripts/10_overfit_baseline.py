@@ -73,7 +73,7 @@ def main() -> int:
     }
     path = Path("results/metrics/dl_overfit.json")
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(out, indent=2), encoding="utf-8")
+    path.write_text(json.dumps(out, indent=2), encoding="utf-8", newline="\n")
 
     if exact < 1.0:
         print("overfit nao chegou a 100%", file=sys.stderr)

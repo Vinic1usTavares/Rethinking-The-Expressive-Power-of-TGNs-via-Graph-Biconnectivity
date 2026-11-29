@@ -4,15 +4,17 @@
 estratégia de testes e as regras de reprodutibilidade. O código é um artefato do
 projeto, não um detalhe.
 
-**Status:** proposta inicial. Nenhum módulo implementado.
+**Status (2026-11-28):** P0–P4 concluídos; P5 em piloto (MLP sobre features
+causais, sem TGN/TGAT/PINT); P6 em andamento (E1/E6 e figuras).
 
 ---
 
-## 0. Restrições do ambiente (medidas em 2026-11-17)
+## 0. Restrições do ambiente (medidas em 2026-11-28)
 
 | Item | Situação | Consequência |
 |---|---|---|
-| Python | 3.14.4 no `venv/`, sem pacotes | **Não usar 3.14**; criar ambiente 3.11/3.12 para PyTorch/PyG |
+| Python do núcleo | 3.14.3 no `.venv/`, só stdlib + pytest/hypothesis/networkx | Núcleo e checagens determinísticas |
+| Python neural | 3.12.10 no `venv312/`, com NumPy, Matplotlib e Torch CPU | Extensão neural e figuras |
 | CPU | Ryzen 5 5500U, 6C/12T | Prototipagem e experimentos pequenos viáveis |
 | RAM | 15,4 GB | Limitar datasets grandes; usar streaming |
 | GPU | AMD Radeon integrada, sem CUDA | Treino pesado em nuvem (Colab/Kaggle/cloud) |
@@ -20,8 +22,13 @@ projeto, não um detalhe.
 | Dados | nenhum baixado | Começar por synthetic; reais depois |
 
 **Decisão D12:** o ambiente de produção é Python 3.11 ou 3.12, com PyTorch CPU.
-O Python 3.14 fica apenas para scripts leves, se necessário. O `venv/` atual
-deve ser recriado; não instalar PyTorch nele sem verificar compatibilidade.
+O Python 3.14 fica apenas para o núcleo, que não depende de NumPy/PyTorch.
+
+**Estado do `venv312/` (2026-11-28):** Python 3.12.10, `numpy 2.5.5`,
+`matplotlib 3.11.2`, `torch 2.15.0+cpu` (`torch.cuda.is_available() == False`),
+`pytest 9.2.0`, `hypothesis 6.170.23`, `networkx 3.7`. O ambiente é ignorado
+pelo Git. `scripts/00_check_env.py` verifica versões e imports; a suíte completa
+passa com `360 passed`.
 
 ---
 
@@ -341,7 +348,8 @@ imports funcionam.
 
 ## 10. Critérios de aceite
 
-- [ ] `python scripts/00_check_env.py` passa em ambiente limpo.
+- [x] `python scripts/00_check_env.py` passa em ambiente limpo
+      (`venv312`, 2026-11-28).
 - [ ] `pytest` verde, com ≥ 80% de cobertura nos módulos centrais.
 - [ ] Pipeline completo roda em um fixture pequeno e produz JSON.
 - [ ] Todo resultado tem config, seed, commit e comando.

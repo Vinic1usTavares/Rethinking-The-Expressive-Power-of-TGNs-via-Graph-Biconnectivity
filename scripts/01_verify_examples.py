@@ -108,7 +108,7 @@ def main():
     }
     target = ROOT / "results" / "metrics" / "examples_R1_R10.json"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    target.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
     for c, ms in zip(cases, timings):
         print(f"{c['case']:9} {'ok' if c['ok'] else 'FALHOU'}  {ms:8.2f} ms")

@@ -124,6 +124,13 @@ real baixado.
   colisões em 4.305 grafos. Para a tarefa relativa ao par, os testes feitos não
   produziram colisão estrutural; a colisão estrutural aparece na tarefa global.
 
+**Atualização (2026-11-28).** Os números de E1 hoje versionados
+(`e1_pair_evaluation.json`, `e1_global_evaluation.json`) vêm de 15 grafos de
+treino e 5 de teste, uma seed, e não devem ser citados como resultado final. O
+E1 será refeito com o protocolo de 100 grafos × 5 seeds descrito em §4. O mesmo
+vale para `e2_delta_robustness.json`: o script não variava `Δ` e será substituído
+pelo E6 (§4).
+
 ---
 
 ## 2. Dados reais
@@ -206,6 +213,26 @@ feito em validação; o teste é tocado uma vez.
 - **Aceite:** proposta ≥ 95% no hard; baselines ≤ 80%; diferença significativa
   (IC 95% não sobreposto ou teste pareado).
 
+**Protocolo da disciplina (2026-11-28).** O piloto atual (15 grafos de treino,
+5 de teste, uma seed) não sustenta os números de E1. O E1 será refeito com:
+
+- **100 grafos**: 20 seeds por família em S1, S2, S4, S5 e S9. No S9, as seeds
+  são balanceadas (10 triângulos, 10 ciclos).
+- **Split por grafo** 70/15/15, estratificado por família e, no S9, por lado;
+  nenhum grafo aparece em mais de uma partição.
+- **5 seeds de treino**; validação usada para early stopping; teste tocado uma
+  única vez ao final.
+- **Duas tarefas**: E1-pair (par consultado) e E1-global (cortes existenciais).
+  O S9 é reportado **à parte** do agregado, porque é o contraexemplo de
+  expressividade e não deve contaminar a acurácia média.
+- **Métricas**: acurácia exata graph-level, F1 de ator e de evento, média ±
+  desvio e IC 95% entre seeds.
+- **Baseline atual**: MLP sobre features causais, **sem message passing**. Os
+  resultados não devem ser descritos como “TGN”; a limitação de TGNs continua
+  sustentada pelo argumento do WL temporal, não por uma TGN treinada.
+- **Aceite da disciplina**: pipeline reproduzível por um comando, teste
+  intocado, S9 separado e todos os números com dispersão entre seeds.
+
 ### E2 — Ablações
 
 - (a) Só earliest arrival vs. earliest arrival + dominância (paralelo a SPD-WL
@@ -253,6 +280,20 @@ feito em validação; o teste é tocado uma vez.
 - Medir degradação de acurácia e de estabilidade dos cortes.
 - **Aceite:** degradação graciosa; documentar o ponto de ruptura.
 
+**Protocolo da disciplina (2026-11-28).** O script atual
+`scripts/17_e2_robustness.py` está mal rotulado: chama o experimento de E2
+(que no plano são ablações), não varia `Δ` de fato e treina/avalia nos mesmos
+grafos. Ele será corrigido e renomeado para E6:
+
+- `Δ ∈ {0, 1, 2, 5, ∞}`, com os rótulos recalculados pelo oráculo para cada
+  valor (helper `relabel` em `tgbiconn/synthetic.py`).
+- Split treino/teste disjunto, com as mesmas seeds de grafo em todos os `Δ`.
+- **5 seeds de treino**; média ± desvio por `Δ`.
+- Saída em `results/metrics/e6_delta_robustness.json` e figura
+  `results/figures/e6_delta_robustness.png`.
+- **Aceite:** cada `Δ` altera os rótulos quando aplicável; nenhum grafo é usado
+  em treino e teste; a degradação é reportada sem escolher a melhor seed.
+
 ### E7 — Controles negativos e sanidade
 
 - Features aleatórias, dominância embaralhada, só topologia estática.
@@ -291,22 +332,48 @@ feito em validação; o teste é tocado uma vez.
 ```
 results/
   metrics/
-    synthetic_e1.json
-    ablations_e2.json
-    real_e3.json
-    case_study_e4.json
-    efficiency_e5.json
-    robustness_e6.json
+    e1_pair_evaluation.json
+    e1_global_evaluation.json
+    e1_consolidated_report.json
+    e1_runs.json
+    e6_delta_robustness.json
+    ablations_e2.json          # futuro (E2 = ablações)
+    real_e3.json               # futuro
+    case_study_e4.json         # futuro
+    efficiency_e5.json         # futuro
   figures/
+    e1_accuracy_by_task.png
+    e1_accuracy_by_task.pdf
     e1_accuracy_by_family.png
-    e2_ablation.png
-    e3_bridge_strata.png
-    e5_scaling.png
+    e1_accuracy_by_family.pdf
+    e1_f1_actor_event.png
+    e1_f1_actor_event.pdf
+    e1_training_curves.png
+    e1_training_curves.pdf
+    e1_s9_counterexample.png
+    e1_s9_counterexample.pdf
+    e6_delta_robustness.png
+    e6_delta_robustness.pdf
 configs/
   synthetic/*.yaml
   real/*.yaml
   ablations/*.yaml
 ```
+
+**Figuras de E1 (disciplina).** Geradas por `scripts/18_e1_figures.py` a partir
+apenas dos JSONs de E1, em PNG 300 dpi e PDF:
+
+1. `e1_accuracy_by_task`: acurácia exata E1-pair × E1-global, com IC 95%.
+2. `e1_accuracy_by_family`: acurácia por família × tarefa, com barras de erro;
+   S9 em painel separado ou destacado.
+3. `e1_f1_actor_event`: F1 de ator e de evento por tarefa.
+4. `e1_training_curves`: loss e acurácia exata por época (média entre seeds,
+   com faixa de desvio).
+5. `e1_s9_counterexample`: painel S9 (triângulos × ciclo) para a tarefa global,
+   deixando explícito o 0% e a distribuição de predições.
+
+Cada figura deve citar no rodapé o número de grafos, seeds e comando de
+reprodução. Nenhum número pode ser digitado à mão.
 
 Cada JSON contém: config hash, seed, commit, hardware, métricas por família/
 dataset/strata, tempo, memória.
