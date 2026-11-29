@@ -406,16 +406,17 @@ results/
     e1_training_curves.pdf
     e1_s9_counterexample.png
     e1_s9_counterexample.pdf
-    e6_delta_robustness.png
-    e6_delta_robustness.pdf
+    e6_delta_robustness.png    # futuro
+    e6_delta_robustness.pdf    # futuro
 configs/
   synthetic/*.yaml
   real/*.yaml
   ablations/*.yaml
 ```
 
-**Figuras de E1 (disciplina).** Geradas por `scripts/18_e1_figures.py` a partir
-apenas dos JSONs de E1, em PNG 300 dpi e PDF:
+**Figuras de E1 (disciplina).** Geradas e versionadas por
+`scripts/18_e1_figures.py` (`.\venv312\Scripts\python.exe scripts\18_e1_figures.py`)
+a partir apenas dos JSONs de E1, em PNG 300 dpi e PDF:
 
 1. `e1_accuracy_by_task`: acurácia exata E1-pair × E1-global, com IC 95%.
 2. `e1_accuracy_by_family`: acurácia por família × tarefa, com barras de erro;

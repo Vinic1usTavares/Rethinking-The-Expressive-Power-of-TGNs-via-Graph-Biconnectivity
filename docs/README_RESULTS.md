@@ -29,6 +29,8 @@ O objetivo central foi investigar a expressividade de TGNs na tarefa de biconect
     cortes positivos e é um caso trivial. Em Δ = 5 e Δ = ∞ a acurácia em todos
     os grafos cai para 87,5% por um falso positivo em um grafo sem cortes.
     Resultado em `results/metrics/e6_delta_robustness.json`.
+  - **Figuras de E1**: cinco figuras em `results/figures/` (PNG 300 dpi e PDF),
+    geradas por `scripts/18_e1_figures.py` apenas a partir dos JSONs.
 
 ## 3. Conclusão Principal para a Tese
 O **MLP sobre features causais** (sem message passing, e não uma TGN treinada)

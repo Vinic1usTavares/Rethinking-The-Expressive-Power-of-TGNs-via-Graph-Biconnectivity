@@ -5,7 +5,7 @@ estratégia de testes e as regras de reprodutibilidade. O código é um artefato
 projeto, não um detalhe.
 
 **Status (2026-11-28):** P0–P4 concluídos; P5 em piloto (MLP sobre features
-causais, sem TGN/TGAT/PINT); P6 em andamento (E1/E6 e figuras).
+causais, sem TGN/TGAT/PINT); P6 concluído (E1/E6 e figuras de E1).
 
 ---
 
