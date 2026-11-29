@@ -278,7 +278,7 @@ $W=[t_0,t_1]$; $G|_W$ keeps the events with $t\in W$.
 The tie-break is part of the instance, not a preprocessing detail. Changing it can change
 which temporal paths exist and therefore which cuts are labeled. The implementation exposes
 this through \texttt{EventStream}, which sorts by $(t,\mathrm{eid})$ and rejects duplicate
-\emph{eids} and self-loops (\texttt{tgbiconn/temporal\_graph.py}).
+\emph{eids} and self-loops (\texttt{tgbiconn/\allowbreak temporal\_\allowbreak graph.py}).
 
 \begin{definition}[Time-respecting path and reachability]
 \label{def:path}
@@ -464,7 +464,7 @@ reachability. The correct object is a group dominator (Section~\ref{sec:group}),
 dominator.
 \end{remark}
 
-\subsection{Group dominators and the multiplicity $\kappa$}
+\subsection{Group dominators and the multiplicity \texorpdfstring{$\kappa$}{kappa}}
 \label{sec:group}
 
 \begin{definition}[Dominator and group dominator]
@@ -514,16 +514,17 @@ suffices. R1 has $\kappa=2$.
 \end{itemize}
 
 The implementation computes $\kappa$ by max-flow in the expansion DAG
-(\texttt{tgbiconn.features.\_kappa\_in\_DAG} and \texttt{kappa\_flow}). Give every event
+(\texttt{tgbiconn.\allowbreak features.\allowbreak \_kappa\_\allowbreak in\_\allowbreak DAG} and
+\texttt{kappa\_flow}). Give every event
 node incident to $v$ capacity $1$ and every other node capacity $k+1$, where $k=|S_v|$;
 connect consecutive nodes with capacity $k+1$. By max-flow/min-cut, a flow of value at most
 $k$ uses only unit-capacity nodes, hence is a subset of $S_v$; a flow of value $k+1$ means
 no subset of $S_v$ separates the pair, and the function returns $\infty$. The brute-force
-oracle \texttt{tgbiconn.oracle.kappa} enumerates subsets and is used only for auditing.
+oracle \texttt{tgbiconn.\allowbreak oracle.\allowbreak kappa} enumerates subsets and is used only for auditing.
 
 \paragraph{The conservative approximation.}
 \label{sec:conservative}
-The function \texttt{tgbiconn.biconnectivity.conservative\_actor\_cuts} reports actor $v$
+The function \texttt{tgbiconn.\allowbreak biconnectivity.\allowbreak conservative\_\allowbreak actor\_\allowbreak cuts} reports actor $v$
 for $(s,w)$ when some event $e\in S_v$ is an event cut for $(s,w)$. Since an event cut is a
 single-node dominator, the approximation is computable from the idom chain alone, and it is
 sound: every reported cut is a true actor cut, because removing $v$ removes $e$ and
@@ -1042,8 +1043,9 @@ Two triangles & $\varnothing$ & $\{0,1,2,3,4,5\}$\\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:s9-labels} reports the labels computed by \texttt{dl.counterexample.report}
-and stored in \texttt{results/metrics/wl\_counterexample.json}. The two triangles have no
+Table~\ref{tab:s9-labels} reports the labels computed by
+\texttt{dl.\allowbreak counterexample.\allowbreak report}
+and stored in \texttt{results/\allowbreak metrics/\allowbreak wl\_\allowbreak counterexample.json}. The two triangles have no
 global actor cut: removing one actor destroys paths inside its own triangle, but every
 remaining pair is either in the other triangle or has the removed actor as an endpoint, so
 the existential condition is not witnessed. The 6-cycle has all six actors as global cuts:
@@ -1724,7 +1726,7 @@ expansion DAG. ``Implemented'' means the component exists in the repository and 
 Component & Implementation & Cost & Status\\
 \midrule
 Expansion DAG (one source) & \texttt{build\_dag} & $O(N+A)$ & implemented\\
-Dominator tree (one source) & \texttt{immediate\_dominators} & $O(NA)$ worst, near-linear & implemented\\
+Dominator tree (one source) & \texttt{immediate\_\allowbreak dominators} & $O(NA)$ worst, near-linear & implemented\\
 Event/transition cuts (all targets) & \texttt{source\_cuts} & $O(N+A)$ after idom & implemented\\
 All sources, event/transition & loop over \texttt{source\_cuts} & $O(n(N+A))$ & implemented\\
 $\kappa$ for one actor & \texttt{kappa\_flow} & one $\mathrm{MF}$ & implemented\\
@@ -2029,17 +2031,17 @@ the deterministic checks of Section~\ref{sec:checks}. The last four rows are pro
 placeholders and are not used for any reported number.}
 \label{tab:status}
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}p{4.4cm}p{4.0cm}p{2.1cm}p{3.2cm}@{}}
+\begin{tabular}{@{}p{4.2cm}p{4.1cm}p{3.3cm}p{2.9cm}@{}}
 \toprule
 Component & File / symbol & Status & Used in results\\
 \midrule
-Temporal graph, events, hash & \texttt{tgbiconn/temporal\_graph.py} & implemented, tested & yes\\
+Temporal graph, events, hash & \texttt{tgbiconn/\allowbreak temporal\_\allowbreak graph.py} & implemented, tested & yes\\
 Expansion DAG & \texttt{expansion.py}, \texttt{build\_dag} & implemented, tested & yes\\
 Dominators, idom labels & \texttt{dominators.py} & implemented, tested & yes\\
-Exact actor cuts (oracle) & \texttt{biconnectivity.exact\_actor\_cuts} & implemented, tested & labels only\\
-Conservative actor cuts & \texttt{biconnectivity.conservative\_actor\_cuts} & implemented, tested & yes (baseline)\\
+Exact actor cuts (oracle) & \texttt{biconnectivity.\allowbreak exact\_\allowbreak actor\_\allowbreak cuts} & implemented, tested & labels only\\
+Conservative actor cuts & \texttt{biconnectivity.\allowbreak conservative\_\allowbreak actor\_\allowbreak cuts} & implemented, tested & yes (baseline)\\
 $\kappa$ by max-flow & \texttt{features.kappa\_flow} & implemented, tested & yes (audit)\\
-Incremental dominators & \texttt{incremental.IncrementalDominators} & implemented, tested & benchmark\\
+Incremental dominators & \texttt{incremental.\allowbreak Incremental\allowbreak Dominators} & implemented, tested & benchmark\\
 Temporal 1-WL & \texttt{dl/temporal\_wl.py} & implemented, tested & S9, search\\
 S9 counterexample & \texttt{dl/counterexample.py} & implemented, tested & S9\\
 Causal features & \texttt{dl/features.py} & implemented, tested & E1, E6\\
@@ -2265,7 +2267,7 @@ not vacuous: they do carry enough signal for the easy cases. A TGN or a Temporal
 GD-Attention could in principle do better, but this paper does not train either, and the
 comparison is not made.
 
-\subsection{E6: robustness to the wait $\Delta$}
+\subsection{E6: robustness to the wait \texorpdfstring{$\Delta$}{Delta}}
 \label{sec:e6}
 
 \paragraph{Protocol.}
@@ -2284,6 +2286,7 @@ non-empty'' restricts to test graphs that have at least one positive cut. ``Grap
 counts the $40$ generated graphs with at least one actor or event cut. The standard
 deviations are $0.0$ across the three model seeds for every entry.}
 \label{tab:e6}
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
 $\Delta$ & Graphs w/ actor cuts & w/ event cuts & Test w/ cuts & Exact & Exact non-empty & Actor F1 & Event F1\\
@@ -2350,9 +2353,9 @@ that matter.
 \subsection{Incremental maintenance}
 \label{sec:incremental}
 
-\texttt{tgbiconn.incremental.IncrementalDominators} maintains the dominator tree under event
+\texttt{tgbiconn.\allowbreak incremental.\allowbreak Incremental\allowbreak Dominators} maintains the dominator tree under event
 insertion and recomputes the affected labels. The development benchmark in
-\texttt{plans/02\_algoritmos\_e\_complexidade.md} reports a speedup of roughly $160\times$ to
+\texttt{plans/\allowbreak 02\_\allowbreak algoritmos\_\allowbreak e\_\allowbreak complexidade.md} reports a speedup of roughly $160\times$ to
 $5{,}400\times$ over full recomputation for streams of $200$ to $2{,}000$ events. The raw
 JSON is not versioned, the measurement is from the development machine, and it is therefore
 \emph{indicative}, not a reproducible artifact. The correctness of the incremental structure
@@ -2500,133 +2503,8 @@ actor, and that the right invariant is a multiplicity, not a distance. We hope t
 and the counterexample are useful even before the proposed architecture is trained.
 
 % ============================================================
-\begin{thebibliography}{99}
-% ============================================================
-
-\bibitem{zhang2024biconnectivity}
-Bohang Zhang, Shengjie Luo, Liwei Wang, and Di He.
-\newblock Rethinking the expressive power of {GNNs} via graph biconnectivity.
-\newblock \emph{arXiv preprint arXiv:2301.09505}, 2024.
-
-\bibitem{souza2022pint}
-Amauri Souza, Diego Mesquita, Samuel Kaski, and Vikas Garg.
-\newblock Provably expressive temporal graph networks.
-\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2022.
-
-\bibitem{rossi2020tgn}
-Emanuele Rossi, Ben Chamberlain, Fabrizio Frasca, Davide Eynard, Federico Monti, and
-Michael Bronstein.
-\newblock Temporal graph networks for deep learning on dynamic graphs.
-\newblock \emph{arXiv preprint arXiv:2006.10637}, 2020.
-
-\bibitem{xu2020tgat}
-Da Xu, Chuanwei Ruan, Evren Korpeoglu, Sushant Kumar, and Kannan Achan.
-\newblock Inductive representation learning on temporal graphs.
-\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2020.
-
-\bibitem{xu2019gin}
-Keyulu Xu, Weihua Hu, Jure Leskovec, and Stefanie Jegelka.
-\newblock How powerful are graph neural networks?
-\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2019.
-
-\bibitem{lengauer1979}
-Thomas Lengauer and Robert Endre Tarjan.
-\newblock A fast algorithm for finding dominators in a flowgraph.
-\newblock \emph{ACM Transactions on Programming Languages and Systems}, 1(1):121--141, 1979.
-
-\bibitem{cooper2001}
-Keith D. Cooper, Timothy J. Harvey, and Ken Kennedy.
-\newblock A simple, fast dominance algorithm.
-\newblock \emph{Software Practice and Experience}, 4:1--10, 2001.
-
-\bibitem{menger1927}
-Karl Menger.
-\newblock Zur allgemeinen {K}urventheorie.
-\newblock \emph{Fundamenta Mathematicae}, 10:96--115, 1927.
-
-\bibitem{cai1992}
-Jin-Yi Cai, Martin F\"urer, and Neil Immerman.
-\newblock An optimal lower bound on the number of variables for graph identification.
-\newblock \emph{Combinatorica}, 12(4):389--410, 1992.
-
-\bibitem{grohe2017}
-Martin Grohe.
-\newblock \emph{Descriptive Complexity, Canonisation, and Definable Graph Structure Theory}.
-\newblock Cambridge University Press, 2017.
-
-\bibitem{holme2012}
-Petter Holme and Jari Saram\"aki.
-\newblock Temporal networks.
-\newblock \emph{Physics Reports}, 519(3):97--125, 2012.
-
-\bibitem{dinic1970}
-Yefim A. Dinic.
-\newblock Algorithm for solution of a problem of maximum flow in networks with power
-estimation.
-\newblock \emph{Soviet Mathematics Doklady}, 11:1277--1280, 1970.
-
-\bibitem{clrs2009}
-Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein.
-\newblock \emph{Introduction to Algorithms}, 3rd edition.
-\newblock MIT Press, 2009.
-
-\bibitem{kazemi2020}
-Seyed Mehran Kazemi, Rishab Goel, Kshitij Jain, Ivan Kobyzev, Akshay Sethi, Peter Forsyth,
-and Pascal Poupart.
-\newblock Representation learning for dynamic graphs: A survey.
-\newblock \emph{Journal of Machine Learning Research}, 21(70):1--73, 2020.
-
-\bibitem{weisfeiler1968}
-Boris Weisfeiler and Andrei Leman.
-\newblock A reduction of a graph to a canonical form and an algebra arising during this
-reduction.
-\newblock \emph{Nauchno-Technicheskaya Informatsia}, 2(9):12--16, 1968.
-
-\bibitem{velickovic2018gat}
-Petar Veli\v{c}kovi\'c, Guillem Cucurull, Arantxa Casanova, Adriana Romero, Pietro Li\`o,
-and Yoshua Bengio.
-\newblock Graph attention networks.
-\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2018.
-
-\bibitem{ba2016layernorm}
-Jimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey E. Hinton.
-\newblock Layer normalization.
-\newblock \emph{arXiv preprint arXiv:1607.06450}, 2016.
-
-\bibitem{kingma2015adam}
-Diederik P. Kingma and Jimmy Ba.
-\newblock Adam: A method for stochastic optimization.
-\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2015.
-
-\bibitem{paszke2019pytorch}
-Adam Paszke, Sam Gross, Francisco Massa, Adam Lerer, James Bradbury, Gregory Chanan,
-Trevor Killeen, Zeming Lin, Natalia Gimelshein, Luca Antiga, Alban Desmaison, Andreas
-K\"opf, Edward Yang, Zachary DeVito, Martin Raison, Alykhan Tejani, Sasank Chilamkurthy,
-Benoit Steiner, Lu Fang, Junjie Bai, and Soumith Chintala.
-\newblock {PyTorch}: An imperative style, high-performance deep learning library.
-\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2019.
-
-\bibitem{harris2020numpy}
-Charles R. Harris, K. Jarrod Millman, St\'efan J. van der Walt, Ralf Gommers, Pauli
-Virtanen, David Cournapeau, Eric Wieser, Julian Taylor, Sebastian Berg, Nathaniel J.
-Smith, Robert Kern, Matti Picus, Stephan Hoyer, Marten H. van Kerkwijk, Matthew Brett,
-Allan Haldane, Jaime Fern\'andez del R\'io, Mark Wiebe, Pearu Peterson, Pierre
-G\'erard-Marchant, Kevin Sheppard, Tyler Reddy, Warren Weckesser, Hameer Abbasi, Christoph
-Gohlke, and Travis E. Oliphant.
-\newblock Array programming with {NumPy}.
-\newblock \emph{Nature}, 585:357--362, 2020.
-
-\bibitem{hagberg2008networkx}
-Aric A. Hagberg, Daniel A. Schult, and Pieter J. Swart.
-\newblock Exploring network structure, dynamics, and function using {NetworkX}.
-\newblock In \emph{Proceedings of the 7th Python in Science Conference (SciPy)}, 2008.
-
-\bibitem{bu2019temporal}
-Jianhua Bu, Yuxia Sun, and Jianye Yang.
-\newblock Temporal betweenness centrality in dynamic graphs.
-\newblock \emph{International Journal of Data Science and Analytics}, 2019.
-
-\end{thebibliography}
+\bibliographystyle{plain}
+\bibliography{references}
 
 % ============================================================
 \appendix
@@ -2669,7 +2547,7 @@ $\idom(\omega_w)$ to $r_s$ (excluding $r_s$), which is the chain enumerated by
 \texttt{\_ancestors}.
 \end{corollary}
 
-\subsection{Correctness of the max-flow computation of $\kappa$}
+\subsection{Correctness of the max-flow computation of \texorpdfstring{$\kappa$}{kappa}}
 \label{app:kappa-flow}
 
 \begin{lemma}
@@ -2713,7 +2591,7 @@ endpoints (removing a cycle only shortens it). Hence after $|N|-1$ rounds the pr
 exactly reachability.
 \end{proof}
 
-\subsection{Why the numeric $\kappa$ is not claimed for 2-FWL}
+\subsection{Why the numeric \texorpdfstring{$\kappa$}{kappa} is not claimed for 2-FWL}
 \label{app:kappa-2fwl}
 
 Theorem~\ref{thm:2fwl} proves the boolean threshold $\kappa_v(s,w)=1$. The general value is a
