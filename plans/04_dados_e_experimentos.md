@@ -423,7 +423,8 @@ a partir apenas dos JSONs de E1, em PNG 300 dpi e PDF:
    S9 em painel separado ou destacado.
 3. `e1_f1_actor_event`: F1 de ator e de evento por tarefa.
 4. `e1_training_curves`: loss e acurácia exata por época (média entre seeds,
-   com faixa de desvio).
+   com faixa de desvio). As curvas usam treino/validação de S1/S2/S4; S5/S9
+   não entram na validação e por isso não aparecem nelas.
 5. `e1_s9_counterexample`: painel S9 (triângulos × ciclo) para a tarefa global,
    deixando explícito o 0% e a distribuição de predições.
 

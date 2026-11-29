@@ -68,7 +68,7 @@ Figuras de E1 (PNG 300 dpi + PDF, geradas só a partir dos JSONs acima):
 | `figures/e1_accuracy_by_task.*` | acurácia exata por tarefa, com IC 95% |
 | `figures/e1_accuracy_by_family.*` | acurácia por família; S9 em painel separado |
 | `figures/e1_f1_actor_event.*` | F1 de ator e de evento por tarefa |
-| `figures/e1_training_curves.*` | loss e acurácia por época, média ± desvio entre runs |
+| `figures/e1_training_curves.*` | loss e acurácia por época, média ± desvio entre runs (treino/validação de S1/S2/S4) |
 | `figures/e1_s9_counterexample.*` | S9 global por lado e distribuição de desfechos |
 
 ```
