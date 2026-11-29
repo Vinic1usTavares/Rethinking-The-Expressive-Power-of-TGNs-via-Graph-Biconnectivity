@@ -1,0 +1,307 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{rossi2020tgn}
+\citation{xu2020tgat}
+\citation{holme2012}
+\citation{kazemi2020}
+\citation{xu2019gin}
+\citation{zhang2024biconnectivity}
+\citation{souza2022pint}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{2}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{2}{Introduction}{section.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{The central structural fact.}{2}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Contributions.}{2}{section*.3}\protected@file@percent }
+\citation{zhang2024biconnectivity}
+\@writefile{toc}{\contentsline {paragraph}{What this paper is not.}{3}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Organization.}{4}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Preliminaries and Temporal Graph Biconnectivity}{4}{section.2}\protected@file@percent }
+\newlabel{sec:prelim}{{2}{4}{Preliminaries and Temporal Graph Biconnectivity}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Temporal graphs, paths, and reachability}{4}{subsection.2.1}\protected@file@percent }
+\newlabel{sec:paths}{{2.1}{4}{Temporal graphs, paths, and reachability}{subsection.2.1}{}}
+\newlabel{def:temporal-graph}{{2.1}{4}{Temporal graph}{theorem.2.1}{}}
+\newlabel{def:path}{{2.2}{4}{Time-respecting path and reachability}{theorem.2.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Three removal semantics and three cut notions}{4}{subsection.2.2}\protected@file@percent }
+\newlabel{sec:cuts}{{2.2}{4}{Three removal semantics and three cut notions}{subsection.2.2}{}}
+\newlabel{def:removals}{{2.3}{4}{Removals}{theorem.2.3}{}}
+\newlabel{def:actor-cut}{{2.4}{5}{Temporal actor cut, A1}{theorem.2.4}{}}
+\newlabel{def:pair-cut}{{2.5}{5}{Pair certificate, A2}{theorem.2.5}{}}
+\newlabel{lem:a1-a2}{{2.6}{5}{A1 $\Leftrightarrow $ A2}{theorem.2.6}{}}
+\newlabel{def:event-cut}{{2.7}{5}{Temporal event cut, B1}{theorem.2.7}{}}
+\newlabel{def:transition-cut}{{2.8}{5}{Temporal transition cut, B2}{theorem.2.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}The canonical expansion DAG}{5}{subsection.2.3}\protected@file@percent }
+\newlabel{sec:dag}{{2.3}{5}{The canonical expansion DAG}{subsection.2.3}{}}
+\newlabel{def:dag}{{2.9}{5}{Expansion DAG $D^s_{\mathrm {ev}}$}{theorem.2.9}{}}
+\newlabel{lem:path}{{2.10}{5}{Path correspondence}{theorem.2.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces The subdivided expansion DAG for a source $s$. Event nodes are blue, arc nodes orange, the root green, and sinks red. An event cut is an event node that dominates $\omega _w$; a transition cut is an arc node that dominates $\omega _w$; an actor cut is a \emph  {set} $S_v$ that dominates $\omega _w$ and need not contain a single dominating node (R1).}}{6}{figure.caption.6}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:dag}{{1}{6}{The subdivided expansion DAG for a source $s$. Event nodes are blue, arc nodes orange, the root green, and sinks red. An event cut is an event node that dominates $\omega _w$; a transition cut is an arc node that dominates $\omega _w$; an actor cut is a \emph {set} $S_v$ that dominates $\omega _w$ and need not contain a single dominating node (R1)}{figure.caption.6}{}}
+\newlabel{lem:removal}{{2.11}{6}{Removal correspondence}{theorem.2.11}{}}
+\newlabel{rem:no-contract}{{2.12}{6}{Why not contract an actor}{theorem.2.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Group dominators and the multiplicity $\kappa $}{6}{subsection.2.4}\protected@file@percent }
+\newlabel{sec:group}{{2.4}{6}{Group dominators and the multiplicity $\kappa $}{subsection.2.4}{}}
+\newlabel{def:dom}{{2.13}{6}{Dominator and group dominator}{theorem.2.13}{}}
+\newlabel{thm:a3}{{2.14}{6}{A1 $\Leftrightarrow $ A2 $\Leftrightarrow $ A3}{theorem.2.14}{}}
+\newlabel{def:kappa}{{2.15}{6}{Multiplicity $\kappa $}{theorem.2.15}{}}
+\newlabel{sec:conservative}{{2.4}{7}{The conservative approximation}{section*.7}{}}
+\@writefile{toc}{\contentsline {paragraph}{The conservative approximation.}{7}{section*.7}\protected@file@percent }
+\newlabel{prop:hierarchy}{{2.16}{7}{Hierarchy}{theorem.2.16}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}The static reduction and what it does not cover}{7}{subsection.2.5}\protected@file@percent }
+\newlabel{sec:static}{{2.5}{7}{The static reduction and what it does not cover}{subsection.2.5}{}}
+\newlabel{thm:t1}{{2.17}{7}{T1: static reduction}{theorem.2.17}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces The canonical examples. Notation $x\to y@t$ is the event $(x,y,t)$; $\Delta =\infty $ unless stated. The table records the actor, event, and transition labels and the lesson each example carries. These are the regression cases used by the test suite.}}{8}{table.caption.8}\protected@file@percent }
+\newlabel{tab:examples}{{1}{8}{The canonical examples. Notation $x\to y@t$ is the event $(x,y,t)$; $\Delta =\infty $ unless stated. The table records the actor, event, and transition labels and the lesson each example carries. These are the regression cases used by the test suite}{table.caption.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.6}Global quantifiers and non-monotonicity}{8}{subsection.2.6}\protected@file@percent }
+\newlabel{sec:global}{{2.6}{8}{Global quantifiers and non-monotonicity}{subsection.2.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces R5: the underlying undirected graph is the cycle $s-a-w-b-s$, which has no cut vertex and no bridge. The temporal order invalidates the route through $b$ because $b\to w$ occurs at time $2$, before $s\to b$ at time $3$. Hence $a$ is a temporal actor cut and $e_1,e_2$ are event cuts, although the static graph is biconnected. This is the minimal witness that temporal biconnectivity is not an import of the static notion.}}{9}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:r5}{{2}{9}{R5: the underlying undirected graph is the cycle $s-a-w-b-s$, which has no cut vertex and no bridge. The temporal order invalidates the route through $b$ because $b\to w$ occurs at time $2$, before $s\to b$ at time $3$. Hence $a$ is a temporal actor cut and $e_1,e_2$ are event cuts, although the static graph is biconnected. This is the minimal witness that temporal biconnectivity is not an import of the static notion}{figure.caption.9}{}}
+\newlabel{prop:nonmonotone}{{2.18}{9}{Non-monotonicity}{theorem.2.18}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.7}Block-cut structures: what is computable and what is open}{9}{subsection.2.7}\protected@file@percent }
+\newlabel{sec:blockcut}{{2.7}{9}{Block-cut structures: what is computable and what is open}{subsection.2.7}{}}
+\@writefile{toc}{\contentsline {paragraph}{(i) Structural bridge-block tree of the expansion DAG.}{9}{section*.10}\protected@file@percent }
+\citation{menger1927}
+\citation{zhang2024biconnectivity}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Static versus temporal biconnectivity. The temporal column is the object formalized in this paper; the ``object in $\setbox \z@ \hbox {\mathsurround \z@ $\textstyle D$}\mathaccent "0362{D}^s_{\mathrm  {ev}}$'' column is what the implementation computes. The last row is open.}}{10}{table.caption.13}\protected@file@percent }
+\newlabel{tab:static-temporal}{{2}{10}{Static versus temporal biconnectivity. The temporal column is the object formalized in this paper; the ``object in $\D ^s_{\mathrm {ev}}$'' column is what the implementation computes. The last row is open}{table.caption.13}{}}
+\@writefile{toc}{\contentsline {paragraph}{(ii) Per-source dominator ``criticality tree''.}{10}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{(iii) Semantic temporal block-cut tree.}{10}{section*.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.8}Relation to the static theory of Zhang et al.}{10}{subsection.2.8}\protected@file@percent }
+\newlabel{sec:relation}{{2.8}{10}{Relation to the static theory of Zhang et al}{subsection.2.8}{}}
+\citation{souza2022pint}
+\citation{weisfeiler1968}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Limitations of Existing Temporal GNNs}{11}{section.3}\protected@file@percent }
+\newlabel{sec:limits}{{3}{11}{Limitations of Existing Temporal GNNs}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Temporal 1-WL and its implemented variant}{11}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:wl}{{3.1}{11}{Temporal 1-WL and its implemented variant}{subsection.3.1}{}}
+\newlabel{eq:wl}{{1}{11}{Temporal 1-WL and its implemented variant}{equation.1}{}}
+\newlabel{def:wl-sig}{{3.1}{11}{Temporal 1-WL signature}{theorem.3.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}The S9 counterexample}{11}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:s9}{{3.2}{11}{The S9 counterexample}{subsection.3.2}{}}
+\newlabel{def:s9}{{3.2}{11}{S9}{theorem.3.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces S9: two temporal triangles versus a temporal 6-cycle. Each undirected edge is represented by two directed events at the same timestamp; the labels on the arrows are the timestamps. The bijection is $u_1\leftrightarrow u_1'$, $v_1\leftrightarrow v_1'$, $w_1\leftrightarrow w_1'$, and the same for the second component. Under this bijection the two graphs have the same multiset of local (time, direction) patterns at every node, but their global actor-cut labels are $\varnothing $ and all six actors, respectively.}}{12}{figure.caption.14}\protected@file@percent }
+\newlabel{fig:s9}{{3}{12}{S9: two temporal triangles versus a temporal 6-cycle. Each undirected edge is represented by two directed events at the same timestamp; the labels on the arrows are the timestamps. The bijection is $u_1\leftrightarrow u_1'$, $v_1\leftrightarrow v_1'$, $w_1\leftrightarrow w_1'$, and the same for the second component. Under this bijection the two graphs have the same multiset of local (time, direction) patterns at every node, but their global actor-cut labels are $\varnothing $ and all six actors, respectively}{figure.caption.14}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Local pattern of S9. Because each undirected edge contributes both directions at the same timestamp, the multiset of incident $(\tau ,\text  {direction})$ pairs at a node is determined by the multiset of incident edge times. The table lists those times; the correspondence under $\phi $ is exact. This is the first invariant used in the proof of Theorem~\ref {thm:s9-collision}; Table~\ref {tab:s9-neighborhoods} gives the typed neighborhoods that make the induction work.}}{12}{table.caption.15}\protected@file@percent }
+\newlabel{tab:s9-pattern}{{3}{12}{Local pattern of S9. Because each undirected edge contributes both directions at the same timestamp, the multiset of incident $(\tau ,\text {direction})$ pairs at a node is determined by the multiset of incident edge times. The table lists those times; the correspondence under $\phi $ is exact. This is the first invariant used in the proof of Theorem~\ref {thm:s9-collision}; Table~\ref {tab:s9-neighborhoods} gives the typed neighborhoods that make the induction work}{table.caption.15}{}}
+\newlabel{thm:s9-collision}{{3.3}{12}{Temporal 1-WL collides on S9}{theorem.3.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Typed neighborhoods of S9. The type of a node is its incident-time set: $A=\{1,2\}$, $B=\{1,3\}$, $C=\{2,3\}$. Each entry lists $(\tau ,\text  {type of the other endpoint})$ for the incident edges. The multisets at $v$ and $\phi (v)$ are equal for every $v$, even though the graphs are not isomorphic: the time-3 edges of the cycle connect the two triangles, so the neighbor identities differ while the neighbor types agree. This is the second invariant used in the proof of Theorem~\ref {thm:s9-collision}.}}{13}{table.caption.16}\protected@file@percent }
+\newlabel{tab:s9-neighborhoods}{{4}{13}{Typed neighborhoods of S9. The type of a node is its incident-time set: $A=\{1,2\}$, $B=\{1,3\}$, $C=\{2,3\}$. Each entry lists $(\tau ,\text {type of the other endpoint})$ for the incident edges. The multisets at $v$ and $\phi (v)$ are equal for every $v$, even though the graphs are not isomorphic: the time-3 edges of the cycle connect the two triangles, so the neighbor identities differ while the neighbor types agree. This is the second invariant used in the proof of Theorem~\ref {thm:s9-collision}}{table.caption.16}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}The global actor-cut labels differ}{13}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:s9-labels}{{3.3}{13}{The global actor-cut labels differ}{subsection.3.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces S9 labels from the brute-force oracle. The two graphs have the same number of actors and events, the same temporal 1-WL signature, and the same event-cut set, but their global actor-cut sets are disjoint in size: none versus all six. The label that separates them is the existential global task ``does there exist an actor cut?''.}}{14}{table.caption.17}\protected@file@percent }
+\newlabel{tab:s9-labels}{{5}{14}{S9 labels from the brute-force oracle. The two graphs have the same number of actors and events, the same temporal 1-WL signature, and the same event-cut set, but their global actor-cut sets are disjoint in size: none versus all six. The label that separates them is the existential global task ``does there exist an actor cut?''}{table.caption.17}{}}
+\newlabel{cor:s9-mptgn}{{3.4}{14}{MP-TGNs inherit the S9 limitation}{theorem.3.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}A per-node MLP cannot separate the global task}{14}{subsection.3.4}\protected@file@percent }
+\newlabel{sec:mlp-impossibility}{{3.4}{14}{A per-node MLP cannot separate the global task}{subsection.3.4}{}}
+\newlabel{thm:mlp-s9}{{3.5}{14}{MLP impossibility on S9-global}{theorem.3.5}{}}
+\citation{zhang2024biconnectivity}
+\newlabel{rem:mlp-scope}{{3.6}{15}{What the theorem does and does not say}{theorem.3.6}{}}
+\newlabel{rem:s9-variants}{{3.7}{15}{Variants used by E1}{theorem.3.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Distance-only temporal profiles are not actor-cut expressive}{15}{subsection.3.5}\protected@file@percent }
+\newlabel{sec:dist-insufficient}{{3.5}{15}{Distance-only temporal profiles are not actor-cut expressive}{subsection.3.5}{}}
+\newlabel{def:dist-profile}{{3.8}{15}{Distance profile}{theorem.3.8}{}}
+\newlabel{thm:dist-insufficient}{{3.9}{15}{Distance-only insufficiency}{theorem.3.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Random search for temporal 1-WL collisions on small pair-relative tasks (\texttt  {scripts/11\_wl\_search.py}). The search groups graphs by $(n,m,\Delta ,\text  {signature})$ and counts groups that contain both labels. The first row has timestamp ties; the second uses distinct timestamps; the third adds the event identifier. The single tie-induced ambiguity disappears when \texttt  {eid} is included.}}{16}{table.caption.18}\protected@file@percent }
+\newlabel{tab:wlsearch}{{6}{16}{Random search for temporal 1-WL collisions on small pair-relative tasks (\texttt {scripts/11\_wl\_search.py}). The search groups graphs by $(n,m,\Delta ,\text {signature})$ and counts groups that contain both labels. The first row has timestamp ties; the second uses distinct timestamps; the third adds the event identifier. The single tie-induced ambiguity disappears when \texttt {eid} is included}{table.caption.18}{}}
+\newlabel{cor:eta}{{3.10}{16}{Adding the spread does not help}{theorem.3.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6}Empirical WL search}{16}{subsection.3.6}\protected@file@percent }
+\newlabel{sec:wlsearch}{{3.6}{16}{Empirical WL search}{subsection.3.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}T-GD-WL: A Distance--Dominator--Multiplicity WL}{17}{section.4}\protected@file@percent }
+\newlabel{sec:tgdwl}{{4}{17}{T-GD-WL: A Distance--Dominator--Multiplicity WL}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Pair profiles}{17}{subsection.4.1}\protected@file@percent }
+\newlabel{sec:profiles}{{4.1}{17}{Pair profiles}{subsection.4.1}{}}
+\newlabel{def:dom-profile}{{4.1}{17}{Dominator profile}{theorem.4.1}{}}
+\newlabel{def:kappa-profile}{{4.2}{17}{Multiplicity profile}{theorem.4.2}{}}
+\newlabel{def:pair-profile}{{4.3}{17}{Temporal pair profile}{theorem.4.3}{}}
+\citation{zhang2024biconnectivity}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces T-GD-WL$(G,\Delta ,W,R)$}}{18}{algorithm.1}\protected@file@percent }
+\newlabel{alg:tgdwl}{{1}{18}{T-GD-WL$(G,\Delta ,W,R)$}{algorithm.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}The algorithm}{18}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:tgdwl-alg}{{4.2}{18}{The algorithm}{subsection.4.2}{}}
+\newlabel{def:tgdwl-sig}{{4.4}{18}{T-GD-WL signature}{theorem.4.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}The dominator profile is complete for event and transition cuts}{19}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:dom-complete}{{4.3}{19}{The dominator profile is complete for event and transition cuts}{subsection.4.3}{}}
+\newlabel{thm:dom-complete}{{4.5}{19}{Dominator completeness for event and transition cuts}{theorem.4.5}{}}
+\newlabel{cor:source-cuts-exact}{{4.6}{19}{Why \texttt {source\_cuts} is exact}{theorem.4.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}The dominator profile is not complete for actor cuts}{19}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:dom-incomplete}{{4.4}{19}{The dominator profile is not complete for actor cuts}{subsection.4.4}{}}
+\newlabel{prop:dom-actor}{{4.7}{19}{Dominator insufficiency for actor cuts}{theorem.4.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces The per-pair witness of Proposition~\ref {prop:dom-actor}, with $\Delta =1$. The dominator chain is empty in both graphs, but the multiplicity separates them: $a$ is a group cut of size two in $G_1$ and no cut at all in $G_2$. This is the formal reason the conservative event-cut approximation misses R1.}}{20}{table.caption.19}\protected@file@percent }
+\newlabel{tab:dom-insufficient}{{7}{20}{The per-pair witness of Proposition~\ref {prop:dom-actor}, with $\Delta =1$. The dominator chain is empty in both graphs, but the multiplicity separates them: $a$ is a group cut of size two in $G_1$ and no cut at all in $G_2$. This is the formal reason the conservative event-cut approximation misses R1}{table.caption.19}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}The multiplicity profile is complete for actor cuts}{20}{subsection.4.5}\protected@file@percent }
+\newlabel{sec:kappa-complete}{{4.5}{20}{The multiplicity profile is complete for actor cuts}{subsection.4.5}{}}
+\newlabel{thm:kappa-complete}{{4.8}{20}{Multiplicity completeness for actor cuts}{theorem.4.8}{}}
+\newlabel{cor:conservative-exact}{{4.9}{20}{When the conservative approximation is exact}{theorem.4.9}{}}
+\citation{cai1992}
+\citation{grohe2017}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Upper bound: temporal 2-FWL}{21}{subsection.4.6}\protected@file@percent }
+\newlabel{sec:2fwl}{{4.6}{21}{Upper bound: temporal 2-FWL}{subsection.4.6}{}}
+\newlabel{def:2fwl}{{4.10}{21}{Temporal 2-FWL}{theorem.4.10}{}}
+\newlabel{thm:2fwl}{{4.11}{21}{Boolean profile is bounded by temporal 2-FWL}{theorem.4.11}{}}
+\newlabel{rem:2fwl-scope}{{4.12}{22}{What the upper bound does not say}{theorem.4.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}The hierarchy, and what remains open}{22}{subsection.4.7}\protected@file@percent }
+\newlabel{sec:hierarchy}{{4.7}{22}{The hierarchy, and what remains open}{subsection.4.7}{}}
+\newlabel{prop:separations}{{4.13}{22}{Proven separations}{theorem.4.13}{}}
+\newlabel{rem:no-total-order}{{4.14}{22}{No total order}{theorem.4.14}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Cost of the components of T-GD-WL. $n=|V|$, $N=|E|$, $A$ is the number of continuation arcs ($A\le N^2$), and $\mathrm  {MF}$ is the cost of one max-flow on the expansion DAG. ``Implemented'' means the component exists in the repository and is tested; ``proposed'' means it is defined here but not wired into a training loop.}}{23}{table.caption.20}\protected@file@percent }
+\newlabel{tab:complexity}{{8}{23}{Cost of the components of T-GD-WL. $n=|V|$, $N=|E|$, $A$ is the number of continuation arcs ($A\le N^2$), and $\mathrm {MF}$ is the cost of one max-flow on the expansion DAG. ``Implemented'' means the component exists in the repository and is tested; ``proposed'' means it is defined here but not wired into a training loop}{table.caption.20}{}}
+\newlabel{rem:why-not-feature}{{4.15}{23}{Why not just use the profile as a feature?}{theorem.4.15}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Model Architecture and Implementation}{23}{section.5}\protected@file@percent }
+\newlabel{sec:arch}{{5}{23}{Model Architecture and Implementation}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Temporal GD-Attention}{23}{subsection.5.1}\protected@file@percent }
+\newlabel{sec:tgdatten}{{5.1}{23}{Temporal GD-Attention}{subsection.5.1}{}}
+\citation{velickovic2018gat}
+\citation{ba2016layernorm}
+\newlabel{eq:phi-dist}{{2}{24}{Temporal GD-Attention}{equation.2}{}}
+\newlabel{eq:phi-dom}{{3}{24}{Temporal GD-Attention}{equation.3}{}}
+\newlabel{eq:phi-kappa}{{4}{24}{Temporal GD-Attention}{equation.4}{}}
+\newlabel{eq:phi}{{5}{24}{Temporal GD-Attention}{equation.5}{}}
+\newlabel{eq:qkv}{{6}{24}{Temporal GD-Attention}{equation.6}{}}
+\newlabel{eq:score}{{7}{24}{Temporal GD-Attention}{equation.7}{}}
+\newlabel{eq:softmax}{{8}{24}{Temporal GD-Attention}{equation.8}{}}
+\newlabel{eq:message}{{9}{24}{Temporal GD-Attention}{equation.9}{}}
+\newlabel{eq:update}{{10}{24}{Temporal GD-Attention}{equation.10}{}}
+\newlabel{eq:pair-readout}{{11}{24}{Temporal GD-Attention}{equation.11}{}}
+\newlabel{eq:global-readout}{{12}{24}{Temporal GD-Attention}{equation.12}{}}
+\newlabel{rem:why-attention}{{5.1}{24}{Why attention and not plain message passing}{theorem.5.1}{}}
+\citation{zhang2024biconnectivity}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Neural equivalence with T-GD-WL}{25}{subsection.5.2}\protected@file@percent }
+\newlabel{sec:neural-equiv}{{5.2}{25}{Neural equivalence with T-GD-WL}{subsection.5.2}{}}
+\newlabel{thm:neural-equiv}{{5.2}{25}{Neural equivalence, non-uniform version}{theorem.5.2}{}}
+\newlabel{rem:equiv-scope}{{5.3}{25}{What the theorem assumes and what it does not}{theorem.5.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}The implemented baseline: \texttt  {ActorEventMLP}}{25}{subsection.5.3}\protected@file@percent }
+\newlabel{sec:baseline}{{5.3}{25}{The implemented baseline: \texttt {ActorEventMLP}}{subsection.5.3}{}}
+\newlabel{eq:mlp}{{13}{25}{The implemented baseline: \texttt {ActorEventMLP}}{equation.13}{}}
+\citation{kingma2015adam}
+\@writefile{toc}{\contentsline {paragraph}{Loss.}{26}{section*.21}\protected@file@percent }
+\newlabel{eq:loss}{{14}{26}{Loss}{equation.14}{}}
+\@writefile{toc}{\contentsline {paragraph}{Optimization.}{26}{section*.22}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Exact accuracy.}{26}{section*.23}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}The implemented features}{26}{subsection.5.4}\protected@file@percent }
+\newlabel{sec:features-impl}{{5.4}{26}{The implemented features}{subsection.5.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Implementation status}{26}{subsection.5.5}\protected@file@percent }
+\newlabel{sec:status}{{5.5}{26}{Implementation status}{subsection.5.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces The 20 actor features (\texttt  {ACTOR\_COLUMNS}) and the 19 event features (\texttt  {EVENT\_COLUMNS}) of \texttt  {dl/features.py}. All features are computed after the $t_{\max }$ cutoff. The ``source/target'' features are zero in the global task, where no source or target is marked. Squashing is $x\DOTSB \mapstochar \rightarrow x/(1+|x|)$; degrees use $\log (1+x)$.}}{27}{table.caption.24}\protected@file@percent }
+\newlabel{tab:features}{{9}{27}{The 20 actor features (\texttt {ACTOR\_COLUMNS}) and the 19 event features (\texttt {EVENT\_COLUMNS}) of \texttt {dl/features.py}. All features are computed after the $t_{\max }$ cutoff. The ``source/target'' features are zero in the global task, where no source or target is marked. Squashing is $x\mapsto x/(1+|x|)$; degrees use $\log (1+x)$}{table.caption.24}{}}
+\@writefile{toc}{\contentsline {paragraph}{The TGN placeholder.}{27}{section*.26}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Label-free versus oracle-only.}{27}{section*.27}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}What is trained, and what is only proposed}{27}{subsection.5.6}\protected@file@percent }
+\newlabel{sec:trained-vs-proposed}{{5.6}{27}{What is trained, and what is only proposed}{subsection.5.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Implementation status. ``Tested'' means covered by the repository test suite or by the deterministic checks of Section~\ref {sec:checks}. The last four rows are proposals or placeholders and are not used for any reported number.}}{28}{table.caption.25}\protected@file@percent }
+\newlabel{tab:status}{{10}{28}{Implementation status. ``Tested'' means covered by the repository test suite or by the deterministic checks of Section~\ref {sec:checks}. The last four rows are proposals or placeholders and are not used for any reported number}{table.caption.25}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Experiments}{28}{section.6}\protected@file@percent }
+\newlabel{sec:experiments}{{6}{28}{Experiments}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Correctness checks and reproducibility}{28}{subsection.6.1}\protected@file@percent }
+\newlabel{sec:checks}{{6.1}{28}{Correctness checks and reproducibility}{subsection.6.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Deterministic checks of the structural core. Each row compares a fast implementation against a brute-force oracle or against \texttt  {networkx}. The totals are $3{,}084$ (random), $6{,}012$ (features), and $9{,}702$ (incremental), i.e., $18{,}798$ checks with zero failures.}}{29}{table.caption.28}\protected@file@percent }
+\newlabel{tab:checks}{{11}{29}{Deterministic checks of the structural core. Each row compares a fast implementation against a brute-force oracle or against \texttt {networkx}. The totals are $3{,}084$ (random), $6{,}012$ (features), and $9{,}702$ (incremental), i.e., $18{,}798$ checks with zero failures}{table.caption.28}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}E1: pair and global exact accuracy}{29}{subsection.6.2}\protected@file@percent }
+\newlabel{sec:e1}{{6.2}{29}{E1: pair and global exact accuracy}{subsection.6.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Protocol.}{29}{section*.29}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Reading the numbers.}{29}{section*.34}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces E1 aggregate excluding S9 ($10$ runs per task: $2$ folds $\times $ $5$ model seeds). Exact accuracy requires every actor and event bit of a graph to be correct. Intervals are $95\%$ confidence intervals over runs. The actor F1 is high in the global task while exact accuracy is low: the model finds many actor cuts but misses at least one bit per graph.}}{30}{table.caption.30}\protected@file@percent }
+\newlabel{tab:e1-aggregate}{{12}{30}{E1 aggregate excluding S9 ($10$ runs per task: $2$ folds $\times $ $5$ model seeds). Exact accuracy requires every actor and event bit of a graph to be correct. Intervals are $95\%$ confidence intervals over runs. The actor F1 is high in the global task while exact accuracy is low: the model finds many actor cuts but misses at least one bit per graph}{table.caption.30}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Exact graph-level accuracy by family (E1, excluding S9 in the aggregate). The original figure labels are in Portuguese; in English: title ``S1, S2, S4 and S5: accuracy by family'', vertical axis ``exact graph-level accuracy'', and the right panel ``S9 (outside the aggregate)'' with categories ``triangles'' and ``cycle''. Bars are means over $10$ runs and error bars are $95\%$ confidence intervals.}}{30}{figure.caption.31}\protected@file@percent }
+\newlabel{fig:e1-family}{{4}{30}{Exact graph-level accuracy by family (E1, excluding S9 in the aggregate). The original figure labels are in Portuguese; in English: title ``S1, S2, S4 and S5: accuracy by family'', vertical axis ``exact graph-level accuracy'', and the right panel ``S9 (outside the aggregate)'' with categories ``triangles'' and ``cycle''. Bars are means over $10$ runs and error bars are $95\%$ confidence intervals}{figure.caption.31}{}}
+\@writefile{toc}{\contentsline {paragraph}{What the aggregate does and does not show.}{30}{section*.36}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}E6: robustness to the wait $\Delta $}{30}{subsection.6.3}\protected@file@percent }
+\newlabel{sec:e6}{{6.3}{30}{E6: robustness to the wait $\Delta $}{subsection.6.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Protocol.}{30}{section*.37}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces E1 by family, exact accuracy and F1 (\%). The zeros in S1-pair event F1 and S2-pair actor F1 are the \texttt  {binary\_f1} convention: there are no positive labels of that type in the family, and the helper returns $0$ even for a perfect all-negative prediction. Exact accuracy is the primary metric for those cells.}}{31}{table.caption.32}\protected@file@percent }
+\newlabel{tab:e1-family}{{13}{31}{E1 by family, exact accuracy and F1 (\%). The zeros in S1-pair event F1 and S2-pair actor F1 are the \texttt {binary\_f1} convention: there are no positive labels of that type in the family, and the helper returns $0$ even for a perfect all-negative prediction. Exact accuracy is the primary metric for those cells}{table.caption.32}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces E1 by fold (excluding S9) and the S5 blocks. Fold B has zero variance in the pair task because all five seeds agree; the interval collapses to a point. The S5 ``order'' block is at chance, while the ``delta'' block is learned in the pair task.}}{31}{table.caption.33}\protected@file@percent }
+\newlabel{tab:e1-folds}{{14}{31}{E1 by fold (excluding S9) and the S5 blocks. Fold B has zero variance in the pair task because all five seeds agree; the interval collapses to a point. The S5 ``order'' block is at chance, while the ``delta'' block is learned in the pair task}{table.caption.33}{}}
+\@writefile{toc}{\contentsline {paragraph}{Reading the numbers.}{31}{section*.39}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}WL search and conservative recall}{31}{subsection.6.4}\protected@file@percent }
+\newlabel{sec:approx}{{6.4}{31}{WL search and conservative recall}{subsection.6.4}{}}
+\citation{bu2019temporal}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Actor and event F1 for E1 (excluding S9). The original labels are in Portuguese; in English: title ``E1: actor and event F1 (without S9)'', legend ``Actor'' and ``Event'', and the categories ``E1-pair (queried pair)'' and ``E1-global (existential cuts)''. Error bars are $95\%$ confidence intervals over $10$ runs.}}{32}{figure.caption.35}\protected@file@percent }
+\newlabel{fig:e1-f1}{{5}{32}{Actor and event F1 for E1 (excluding S9). The original labels are in Portuguese; in English: title ``E1: actor and event F1 (without S9)'', legend ``Actor'' and ``Event'', and the categories ``E1-pair (queried pair)'' and ``E1-global (existential cuts)''. Error bars are $95\%$ confidence intervals over $10$ runs}{figure.caption.35}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.5}Incremental maintenance}{32}{subsection.6.5}\protected@file@percent }
+\newlabel{sec:incremental}{{6.5}{32}{Incremental maintenance}{subsection.6.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.6}What was not executed}{32}{subsection.6.6}\protected@file@percent }
+\newlabel{sec:notexecuted}{{6.6}{32}{What was not executed}{subsection.6.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces E6: robustness to $\Delta $. ``Exact'' is over all $8$ test graphs; ``exact non-empty'' restricts to test graphs that have at least one positive cut. ``Graphs w/ cuts'' counts the $40$ generated graphs with at least one actor or event cut. The standard deviations are $0.0$ across the three model seeds for every entry.}}{33}{table.caption.38}\protected@file@percent }
+\newlabel{tab:e6}{{15}{33}{E6: robustness to $\Delta $. ``Exact'' is over all $8$ test graphs; ``exact non-empty'' restricts to test graphs that have at least one positive cut. ``Graphs w/ cuts'' counts the $40$ generated graphs with at least one actor or event cut. The standard deviations are $0.0$ across the three model seeds for every entry}{table.caption.38}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {16}{\ignorespaces Recall of the conservative event-cut approximation against the exact actor cuts, over $200$ random streams per $\Delta $ (\texttt  {scripts/04\_approximation\_error.py}). The approximation is sound (no false positives) but misses every group cut with $\kappa \ge 2$; R1 is the canonical miss.}}{33}{table.caption.40}\protected@file@percent }
+\newlabel{tab:approx}{{16}{33}{Recall of the conservative event-cut approximation against the exact actor cuts, over $200$ random streams per $\Delta $ (\texttt {scripts/04\_approximation\_error.py}). The approximation is sound (no false positives) but misses every group cut with $\kappa \ge 2$; R1 is the canonical miss}{table.caption.40}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.7}Threats to validity}{33}{subsection.6.7}\protected@file@percent }
+\newlabel{sec:threats}{{6.7}{33}{Threats to validity}{subsection.6.7}{}}
+\@writefile{toc}{\contentsline {paragraph}{Construct validity.}{33}{section*.42}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Internal validity.}{33}{section*.43}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{External validity.}{33}{section*.44}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Statistical validity.}{33}{section*.45}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {17}{\ignorespaces Experiments and baselines that are specified but not executed. They are future work, not negative results. The E-numbers follow the project plan (\texttt  {plans/04\_dados\_e\_experimentos.md}).}}{34}{table.caption.41}\protected@file@percent }
+\newlabel{tab:notexecuted}{{17}{34}{Experiments and baselines that are specified but not executed. They are future work, not negative results. The E-numbers follow the project plan (\texttt {plans/04\_dados\_e\_experimentos.md})}{table.caption.41}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion and Future Work}{34}{section.7}\protected@file@percent }
+\newlabel{sec:conclusion}{{7}{34}{Conclusion and Future Work}{section.7}{}}
+\citation{rossi2020tgn}
+\citation{xu2020tgat}
+\citation{souza2022pint}
+\bibcite{zhang2024biconnectivity}{1}
+\bibcite{souza2022pint}{2}
+\bibcite{rossi2020tgn}{3}
+\bibcite{xu2020tgat}{4}
+\@writefile{toc}{\contentsline {paragraph}{Limitations.}{35}{section*.46}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Future work.}{35}{section*.47}\protected@file@percent }
+\bibcite{xu2019gin}{5}
+\bibcite{lengauer1979}{6}
+\bibcite{cooper2001}{7}
+\bibcite{menger1927}{8}
+\bibcite{cai1992}{9}
+\bibcite{grohe2017}{10}
+\bibcite{holme2012}{11}
+\bibcite{dinic1970}{12}
+\bibcite{clrs2009}{13}
+\bibcite{kazemi2020}{14}
+\bibcite{weisfeiler1968}{15}
+\bibcite{velickovic2018gat}{16}
+\bibcite{ba2016layernorm}{17}
+\bibcite{kingma2015adam}{18}
+\bibcite{paszke2019pytorch}{19}
+\bibcite{harris2020numpy}{20}
+\bibcite{hagberg2008networkx}{21}
+\bibcite{bu2019temporal}{22}
+\citation{clrs2009}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Proof Details}{37}{appendix.A}\protected@file@percent }
+\newlabel{app:proofs}{{A}{37}{Proof Details}{appendix.A}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}Dominator chain equals dominator set}{37}{subsection.A.1}\protected@file@percent }
+\newlabel{app:dom-chain}{{A.1}{37}{Dominator chain equals dominator set}{subsection.A.1}{}}
+\newlabel{lem:dom-chain}{{A.1}{37}{}{theorem.A.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2}Correctness of the max-flow computation of $\kappa $}{37}{subsection.A.2}\protected@file@percent }
+\newlabel{app:kappa-flow}{{A.2}{37}{Correctness of the max-flow computation of $\kappa $}{subsection.A.2}{}}
+\newlabel{lem:kappa-flow}{{A.3}{37}{}{theorem.A.3}{}}
+\citation{cooper2001}
+\citation{lengauer1979}
+\citation{dinic1970}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.3}Round count for the 2-FWL upper bound}{38}{subsection.A.3}\protected@file@percent }
+\newlabel{app:2fwl-rounds}{{A.3}{38}{Round count for the 2-FWL upper bound}{subsection.A.3}{}}
+\newlabel{lem:2fwl-rounds}{{A.4}{38}{}{theorem.A.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.4}Why the numeric $\kappa $ is not claimed for 2-FWL}{38}{subsection.A.4}\protected@file@percent }
+\newlabel{app:kappa-2fwl}{{A.4}{38}{Why the numeric $\kappa $ is not claimed for 2-FWL}{subsection.A.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Algorithms and Complexity}{38}{appendix.B}\protected@file@percent }
+\newlabel{app:algorithms}{{B}{38}{Algorithms and Complexity}{appendix.B}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.1}Dominators on the expansion DAG}{38}{subsection.B.1}\protected@file@percent }
+\newlabel{app:dom-alg}{{B.1}{38}{Dominators on the expansion DAG}{subsection.B.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.2}From dominators to cuts}{38}{subsection.B.2}\protected@file@percent }
+\newlabel{app:cuts-alg}{{B.2}{38}{From dominators to cuts}{subsection.B.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.3}Multiplicity by max-flow}{38}{subsection.B.3}\protected@file@percent }
+\newlabel{app:kappa-alg}{{B.3}{38}{Multiplicity by max-flow}{subsection.B.3}{}}
+\citation{harris2020numpy}
+\citation{paszke2019pytorch}
+\citation{hagberg2008networkx}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.4}Incremental maintenance}{39}{subsection.B.4}\protected@file@percent }
+\newlabel{app:incremental-alg}{{B.4}{39}{Incremental maintenance}{subsection.B.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Reproducibility}{39}{appendix.C}\protected@file@percent }
+\newlabel{app:repro}{{C}{39}{Reproducibility}{appendix.C}{}}
+\@writefile{toc}{\contentsline {paragraph}{Environment.}{39}{section*.49}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Commands.}{39}{section*.50}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Seeds and splits.}{39}{section*.51}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Artifacts.}{39}{section*.52}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {D}Notation}{40}{appendix.D}\protected@file@percent }
+\newlabel{app:notation}{{D}{40}{Notation}{appendix.D}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {E}Claim Ledger}{40}{appendix.E}\protected@file@percent }
+\newlabel{app:ledger}{{E}{40}{Claim Ledger}{appendix.E}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {18}{\ignorespaces Each claim of the paper with its status and evidence. ``Proved'' means a complete proof in the text or appendix; ``tested'' means an implementation audit; ``proposed'' means defined but not executed; ``open'' means no proof and no implementation.}}{41}{table.caption.54}\protected@file@percent }
+\newlabel{tab:ledger}{{18}{41}{Each claim of the paper with its status and evidence. ``Proved'' means a complete proof in the text or appendix; ``tested'' means an implementation audit; ``proposed'' means defined but not executed; ``open'' means no proof and no implementation}{table.caption.54}{}}
+\gdef \@abspage@last{41}

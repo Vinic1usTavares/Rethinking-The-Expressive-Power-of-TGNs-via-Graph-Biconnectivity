@@ -1,0 +1,2207 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.29)  29 NOV 2026 00:53
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**./main.tex
+(main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/base\size11.clo
+File: size11.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count275
+\c@section=\count276
+\c@subsection=\count277
+\c@subsubsection=\count278
+\c@paragraph=\count279
+\c@subparagraph=\count280
+\c@figure=\count281
+\c@table=\count282
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen148
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks17
+\inpenc@posthook=\toks18
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/lm\lmodern.sty
+Package: lmodern 2015/05/01 v1.6.1 Latin Modern Fonts
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> OT1/lmr/m/n on input line 22.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `normal'
+(Font)                  OML/cmm/m/it --> OML/lmm/m/it on input line 23.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
+(Font)                  OMS/cmsy/m/n --> OMS/lmsy/m/n on input line 24.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
+(Font)                  OMX/cmex/m/n --> OMX/lmex/m/n on input line 25.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 26.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `bold'
+(Font)                  OML/cmm/b/it --> OML/lmm/b/it on input line 27.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
+(Font)                  OMS/cmsy/b/n --> OMS/lmsy/b/n on input line 28.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
+(Font)                  OMX/cmex/m/n --> OMX/lmex/m/n on input line 29.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 31.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/cmss/m/n --> OT1/lmss/m/n on input line 32.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  OT1/cmr/m/it --> OT1/lmr/m/it on input line 33.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 34.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 35.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/cmss/bx/n --> OT1/lmss/bx/n on input line 36.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  OT1/cmr/bx/it --> OT1/lmr/bx/it on input line 37.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 38.
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
+Package: geometry 2026/11/15 v6.2 Page Geometry
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks19
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+\Gm@cnth=\count283
+\Gm@cntv=\count284
+\c@Gm@tempcnt=\count285
+\Gm@bindingoffset=\dimen149
+\Gm@wd@mp=\dimen150
+\Gm@odd@mp=\dimen151
+\Gm@even@mp=\dimen152
+\Gm@layoutwidth=\dimen153
+\Gm@layoutheight=\dimen154
+\Gm@layouthoffset=\dimen155
+\Gm@layoutvoffset=\dimen156
+\Gm@dimlist=\toks20
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg))
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
+\@mathmargin=\skip51
+
+For additional information on amsmath, use the `?' option.
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks21
+\ex@=\dimen157
+))
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen158
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count286
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count287
+\leftroot@=\count288
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count289
+\DOTSCASE@=\count290
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box53
+\strutbox@=\box54
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen159
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count291
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count292
+\dotsspace@=\muskip17
+\c@parentequation=\count293
+\dspbrk@lvl=\count294
+\tag@help=\toks22
+\row@=\count295
+\column@=\count296
+\maxfields@=\count297
+\andhelp@=\toks23
+\eqnshift@=\dimen160
+\alignsep@=\dimen161
+\tagshift@=\dimen162
+\tagwidth@=\dimen163
+\totwidth@=\dimen164
+\lineht@=\dimen165
+\@envbody=\toks24
+\multlinegap=\skip52
+\multlinetaggap=\skip53
+\mathdisplay@stack=\toks25
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+)) (C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/amscls\amsthm.sty
+Package: amsthm 2020/05/29 v2.20.6
+\thm@style=\toks26
+\thm@bodyfont=\toks27
+\thm@headfont=\toks28
+\thm@notefont=\toks29
+\thm@headpunct=\toks30
+\thm@preskip=\skip54
+\thm@postskip=\skip55
+\thm@headsep=\skip56
+\dth@everypar=\toks31
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/mathtools\mathtools.sty
+Package: mathtools 2026/11/12 v1.32 mathematical typesetting tools
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/tools\calc.sty
+Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
+\calc@Acount=\count298
+\calc@Bcount=\count299
+\calc@Adimen=\dimen166
+\calc@Bdimen=\dimen167
+\calc@Askip=\skip57
+\calc@Bskip=\skip58
+LaTeX Info: Redefining \setlength on input line 86.
+LaTeX Info: Redefining \addtolength on input line 87.
+\calc@Ccount=\count300
+\calc@Cskip=\skip59
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/mathtools\mhsetup.sty
+Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
+)
+\g_MT_multlinerow_int=\count301
+\l_MT_multwidth_dim=\dimen168
+\origjot=\skip60
+\l_MT_shortvdotswithinadjustabove_dim=\dimen169
+\l_MT_shortvdotswithinadjustbelow_dim=\dimen170
+\l_MT_above_intertext_sep=\dimen171
+\l_MT_below_intertext_sep=\dimen172
+\l_MT_above_shortintertext_sep=\dimen173
+\l_MT_below_shortintertext_sep=\dimen174
+\xmathstrut@box=\box55
+\xmathstrut@dim=\dimen175
+) (C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen176
+\lightrulewidth=\dimen177
+\cmidrulewidth=\dimen178
+\belowrulesep=\dimen179
+\belowbottomsep=\dimen180
+\aboverulesep=\dimen181
+\abovetopsep=\dimen182
+\cmidrulesep=\dimen183
+\cmidrulekern=\dimen184
+\defaultaddspace=\dimen185
+\@cmidla=\count302
+\@cmidlb=\count303
+\@aboverulesep=\dimen186
+\@belowrulesep=\dimen187
+\@thisruleclass=\count304
+\@lastruleclass=\count305
+\@thisrulewidth=\dimen188
+) (C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/multirow\multirow.sty
+Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
+\multirow@colwidth=\skip61
+\multirow@cntb=\count306
+\multirow@dima=\skip62
+\bigstrutjot=\dimen189
+) (C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+\col@sep=\dimen190
+\ar@mcellbox=\box56
+\extrarowheight=\dimen191
+\NC@list=\toks32
+\extratabsurround=\skip63
+\backup@length=\skip64
+\ar@cellbox=\box57
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.c
+fg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen192
+\Gin@req@width=\dimen193
+) (C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.sty
+Package: microtype 2026/03/01 v3.2d Micro-typographical refinements (RS)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count307
+)
+\MT@toks=\toks33
+\MT@tempbox=\box58
+\MT@count=\count308
+LaTeX Info: Redefining \noprotrusionifhmode on input line 1084.
+LaTeX Info: Redefining \leftprotrusion on input line 1085.
+\MT@prot@toks=\toks34
+LaTeX Info: Redefining \rightprotrusion on input line 1104.
+LaTeX Info: Redefining \textls on input line 1449.
+\MT@outer@kern=\dimen194
+LaTeX Info: Redefining \microtypecontext on input line 2053.
+LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
+\MT@listname@count=\count309
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype-pdf
+tex.def
+File: microtype-pdftex.def 2026/03/01 v3.2d Definitions specific to pdftex (RS)
+
+LaTeX Info: Redefining \lsstyle on input line 944.
+LaTeX Info: Redefining \lslig on input line 944.
+\MT@outer@space=\skip65
+)
+Package microtype Info: Loading configuration file microtype.cfg.
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.cfg
+File: microtype.cfg 2026/03/01 v3.2d microtype main configuration file (RS)
+)
+LaTeX Info: Redefining \microtypesetup on input line 3065.
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.sty
+Package: enumitem 2025/02/06 v3.11 Customized lists
+\labelindent=\skip66
+\enit@outerparindent=\dimen195
+\enit@toks=\toks35
+\enit@inbox=\box59
+\enit@count@id=\count310
+\enitdp@description=\count311
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen196
+\captionmargin=\dimen197
+\caption@leftmargin=\dimen198
+\caption@rightmargin=\dimen199
+\caption@width=\dimen256
+\caption@indent=\dimen257
+\caption@parindent=\dimen258
+\caption@hangindent=\dimen259
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count312
+\c@continuedfloat=\count313
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/caption\subcaption.sty
+Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
+Package caption Info: New subtype `subfigure' on input line 238.
+\c@subfigure=\count314
+Package caption Info: New subtype `subtable' on input line 238.
+\c@subtable=\count315
+) (C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count316
+\float@exts=\toks36
+\float@box=\box60
+\@float@everytoks=\toks37
+\@floatcapt=\box61
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/algorithms\algorithm.st
+y
+Package: algorithm 2009/08/24 v0.1 Document Style `algorithm' - floating enviro
+nment
+ (C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty
+Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
+)
+\@float@every@algorithm=\toks38
+\c@algorithm=\count317
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/algorithmicx\algpseudoc
+ode.sty
+Package: algpseudocode 
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/algorithmicx\algorithmi
+cx.sty
+Package: algorithmicx 2005/04/27 v1.2 Algorithmicx
+
+Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
+\c@ALG@line=\count318
+\c@ALG@rem=\count319
+\c@ALG@nested=\count320
+\ALG@tlm=\skip67
+\ALG@thistlm=\skip68
+\c@ALG@Lnr=\count321
+\c@ALG@blocknr=\count322
+\c@ALG@storecount=\count323
+\c@ALG@tmpcounter=\count324
+\ALG@tmplength=\skip69
+)
+Document Style - pseudocode environments for use with the `algorithmicx' style
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.
+sty
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs.st
+y
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
+-common.tex
+\pgfutil@everybye=\toks39
+\pgfutil@tempdima=\dimen260
+\pgfutil@tempdimb=\dimen261
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
+-latex.def
+\pgfutil@abb=\box62
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs.
+code.tex
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.tex)
+Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
+))
+Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.
+sty
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.
+sty
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s.code.tex
+Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+.code.tex
+\pgfkeys@pathtoks=\toks40
+\pgfkeys@temptoks=\toks41
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+libraryfiltered.code.tex
+\pgfkeys@tmptoks=\toks42
+))
+\pgf@x=\dimen262
+\pgf@y=\dimen263
+\pgf@xa=\dimen264
+\pgf@ya=\dimen265
+\pgf@xb=\dimen266
+\pgf@yb=\dimen267
+\pgf@xc=\dimen268
+\pgf@yc=\dimen269
+\pgf@xd=\dimen270
+\pgf@yd=\dimen271
+\w@pgf@writea=\write3
+\r@pgf@reada=\read2
+\c@pgf@counta=\count325
+\c@pgf@countb=\count326
+\c@pgf@countc=\count327
+\c@pgf@countd=\count328
+\t@pgf@toka=\toks43
+\t@pgf@tokb=\toks44
+\t@pgf@tokc=\toks45
+\pgf@sys@id@count=\count329
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.c
+fg
+File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
+)
+Driver file for pgf: pgfsys-pdftex.def
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s-pdftex.def
+File: pgfsys-pdftex.def 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s-common-pdf.def
+File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+ssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfsyssoftpath@smallbuffer@items=\count330
+\pgfsyssoftpath@bigbuffer@items=\count331
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+sprotocol.code.tex
+File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+e.code.tex
+Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code
+.tex
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathutil.
+code.tex)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparse
+r.code.tex
+\pgfmath@dimen=\dimen272
+\pgfmath@count=\count332
+\pgfmath@box=\box63
+\pgfmath@toks=\toks46
+\pgfmath@stack@operand=\toks47
+\pgfmath@stack@operation=\toks48
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.code.tex)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.basic.code.tex)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.trigonometric.code.tex)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.random.code.tex)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.comparison.code.tex)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.base.code.tex)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.round.code.tex)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.misc.code.tex)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.integerarithmetics.code.tex)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathcalc.
+code.tex)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat
+.code.tex
+\c@pgfmathroundto@lastzeros=\count333
+))
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.
+tex)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epoints.code.tex
+File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@picminx=\dimen273
+\pgf@picmaxx=\dimen274
+\pgf@picminy=\dimen275
+\pgf@picmaxy=\dimen276
+\pgf@pathminx=\dimen277
+\pgf@pathmaxx=\dimen278
+\pgf@pathminy=\dimen279
+\pgf@pathmaxy=\dimen280
+\pgf@xx=\dimen281
+\pgf@xy=\dimen282
+\pgf@yx=\dimen283
+\pgf@yy=\dimen284
+\pgf@zx=\dimen285
+\pgf@zy=\dimen286
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@path@lastx=\dimen287
+\pgf@path@lasty=\dimen288
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathusage.code.tex
+File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@shorten@end@additional=\dimen289
+\pgf@shorten@start@additional=\dimen290
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+escopes.code.tex
+File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfpic=\box64
+\pgf@hbox=\box65
+\pgf@layerbox@main=\box66
+\pgf@picture@serial@count=\count334
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+egraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgflinewidth=\dimen291
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+etransformations.code.tex
+File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@pt@x=\dimen292
+\pgf@pt@y=\dimen293
+\pgf@pt@temp=\dimen294
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+equick.code.tex
+File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eobjects.code.tex
+File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+earrows.code.tex
+File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowsep=\dimen295
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eshade.code.tex
+File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@max=\dimen296
+\pgf@sys@shading@range@num=\count335
+\pgf@shadingcount=\count336
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eimage.code.tex
+File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eexternal.code.tex
+File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfexternal@startupbox=\box67
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+elayers.code.tex
+File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+etransparency.code.tex
+File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epatterns.code.tex
+File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+erdf.code.tex
+File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+shapes.code.tex
+File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodeparttextbox=\box68
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+plot.code.tex
+File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
+mp-version-0-65.sty
+Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@nodesepstart=\dimen297
+\pgf@nodesepend=\dimen298
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
+mp-version-1-18.sty
+Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.st
+y
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkeys.s
+ty
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+.code.tex))
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code
+.tex))
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.
+code.tex
+Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
+\pgffor@iter=\dimen299
+\pgffor@skip=\dimen300
+\pgffor@stack=\toks49
+\pgffor@toks=\toks50
+))
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z\tikz.code.tex
+Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@plot@mark@count=\count337
+\pgfplotmarksize=\dimen301
+)
+\tikz@lastx=\dimen302
+\tikz@lasty=\dimen303
+\tikz@lastxsaved=\dimen304
+\tikz@lastysaved=\dimen305
+\tikz@lastmovetox=\dimen306
+\tikz@lastmovetoy=\dimen307
+\tikzleveldistance=\dimen308
+\tikzsiblingdistance=\dimen309
+\tikz@figbox=\box69
+\tikz@figbox@bg=\box70
+\tikz@tempbox=\box71
+\tikz@tempbox@bg=\box72
+\tikztreelevel=\count338
+\tikznumberofchildren=\count339
+\tikznumberofcurrentchild=\count340
+\tikz@fig@count=\count341
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+matrix.code.tex
+File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfmatrixcurrentrow=\count342
+\pgfmatrixcurrentcolumn=\count343
+\pgf@matrix@numberofcolumns=\count344
+)
+\tikz@expandcount=\count345
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryarrows.meta.code.tex
+File: pgflibraryarrows.meta.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowinset=\dimen310
+\pgfarrowlength=\dimen311
+\pgfarrowwidth=\dimen312
+\pgfarrowlinewidth=\dimen313
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarypositioning.code.tex
+File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\
+pgflibraryshapes.geometric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarycalc.code.tex
+File: tikzlibrarycalc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryfit.code.tex
+File: tikzlibraryfit.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarybackgrounds.code.tex
+File: tikzlibrarybackgrounds.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@layerbox@background=\box73
+\pgf@layerboxsaved@background=\box74
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefine
+keys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.s
+ty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds
+.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.s
+ty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+))
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gettit
+lestring.sty
+Package: gettitlestring 2026/10/27 v1.6a Cleanup title references (HO)
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
+Package: kvoptions 2026-10-27 v3.17 Key value format for package options (HO)
+))
+\c@section@level=\count346
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.s
+ty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\@linkdim=\dimen314
+\Hy@linkcounter=\count347
+\Hy@pagecounter=\count348
+ (C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
+File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+) (C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count349
+ (C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
+File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Option `colorlinks' set `true' on input line 4066.
+Package hyperref Info: Hyper figures OFF on input line 4195.
+Package hyperref Info: Link nesting OFF on input line 4200.
+Package hyperref Info: Hyper index ON on input line 4203.
+Package hyperref Info: Plain pages OFF on input line 4210.
+Package hyperref Info: Backreferencing OFF on input line 4215.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4462.
+\c@Hy@tempcnt=\count350
+LaTeX Info: Redefining \url on input line 4801.
+\XeTeXLinkMargin=\dimen315
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc
+.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count351
+\Field@Width=\dimen316
+\Fld@charsize=\dimen317
+Package hyperref Info: Hyper figures OFF on input line 6078.
+Package hyperref Info: Link nesting OFF on input line 6083.
+Package hyperref Info: Hyper index ON on input line 6086.
+Package hyperref Info: backreferencing OFF on input line 6093.
+Package hyperref Info: Link coloring ON on input line 6096.
+Package hyperref Info: Link coloring with OCG OFF on input line 6103.
+Package hyperref Info: PDF/A mode OFF on input line 6108.
+\Hy@abspage=\count352
+\c@Item=\count353
+\c@Hfootnote=\count354
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
+File: hpdftex.def 2025-07-12 v7.01o Hyperref driver for pdfTeX
+\Fld@listcount=\count355
+\c@bookmark@seq@number=\count356
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfil
+echeck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquec
+ounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+84.
+)
+\Hy@SectionHShift=\skip70
+)
+\c@theorem=\count357
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 81
+.
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmr.fd
+File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
+tex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count358
+)
+No file main.aux.
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: <default>
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(72.26999pt, 469.75502pt, 72.26999pt)
+* v-part:(T,H,B)=(72.26999pt, 650.43001pt, 72.26999pt)
+* \paperwidth=614.295pt
+* \paperheight=794.96999pt
+* \textwidth=469.75502pt
+* \textheight=650.43001pt
+* \oddsidemargin=0.0pt
+* \evensidemargin=0.0pt
+* \topmargin=-37.0pt
+* \headheight=12.0pt
+* \headsep=25.0pt
+* \topskip=11.0pt
+* \footskip=30.0pt
+* \marginparwidth=59.0pt
+* \marginparsep=10.0pt
+* \columnsep=10.0pt
+* \skip\footins=10.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
+ii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count359
+\scratchdimen=\dimen318
+\scratchbox=\box75
+\nofMPsegments=\count360
+\nofMParguments=\count361
+\everyMPshowfont=\toks51
+\MPscratchCnt=\count362
+\MPscratchDim=\dimen319
+\MPnumerator=\count363
+\makeMPintoPDFobject=\count364
+\everyMPtoPDFconversion=\toks52
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
+ase.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.c
+fg
+File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
+))
+LaTeX Info: Redefining \microtypecontext on input line 81.
+Package microtype Info: Applying patch `item' on input line 81.
+Package microtype Info: Applying patch `toc' on input line 81.
+Package microtype Info: Applying patch `eqnum' on input line 81.
+Package microtype Info: Applying patch `footnote' on input line 81.
+Package microtype Info: Applying patch `verbatim' on input line 81.
+LaTeX Info: Redefining \microtypesetup on input line 81.
+Package microtype Info: Generating PDF output.
+Package microtype Info: Character protrusion enabled (level 2).
+Package microtype Info: Using default protrusion set `alltext'.
+Package microtype Info: Automatic font expansion enabled (level 2),
+(microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
+Package microtype Info: Using default expansion set `alltext-nott'.
+Package microtype Info: Patching command `\showhyphens'.
+Package microtype Info: No adjustment of tracking.
+Package microtype Info: No adjustment of interword spacing.
+Package microtype Info: No adjustment of character kerning.
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-cmr.cfg
+File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
+(RS)
+)
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: float package is loaded.
+Package caption Info: hyperref package is loaded.
+Package caption Info: End \AtBeginDocument code.
+Package hyperref Info: Link coloring ON on input line 81.
+\@outlinefile=\write4
+\openout4 = `main.out'.
+
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 8
+4.
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd
+File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 8
+4.
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd
+File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
+84.
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd
+File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
+84.
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd
+File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <12> on input line 84.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <8> on input line 84.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <6> on input line 84.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 84.
+
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg
+File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 84.
+
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msb.cfg
+File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
+)
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 8
+4.
+
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmtt' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 94.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 94.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 94.
+
+No file main.toc.
+\tf@toc=\write5
+\openout5 = `main.toc'.
+
+[1
+
+{C:/Users/rudab/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/ruda
+b/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}{C:/Users/rudab/Ap
+pData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}{C:/Users/rudab/Ap
+pData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/rudab/AppDat
+a/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10.95> on input line 121.
+
+
+LaTeX Warning: Citation `rossi2020tgn' on page 2 undefined on input line 121.
+
+
+LaTeX Warning: Citation `xu2020tgat' on page 2 undefined on input line 121.
+
+
+LaTeX Warning: Citation `holme2012' on page 2 undefined on input line 123.
+
+
+LaTeX Warning: Citation `kazemi2020' on page 2 undefined on input line 123.
+
+
+LaTeX Warning: Citation `xu2019gin' on page 2 undefined on input line 125.
+
+
+LaTeX Warning: Citation `zhang2024biconnectivity' on page 2 undefined on input 
+line 125.
+
+
+LaTeX Warning: Reference `tab:examples' on page 2 undefined on input line 154.
+
+
+LaTeX Warning: Reference `sec:group' on page 2 undefined on input line 157.
+
+
+LaTeX Warning: Citation `souza2022pint' on page 2 undefined on input line 183.
+
+[2]
+
+LaTeX Warning: Citation `zhang2024biconnectivity' on page 3 undefined on input 
+line 202.
+
+
+LaTeX Warning: Reference `sec:prelim' on page 3 undefined on input line 246.
+
+
+LaTeX Warning: Reference `sec:limits' on page 3 undefined on input line 247.
+
+
+LaTeX Warning: Reference `sec:tgdwl' on page 3 undefined on input line 248.
+
+
+LaTeX Warning: Reference `sec:arch' on page 3 undefined on input line 249.
+
+
+LaTeX Warning: Reference `sec:experiments' on page 3 undefined on input line 25
+0.
+
+
+LaTeX Warning: Reference `sec:conclusion' on page 3 undefined on input line 251
+.
+
+[3]
+Overfull \hbox (43.21054pt too wide) in paragraph at lines 278--282
+\T1/lmtt/m/n/10.95 EventStream\T1/lmr/m/n/10.95 (-20) , which sorts by $\OT1/lm
+r/m/n/10.95 (-20) (\OML/lmm/m/it/10.95 t; []\OT1/lmr/m/n/10.95 (-20) )$ \T1/lmr
+/m/n/10.95 (-20) and re-jects du-pli-cate \T1/lmr/m/it/10.95 (-20) eids \T1/lmr
+/m/n/10.95 (-20) and self-loops (\T1/lmtt/m/n/10.95 tgbiconn/temporal_graph.py\
+T1/lmr/m/n/10.95 (-20) ). 
+ []
+
+
+LaTeX Warning: Reference `tab:examples' on page 4 undefined on input line 300.
+
+
+LaTeX Warning: Reference `sec:dag' on page 4 undefined on input line 310.
+
+[4{C:/Users/rudab/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.en
+c}]
+
+LaTeX Warning: Reference `def:actor-cut' on page 5 undefined on input line 344.
+
+
+
+LaTeX Warning: Reference `def:pair-cut' on page 5 undefined on input line 344.
+
+
+LaTeX Warning: Reference `fig:dag' on page 5 undefined on input line 427.
+
+
+LaTeX Warning: Reference `lem:path' on page 5 undefined on input line 447.
+
+[5]
+
+LaTeX Warning: Reference `sec:group' on page 6 undefined on input line 463.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 467.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\kappa' on input line 467.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 467.
+
+
+LaTeX Warning: Reference `def:actor-cut' on page 6 undefined on input line 483.
+
+
+
+LaTeX Warning: Reference `def:pair-cut' on page 6 undefined on input line 483.
+
+
+LaTeX Warning: Reference `lem:a1-a2' on page 6 undefined on input line 490.
+
+
+LaTeX Warning: Reference `lem:path' on page 6 undefined on input line 491.
+
+
+LaTeX Warning: Reference `lem:removal' on page 6 undefined on input line 491.
+
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 5
+09.
+(C:\Users\rudab\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd
+File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+
+LaTeX Warning: Reference `sec:conservative' on page 6 undefined on input line 5
+11.
+
+[6]
+Overfull \hbox (43.75993pt too wide) in paragraph at lines 516--523
+[]\T1/lmr/m/n/10.95 (-20) The im-ple-men-ta-tion com-putes $\OML/lmm/m/it/10.95
+ ^^T$ \T1/lmr/m/n/10.95 (-20) by max-flow in the ex-pan-sion DAG (\T1/lmtt/m/n/
+10.95 tgbiconn.features._kappa_in_DAG
+ []
+
+
+LaTeX Warning: Reference `sec:experiments' on page 7 undefined on input line 53
+2.
+
+
+Overfull \hbox (47.4523pt too wide) in paragraph at lines 526--534
+ []\T1/lmr/bx/n/10.95 (-20) The con-ser-va-tive ap-prox-i-ma-tion.[] \T1/lmr/m/
+n/10.95 (-20) The func-tion \T1/lmtt/m/n/10.95 tgbiconn.biconnectivity.conserva
+tive_actor_cuts
+ []
+
+
+LaTeX Warning: Reference `thm:dist-insufficient' on page 7 undefined on input l
+ine 586.
+
+[7{C:/Users/rudab/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}]
+
+Overfull \hbox (2.55124pt too wide) in paragraph at lines 608--608
+[]|$\OT1/lmr/m/n/10 (-20) (\OML/lmm/m/it/10 e[]; e[]\OT1/lmr/m/n/10 (-20) )\OML
+/lmm/m/it/10 ; \OT1/lmr/m/n/10 (-20) (\OML/lmm/m/it/10 e[]; e[]\OT1/lmr/m/n/10 
+(-20) )$| 
+ []
+
+
+Underfull \hbox (badness 1199) in paragraph at lines 612--612
+\OML/lmm/m/it/10 a \OMS/lmsy/m/n/10 ! \OML/lmm/m/it/10 w\OT1/lmr/m/n/10 (+20) @
+2$\T1/lmr/m/n/10 (+20) ; $\OML/lmm/m/it/10 W[]$
+ []
+
+
+Underfull \hbox (badness 1270) in paragraph at lines 612--612
+\T1/lmr/m/n/10 (+20) adds $\OML/lmm/m/it/10 s \OMS/lmsy/m/n/10 ! \OML/lmm/m/it/
+10 b\OT1/lmr/m/n/10 (+20) @5$\T1/lmr/m/n/10 (+20) ,
+ []
+
+
+Underfull \hbox (badness 1043) in paragraph at lines 613--613
+[]|$\OML/lmm/m/it/10 W[]$\T1/lmr/m/n/10 (+20) : $\OML/lmm/m/it/10 s \OMS/lmsy/m
+/n/10 ! \OML/lmm/m/it/10 b\OT1/lmr/m/n/10 (+20) @1$\T1/lmr/m/n/10 (+20) ,
+ []
+
+
+Underfull \hbox (badness 1406) in paragraph at lines 613--613
+\OML/lmm/m/it/10 b \OMS/lmsy/m/n/10 ! \OML/lmm/m/it/10 w\OT1/lmr/m/n/10 (+20) @
+2$\T1/lmr/m/n/10 (+20) ; $\OML/lmm/m/it/10 W[]$
+ []
+
+
+Underfull \hbox (badness 1057) in paragraph at lines 613--613
+\T1/lmr/m/n/10 (+20) adds $\OML/lmm/m/it/10 s \OMS/lmsy/m/n/10 ! \OML/lmm/m/it/
+10 a\OT1/lmr/m/n/10 (+20) @5$\T1/lmr/m/n/10 (+20) ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 614--614
+[]|$\OML/lmm/m/it/10 v$ \T1/lmr/m/n/10 (+20) (ex-is-ten-
+ []
+
+
+LaTeX Warning: Reference `fig:r5' on page 8 undefined on input line 620.
+
+[8]
+
+LaTeX Warning: Reference `tab:examples' on page 9 undefined on input line 682.
+
+[9]
+
+LaTeX Warning: Citation `menger1927' on page 10 undefined on input line 718.
+
+
+LaTeX Warning: Reference `thm:a3' on page 10 undefined on input line 724.
+
+
+LaTeX Warning: Reference `tab:static-temporal' on page 10 undefined on input li
+ne 725.
+
+
+LaTeX Warning: Citation `zhang2024biconnectivity' on page 10 undefined on input
+ line 753.
+
+
+LaTeX Warning: Reference `sec:limits' on page 10 undefined on input line 767.
+
+[10]
+
+LaTeX Warning: Citation `souza2022pint' on page 11 undefined on input line 787.
+
+
+
+LaTeX Warning: Citation `weisfeiler1968' on page 11 undefined on input line 787
+.
+
+
+LaTeX Warning: Reference `eq:wl' on page 11 undefined on input line 807.
+
+
+LaTeX Warning: Reference `eq:wl' on page 11 undefined on input line 820.
+
+
+LaTeX Warning: Reference `fig:s9' on page 11 undefined on input line 896.
+
+
+LaTeX Warning: Reference `thm:s9-collision' on page 11 undefined on input line 
+924.
+
+
+LaTeX Warning: Reference `tab:s9-neighborhoods' on page 11 undefined on input l
+ine 924.
+
+
+LaTeX Warning: Reference `thm:s9-collision' on page 11 undefined on input line 
+924.
+
+
+LaTeX Warning: Reference `tab:s9-neighborhoods' on page 11 undefined on input l
+ine 924.
+
+[11]
+
+LaTeX Warning: Reference `thm:s9-collision' on page 12 undefined on input line 
+944.
+
+
+LaTeX Warning: Reference `thm:s9-collision' on page 12 undefined on input line 
+944.
+
+
+LaTeX Warning: Reference `def:s9' on page 12 undefined on input line 963.
+
+
+LaTeX Warning: Reference `tab:s9-pattern' on page 12 undefined on input line 97
+8.
+
+
+LaTeX Warning: Reference `tab:s9-neighborhoods' on page 12 undefined on input l
+ine 979.
+
+[12]
+
+LaTeX Warning: Reference `eq:wl' on page 13 undefined on input line 1005.
+
+
+LaTeX Warning: Reference `tab:s9-neighborhoods' on page 13 undefined on input l
+ine 1009.
+
+
+LaTeX Warning: Reference `sec:wlsearch' on page 13 undefined on input line 1019
+.
+
+
+LaTeX Warning: Reference `tab:s9-labels' on page 13 undefined on input line 104
+5.
+
+
+Overfull \hbox (138.74399pt too wide) in paragraph at lines 1045--1053
+\T1/lmr/m/n/10.95 (-20) Table [] re-ports the la-bels com-puted by \T1/lmtt/m/n
+/10.95 dl.counterexample.report \T1/lmr/m/n/10.95 (-20) and stored in \T1/lmtt/
+m/n/10.95 results/metrics/wl_counterexample.json\T1/lmr/m/n/10.95 (-20) .
+ []
+
+[13]
+
+LaTeX Warning: Reference `thm:s9-collision' on page 14 undefined on input line 
+1063.
+
+
+LaTeX Warning: Reference `tab:s9-labels' on page 14 undefined on input line 106
+5.
+
+
+LaTeX Warning: Reference `thm:s9-collision' on page 14 undefined on input line 
+1078.
+
+
+LaTeX Warning: Reference `def:s9' on page 14 undefined on input line 1097.
+
+
+LaTeX Warning: Reference `tab:s9-labels' on page 14 undefined on input line 111
+2.
+
+[14]
+
+LaTeX Warning: Reference `thm:mlp-s9' on page 15 undefined on input line 1122.
+
+
+LaTeX Warning: Reference `def:s9' on page 15 undefined on input line 1132.
+
+
+LaTeX Warning: Reference `thm:mlp-s9' on page 15 undefined on input line 1135.
+
+
+LaTeX Warning: Reference `def:s9' on page 15 undefined on input line 1139.
+
+
+LaTeX Warning: Citation `zhang2024biconnectivity' on page 15 undefined on input
+ line 1179.
+
+
+LaTeX Warning: Reference `thm:t1' on page 15 undefined on input line 1182.
+
+[15]
+
+LaTeX Warning: Reference `thm:dist-insufficient' on page 16 undefined on input 
+line 1202.
+
+
+LaTeX Warning: Reference `thm:dist-insufficient' on page 16 undefined on input 
+line 1206.
+
+
+LaTeX Warning: Reference `thm:dist-insufficient' on page 16 undefined on input 
+line 1210.
+
+
+Underfull \hbox (badness 3601) in paragraph at lines 1226--1226
+[]\T1/lmr/m/n/10.95 (+20) Table 6: |Ran-dom search for tem-po-ral 1-WL col-li-s
+ions on small pair-relative tasks
+ []
+
+
+LaTeX Warning: Reference `tab:wlsearch' on page 16 undefined on input line 1239
+.
+
+
+LaTeX Warning: Reference `thm:s9-collision' on page 16 undefined on input line 
+1245.
+
+
+LaTeX Warning: Reference `sec:limits' on page 16 undefined on input line 1258.
+
+[16]
+
+LaTeX Warning: Reference `sec:arch' on page 17 undefined on input line 1269.
+
+
+LaTeX Warning: Reference `def:dag' on page 17 undefined on input line 1278.
+
+
+LaTeX Warning: Reference `def:kappa' on page 17 undefined on input line 1320.
+
+
+LaTeX Warning: Reference `def:dist-profile' on page 17 undefined on input line 
+1330.
+
+[17]
+Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
+put line 1351.
+Package microtype Info: Character `029' is missing
+(microtype)             in font `T1/lmr/m/sc/10.95'.
+(microtype)             Ignoring protrusion settings for this character.
+
+
+LaTeX Warning: Reference `sec:arch' on page 18 undefined on input line 1371.
+
+
+LaTeX Warning: Citation `zhang2024biconnectivity' on page 18 undefined on input
+ line 1393.
+
+
+LaTeX Warning: Reference `sec:arch' on page 18 undefined on input line 1395.
+
+[18]
+
+LaTeX Warning: Reference `lem:path' on page 19 undefined on input line 1423.
+
+
+LaTeX Warning: Reference `lem:removal' on page 19 undefined on input line 1423.
+
+
+
+LaTeX Warning: Reference `thm:dom-complete' on page 19 undefined on input line 
+1449.
+
+
+LaTeX Warning: Reference `def:dom-profile' on page 19 undefined on input line 1
+450.
+
+
+LaTeX Warning: Reference `thm:dom-complete' on page 19 undefined on input line 
+1453.
+
+
+LaTeX Warning: Reference `tab:examples' on page 19 undefined on input line 1478
+.
+
+[19]
+
+LaTeX Warning: Reference `prop:dom-actor' on page 20 undefined on input line 15
+05.
+
+
+LaTeX Warning: Reference `prop:dom-actor' on page 20 undefined on input line 15
+05.
+
+
+LaTeX Warning: Reference `prop:dom-actor' on page 20 undefined on input line 15
+18.
+
+
+LaTeX Warning: Reference `sec:experiments' on page 20 undefined on input line 1
+519.
+
+
+LaTeX Warning: Reference `tab:dom-insufficient' on page 20 undefined on input l
+ine 1521.
+
+
+LaTeX Warning: Reference `def:kappa' on page 20 undefined on input line 1541.
+
+
+LaTeX Warning: Reference `thm:a3' on page 20 undefined on input line 1543.
+
+
+LaTeX Warning: Reference `def:actor-cut' on page 20 undefined on input line 154
+7.
+
+
+LaTeX Warning: Reference `sec:conservative' on page 20 undefined on input line 
+1561.
+
+
+LaTeX Warning: Reference `thm:dom-complete' on page 20 undefined on input line 
+1561.
+
+[20]
+
+LaTeX Warning: Reference `thm:kappa-complete' on page 21 undefined on input lin
+e 1567.
+
+
+LaTeX Warning: Citation `cai1992' on page 21 undefined on input line 1581.
+
+
+LaTeX Warning: Citation `grohe2017' on page 21 undefined on input line 1581.
+
+
+LaTeX Warning: Reference `def:2fwl' on page 21 undefined on input line 1612.
+
+[21]
+
+LaTeX Warning: Reference `thm:2fwl' on page 22 undefined on input line 1666.
+
+
+LaTeX Warning: Reference `sec:arch' on page 22 undefined on input line 1671.
+
+
+LaTeX Warning: Reference `thm:dom-complete' on page 22 undefined on input line 
+1683.
+
+
+LaTeX Warning: Reference `prop:dom-actor' on page 22 undefined on input line 16
+83.
+
+
+LaTeX Warning: Reference `thm:kappa-complete' on page 22 undefined on input lin
+e 1684.
+
+
+LaTeX Warning: Reference `thm:dist-insufficient' on page 22 undefined on input 
+line 1687.
+
+
+LaTeX Warning: Reference `thm:s9-collision' on page 22 undefined on input line 
+1689.
+
+
+LaTeX Warning: Reference `thm:2fwl' on page 22 undefined on input line 1691.
+
+
+LaTeX Warning: Reference `thm:kappa-complete' on page 22 undefined on input lin
+e 1698.
+
+
+LaTeX Warning: Reference `thm:2fwl' on page 22 undefined on input line 1701.
+
+
+LaTeX Warning: Reference `prop:separations' on page 22 undefined on input line 
+1706.
+
+
+LaTeX Warning: Reference `thm:2fwl' on page 22 undefined on input line 1709.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1726--1726
+[]|\T1/lmr/m/n/10 (+20) Expansion DAG (one
+ []
+
+
+Overfull \hbox (0.65047pt too wide) in paragraph at lines 1726--1727
+[]|\T1/lmr/m/n/10 (-20) implemented| 
+ []
+
+
+Overfull \hbox (8.26051pt too wide) in paragraph at lines 1727--1727
+[]|\T1/lmtt/m/n/10 immediate_dominators| 
+ []
+
+
+Overfull \hbox (0.65047pt too wide) in paragraph at lines 1727--1728
+[]|\T1/lmr/m/n/10 (-20) implemented| 
+ []
+
+
+Overfull \hbox (0.65047pt too wide) in paragraph at lines 1728--1729
+[]|\T1/lmr/m/n/10 (-20) implemented| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1729--1729
+[]|\T1/lmr/m/n/10 (+20) All sources,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1729--1729
+[]|\T1/lmr/m/n/10 (+20) loop over
+ []
+
+
+Overfull \hbox (0.65047pt too wide) in paragraph at lines 1729--1730
+[]|\T1/lmr/m/n/10 (-20) implemented| 
+ []
+
+
+Overfull \hbox (0.65047pt too wide) in paragraph at lines 1730--1731
+[]|\T1/lmr/m/n/10 (-20) implemented| 
+ []
+
+
+Overfull \hbox (0.65047pt too wide) in paragraph at lines 1731--1732
+[]|\T1/lmr/m/n/10 (-20) implemented| 
+ []
+
+
+LaTeX Warning: Reference `tab:complexity' on page 22 undefined on input line 17
+39.
+
+
+LaTeX Warning: Reference `sec:experiments' on page 22 undefined on input line 1
+741.
+
+[22]
+
+LaTeX Warning: Reference `sec:conclusion' on page 23 undefined on input line 17
+57.
+
+
+LaTeX Warning: Reference `sec:experiments' on page 23 undefined on input line 1
+770.
+
+
+LaTeX Warning: Reference `sec:features-impl' on page 23 undefined on input line
+ 1777.
+
+
+LaTeX Warning: Reference `def:pair-profile' on page 23 undefined on input line 
+1780.
+
+[23]
+
+LaTeX Warning: Reference `eq:phi-dom' on page 24 undefined on input line 1795.
+
+
+LaTeX Warning: Citation `velickovic2018gat' on page 24 undefined on input line 
+1803.
+
+
+LaTeX Warning: Citation `ba2016layernorm' on page 24 undefined on input line 18
+19.
+
+
+LaTeX Warning: Reference `eq:score' on page 24 undefined on input line 1841.
+
+[24]
+
+LaTeX Warning: Reference `eq:phi' on page 25 undefined on input line 1860.
+
+
+LaTeX Warning: Reference `def:tgdwl-sig' on page 25 undefined on input line 186
+4.
+
+
+LaTeX Warning: Citation `zhang2024biconnectivity' on page 25 undefined on input
+ line 1873.
+
+
+LaTeX Warning: Reference `eq:score' on page 25 undefined on input line 1884.
+
+
+LaTeX Warning: Reference `eq:message' on page 25 undefined on input line 1885.
+
+
+LaTeX Warning: Reference `sec:baseline' on page 25 undefined on input line 1906
+.
+
+
+LaTeX Warning: Reference `thm:mlp-s9' on page 25 undefined on input line 1907.
+
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 1910.
+
+LaTeX Warning: Reference `thm:mlp-s9' on page 25 undefined on input line 1924.
+
+[25]
+
+LaTeX Warning: Citation `kingma2015adam' on page 26 undefined on input line 194
+4.
+
+
+LaTeX Warning: Reference `sec:experiments' on page 26 undefined on input line 1
+951.
+
+
+LaTeX Warning: Reference `tab:features' on page 26 undefined on input line 1965
+.
+
+
+LaTeX Warning: Reference `sec:limits' on page 26 undefined on input line 2016.
+
+
+LaTeX Warning: Reference `tab:status' on page 26 undefined on input line 2021.
+
+
+LaTeX Warning: Reference `sec:checks' on page 26 undefined on input line 2029.
+
+
+LaTeX Warning: Reference `sec:checks' on page 26 undefined on input line 2029.
+
+
+Overfull \hbox (22.68858pt too wide) in paragraph at lines 2036--2036
+[]|\T1/lmtt/m/n/10 tgbiconn/temporal_graph.py| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2036--2036
+[]|\T1/lmr/m/n/10 (+20) implemented,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2037--2037
+[]|\T1/lmtt/m/n/10 expansion.py\T1/lmr/m/n/10 (+20) ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2037--2037
+[]|\T1/lmr/m/n/10 (+20) implemented,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2038--2038
+[]|\T1/lmr/m/n/10 (+20) implemented,
+ []
+
+
+Overfull \hbox (48.9385pt too wide) in paragraph at lines 2039--2039
+[]|\T1/lmtt/m/n/10 biconnectivity.exact_actor_cuts| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2039--2039
+[]|\T1/lmr/m/n/10 (+20) implemented,
+ []
+
+
+Overfull \hbox (85.6884pt too wide) in paragraph at lines 2040--2040
+[]|\T1/lmtt/m/n/10 biconnectivity.conservative_actor_cuts| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2040--2040
+[]|\T1/lmr/m/n/10 (+20) implemented,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2041--2041
+[]|\T1/lmr/m/n/10 (+20) implemented,
+ []
+
+
+Overfull \hbox (59.43848pt too wide) in paragraph at lines 2042--2042
+[]|\T1/lmtt/m/n/10 incremental.IncrementalDominators| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2042--2042
+[]|\T1/lmr/m/n/10 (+20) implemented,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2043--2043
+[]|\T1/lmr/m/n/10 (+20) implemented,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2044--2044
+[]|\T1/lmr/m/n/10 (+20) implemented,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2045--2045
+[]|\T1/lmr/m/n/10 (+20) implemented,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2046--2046
+[]|\T1/lmr/m/n/10 (+20) implemented,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2047--2047
+[]|\T1/lmr/m/n/10 (+20) implemented,
+ []
+
+
+LaTeX Warning: Reference `alg:tgdwl' on page 26 undefined on input line 2048.
+
+
+LaTeX Warning: Reference `eq:update' on page 26 undefined on input line 2049.
+
+[26]
+
+LaTeX Warning: Reference `sec:experiments' on page 27 undefined on input line 2
+074.
+
+
+LaTeX Warning: Reference `eq:loss' on page 27 undefined on input line 2077.
+
+[27]
+
+LaTeX Warning: Reference `tab:checks' on page 28 undefined on input line 2101.
+
+[28]
+
+LaTeX Warning: Reference `sec:prelim' on page 29 undefined on input line 2140.
+
+
+LaTeX Warning: Reference `sec:tgdwl' on page 29 undefined on input line 2141.
+
+
+LaTeX Warning: Reference `sec:baseline' on page 29 undefined on input line 2156
+.
+
+<../results/figures/e1_accuracy_by_family.png, id=308, 672.111pt x 319.6743pt>
+File: ../results/figures/e1_accuracy_by_family.png Graphic file (type png)
+<use ../results/figures/e1_accuracy_by_family.png>
+Package pdftex.def Info: ../results/figures/e1_accuracy_by_family.png  used on 
+input line 2182.
+(pdftex.def)             Requested size: 469.75502pt x 223.42903pt.
+
+LaTeX Warning: Reference `tab:e1-family' on page 29 undefined on input line 223
+6.
+
+
+LaTeX Warning: Reference `tab:e1-folds' on page 29 undefined on input line 2236
+.
+
+
+LaTeX Warning: Reference `fig:e1-family' on page 29 undefined on input line 223
+7.
+
+
+LaTeX Warning: Reference `fig:e1-f1' on page 29 undefined on input line 2238.
+
+
+LaTeX Warning: Reference `thm:mlp-s9' on page 29 undefined on input line 2246.
+
+[29]
+<../results/figures/e1_f1_actor_event.png, id=318, 516.7305pt x 305.2203pt>
+File: ../results/figures/e1_f1_actor_event.png Graphic file (type png)
+<use ../results/figures/e1_f1_actor_event.png>
+Package pdftex.def Info: ../results/figures/e1_f1_actor_event.png  used on inpu
+t line 2250.
+(pdftex.def)             Requested size: 432.17375pt x 255.27953pt.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 2268.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\Delta' on input line 2268.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 2268.
+
+[30 <../results/figures/e1_accuracy_by_family.png>]
+Overfull \hbox (13.98259pt too wide) in paragraph at lines 2287--2298
+ [][] 
+ []
+
+
+LaTeX Warning: Reference `tab:wlsearch' on page 31 undefined on input line 2317
+.
+
+
+LaTeX Warning: Reference `sec:wlsearch' on page 31 undefined on input line 2317
+.
+
+
+LaTeX Warning: Reference `tab:approx' on page 31 undefined on input line 2343.
+
+
+LaTeX Warning: Reference `cor:conservative-exact' on page 31 undefined on input
+ line 2344.
+
+[31]
+
+LaTeX Warning: Reference `tab:checks' on page 32 undefined on input line 2360.
+
+
+Overfull \hbox (76.5857pt too wide) in paragraph at lines 2353--2361
+\T1/lmr/m/n/10.95 (-20) tion and re-com-putes the af-fected la-bels. The de-vel
+-op-ment bench-mark in \T1/lmtt/m/n/10.95 plans/02_algoritmos_e_complexidade.md
+
+ []
+
+
+LaTeX Warning: Citation `bu2019temporal' on page 32 undefined on input line 237
+9.
+
+
+LaTeX Warning: Reference `sec:tgdwl' on page 32 undefined on input line 2382.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2383--2383
+[]|\T1/lmr/m/n/10 (+20) Temporal
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2383--2383
+\T1/lmr/m/n/10 (+20) GD-
+ []
+
+
+LaTeX Warning: Reference `sec:arch' on page 32 undefined on input line 2383.
+
+[32 <../results/figures/e1_f1_actor_event.png>] [33] [34]
+
+LaTeX Warning: Reference `sec:tgdwl' on page 35 undefined on input line 2479.
+
+
+LaTeX Warning: Citation `rossi2020tgn' on page 35 undefined on input line 2488.
+
+
+
+LaTeX Warning: Citation `xu2020tgat' on page 35 undefined on input line 2488.
+
+
+LaTeX Warning: Citation `souza2022pint' on page 35 undefined on input line 2489
+.
+
+[35] [36]
+
+LaTeX Warning: Reference `lem:a1-a2' on page 37 undefined on input line 2639.
+
+
+LaTeX Warning: Reference `thm:a3' on page 37 undefined on input line 2639.
+
+
+LaTeX Warning: Reference `thm:t1' on page 37 undefined on input line 2639.
+
+
+LaTeX Warning: Reference `prop:nonmonotone' on page 37 undefined on input line 
+2640.
+
+
+LaTeX Warning: Reference `sec:prelim' on page 37 undefined on input line 2640.
+
+
+LaTeX Warning: Reference `thm:s9-collision' on page 37 undefined on input line 
+2641.
+
+
+LaTeX Warning: Reference `sec:limits' on page 37 undefined on input line 2641.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 2672.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\kappa' on input line 2672.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 2672.
+
+
+LaTeX Warning: Citation `clrs2009' on page 37 undefined on input line 2686.
+
+
+LaTeX Warning: Reference `def:kappa' on page 37 undefined on input line 2693.
+
+
+LaTeX Warning: Reference `thm:2fwl' on page 37 undefined on input line 2702.
+
+[37]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 2716.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\kappa' on input line 2716.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 2716.
+
+
+LaTeX Warning: Reference `thm:2fwl' on page 38 undefined on input line 2719.
+
+
+LaTeX Warning: Citation `cooper2001' on page 38 undefined on input line 2733.
+
+
+LaTeX Warning: Citation `lengauer1979' on page 38 undefined on input line 2733.
+
+
+
+LaTeX Warning: Reference `tab:checks' on page 38 undefined on input line 2744.
+
+
+LaTeX Warning: Reference `cor:source-cuts-exact' on page 38 undefined on input 
+line 2752.
+
+
+LaTeX Warning: Citation `dinic1970' on page 38 undefined on input line 2759.
+
+[38]
+
+LaTeX Warning: Citation `harris2020numpy' on page 39 undefined on input line 27
+79.
+
+
+LaTeX Warning: Citation `paszke2019pytorch' on page 39 undefined on input line 
+2779.
+
+
+LaTeX Warning: Citation `hagberg2008networkx' on page 39 undefined on input lin
+e 2780.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2840--2840
+[]|$\OML/lmm/m/it/10 P \OT1/lmr/m/n/10 (+20) =
+ []
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+LaTeX Warning: Reference `tab:ledger' on page 39 undefined on input line 2852.
+
+
+LaTeX Warning: Reference `lem:a1-a2' on page 39 undefined on input line 2866.
+
+
+LaTeX Warning: Reference `thm:a3' on page 39 undefined on input line 2866.
+
+
+LaTeX Warning: Reference `prop:hierarchy' on page 39 undefined on input line 28
+67.
+
+
+LaTeX Warning: Reference `thm:t1' on page 39 undefined on input line 2868.
+
+
+LaTeX Warning: Reference `prop:nonmonotone' on page 39 undefined on input line 
+2869.
+
+
+LaTeX Warning: Reference `thm:s9-collision' on page 39 undefined on input line 
+2870.
+
+
+LaTeX Warning: Reference `tab:s9-labels' on page 39 undefined on input line 287
+1.
+
+
+LaTeX Warning: Reference `thm:mlp-s9' on page 39 undefined on input line 2872.
+
+
+LaTeX Warning: Reference `thm:dist-insufficient' on page 39 undefined on input 
+line 2873.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2874--2874
+[]|\T1/lmr/m/n/10 (+20) Dominator com-plete-ness
+ []
+
+
+LaTeX Warning: Reference `thm:dom-complete' on page 39 undefined on input line 
+2874.
+
+
+LaTeX Warning: Reference `prop:dom-actor' on page 39 undefined on input line 28
+75.
+
+
+LaTeX Warning: Reference `thm:kappa-complete' on page 39 undefined on input lin
+e 2876.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2877--2877
+[]|\T1/lmr/m/n/10 (+20) proved
+ []
+
+
+LaTeX Warning: Reference `thm:2fwl' on page 39 undefined on input line 2877.
+
+
+LaTeX Warning: Reference `app:2fwl-rounds' on page 39 undefined on input line 2
+877.
+
+
+LaTeX Warning: Reference `app:kappa-2fwl' on page 39 undefined on input line 28
+78.
+
+
+LaTeX Warning: Reference `alg:tgdwl' on page 39 undefined on input line 2879.
+
+
+LaTeX Warning: Reference `eq:update' on page 39 undefined on input line 2880.
+
+
+LaTeX Warning: Reference `eq:global-readout' on page 39 undefined on input line
+ 2880.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2881--2881
+[]|\T1/lmr/m/n/10 (+20) proved (non-
+ []
+
+
+LaTeX Warning: Reference `thm:neural-equiv' on page 39 undefined on input line 
+2881.
+
+
+LaTeX Warning: Reference `tab:e1-aggregate' on page 39 undefined on input line 
+2882.
+
+
+LaTeX Warning: Reference `tab:e6' on page 39 undefined on input line 2882.
+
+
+LaTeX Warning: Reference `tab:notexecuted' on page 39 undefined on input line 2
+883.
+
+
+LaTeX Warning: Reference `sec:blockcut' on page 39 undefined on input line 2884
+.
+
+[39]
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[40] [41] (main.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+ ***********
+
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `main.out':
+(rerunfilecheck)             Before: <no file>
+(rerunfilecheck)             After:  B0688FBDF5BAD5D9423BE66CC1339FAF;12239.
+ ) 
+Here is how much of TeX's memory you used:
+ 28659 strings out of 467871
+ 531402 string characters out of 5418375
+ 976072 words of memory out of 5000000
+ 56373 multiletter control sequences out of 15000+600000
+ 763880 words of font info for 319 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 84i,13n,94p,1003b,871s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/rudab/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pf
+b><C:/Users/rudab/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pf
+b><C:/Users/rudab/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmcsc10.p
+fb><C:/Users/rudab/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.p
+fb><C:/Users/rudab/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.p
+fb><C:/Users/rudab/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.p
+fb><C:/Users/rudab/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pf
+b><C:/Users/rudab/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb
+><C:/Users/rudab/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb>
+<C:/Users/rudab/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><
+C:/Users/rudab/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C
+:/Users/rudab/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/
+Users/rudab/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Us
+ers/rudab/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/User
+s/rudab/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/
+rudab/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/
+rudab/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/
+rudab/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/r
+udab/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/ru
+dab/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/rud
+ab/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Users/rud
+ab/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/rud
+ab/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtti10.pfb><C:/Users/ru
+dab/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pf
+b><C:/Users/rudab/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/sym
+bols/msbm10.pfb>
+Output written on main.pdf (41 pages, 912701 bytes).
+PDF statistics:
+ 624 PDF objects out of 1000 (max. 8388607)
+ 276 named destinations out of 1000 (max. 500000)
+ 75287 words of extra memory for PDF output out of 89155 (max. 10000000)
+
