@@ -14,12 +14,26 @@ O objetivo central foi investigar a expressividade de TGNs na tarefa de biconect
   - Análise formal e validação do contraexemplo da **Figura S4 de Souza et al. (2022)** (Família S9: dois triângulos temporais disjuntos vs ciclo de 6).
 - **Camada Neural e Experimentos (`dl/` e `scripts/`)**:
   - Geração de instâncias sintéticas estritas (`S1`, `S2`, `S4`, `S5`, `S9`).
-  - **E1-pair**: Tarefa relativa ao par $(s, w)$ — acurácia exata de **80.0%** (F1 Ator 0.889, F1 Evento 0.923).
-  - **E1-global**: Tarefa global de cortes existenciais — acurácia exata de **20.0%**, provando empiricamente a limitação de expressividade nos grafos colididos pelo WL (como previsto pela teoria).
-  - **E2 (Robustez Paramétrica)**: Validação sob variação de tolerância temporal ($\delta \in \{1.0, 2.0, 5.0, \infty\}$), mantendo estabilidade com acurácia exata de **100%**.
+  - **E1 (piloto preliminar)**: os números antigos de E1-pair e E1-global vêm de
+    15 grafos de treino, 5 de teste e uma única seed; **não devem ser citados
+    como resultado final**. O E1 será refeito com 100 grafos × 5 seeds, split
+    70/15/15 e S9 reportado à parte (ver
+    `plans/04_dados_e_experimentos.md`).
+  - **E6 (robustez a Δ)**: 40 grafos (S1/S2/S4/S5, 10 seeds por família),
+    $\Delta \in \{0, 1, 2, 5, \infty\}$, split treino/teste disjunto e 3 seeds
+    de modelo. No subconjunto com ao menos um corte, a acurácia exata e o F1 de
+    ator e de evento são 100% em todos os Δ com cortes; $\Delta = 0$ não tem
+    cortes positivos e é um caso trivial. Em Δ = 5 e Δ = ∞ a acurácia em todos
+    os grafos cai para 87,5% por um falso positivo em um grafo sem cortes.
+    Resultado em `results/metrics/e6_delta_robustness.json`.
 
 ## 3. Conclusão Principal para a Tese
-Enquanto TGNs locais baseadas em featurização causal e MLP capturam com excelente precisão as relações de biconectividade relativa entre pares específicos (`E1-pair`), tarefas globais estruturais que exigem distinção de topologias equivalentes sob o teste WL temporal (`E1-global`, S9) expõem limitações fundamentais de expressividade local, justificando a necessidade de extensões neurais baseadas em biconectividade temporal.
+No piloto atual, um **MLP sobre features causais** (sem message passing, e não
+uma TGN treinada) resolve a tarefa relativa ao par e o subconjunto com cortes do
+E6. A limitação de expressividade de TGNs locais continua sustentada pelo
+argumento do WL temporal e pelo contraexemplo S9, não por uma TGN treinada; o
+E1 refeito deve medir essa lacuna com o protocolo completo antes de qualquer
+afirmação empírica mais forte.
 
 ---
 *Gerado automaticamente pelos scripts de consolidação em `results/metrics/`.*

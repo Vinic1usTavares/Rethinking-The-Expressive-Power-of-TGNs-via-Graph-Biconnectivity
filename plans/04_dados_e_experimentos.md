@@ -280,17 +280,23 @@ feito em validação; o teste é tocado uma vez.
 - Medir degradação de acurácia e de estabilidade dos cortes.
 - **Aceite:** degradação graciosa; documentar o ponto de ruptura.
 
-**Protocolo da disciplina (2026-11-28).** O script atual
-`scripts/17_e2_robustness.py` está mal rotulado: chama o experimento de E2
-(que no plano são ablações), não varia `Δ` de fato e treina/avalia nos mesmos
-grafos. Ele será corrigido e renomeado para E6:
+**Protocolo da disciplina (2026-11-28).** O script antigo
+`scripts/17_e2_robustness.py` estava mal rotulado: chamava o experimento de E2
+(que no plano são ablações), não variava `Δ` de fato e treinava/avaliava nos
+mesmos grafos. Ele foi corrigido e renomeado para
+`scripts/17_e6_robustness.py`:
 
+- Quatro famílias (S1, S2, S4, S5), 10 seeds por família (40 grafos).
 - `Δ ∈ {0, 1, 2, 5, ∞}`, com os rótulos recalculados pelo oráculo para cada
   valor (helper `relabel` em `tgbiconn/synthetic.py`).
-- Split treino/teste disjunto, com as mesmas seeds de grafo em todos os `Δ`.
-- **5 seeds de treino**; média ± desvio por `Δ`.
-- Saída em `results/metrics/e6_delta_robustness.json` e figura
-  `results/figures/e6_delta_robustness.png`.
+- Split 70/15/15 por grafo (`split_graphs(seed=42)`), com as mesmas seeds de
+  grafo em todos os `Δ`; treino + validação ajustam o modelo e o teste fica
+  intocado.
+- **3 seeds de modelo**; média ± desvio por `Δ`.
+- Métricas: acurácia exata em todos os grafos de teste e no subconjunto com ao
+  menos um corte (o caso sem cortes é trivial), F1 de ator e de evento.
+- Saída em `results/metrics/e6_delta_robustness.json`; a figura
+  `results/figures/e6_delta_robustness.png` fica para a etapa de figuras.
 - **Aceite:** cada `Δ` altera os rótulos quando aplicável; nenhum grafo é usado
   em treino e teste; a degradação é reportada sem escolher a melhor seed.
 

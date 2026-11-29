@@ -1,0 +1,318 @@
+{
+  "experiment": "E6",
+  "description": "Robustez dos rotulos de biconectividade sob variacao de delta, com o mesmo stream e split treino/teste disjunto.",
+  "families": [
+    "S1",
+    "S2",
+    "S4",
+    "S5"
+  ],
+  "seeds_per_family": 10,
+  "num_graphs": 40,
+  "deltas": [
+    "0",
+    "1",
+    "2",
+    "5",
+    "inf"
+  ],
+  "model_seeds": [
+    0,
+    1,
+    2
+  ],
+  "split_seed": 42,
+  "split": {
+    "train": 24,
+    "val": 8,
+    "fit": 32,
+    "test": 8
+  },
+  "results": {
+    "0": {
+      "delta": 0.0,
+      "graphs_with_actor_cuts": 0,
+      "graphs_with_event_cuts": 0,
+      "graphs_differing_from_inf": 26,
+      "test_actor_positives": 0,
+      "test_event_positives": 0,
+      "test_graphs_with_cuts": 0,
+      "exact_accuracy_mean": 1.0,
+      "exact_accuracy_std": 0.0,
+      "exact_accuracy_nonempty_mean": null,
+      "exact_accuracy_nonempty_std": null,
+      "actor_f1_mean": 0.0,
+      "actor_f1_std": 0.0,
+      "actor_f1_nonempty_mean": null,
+      "actor_f1_nonempty_std": null,
+      "event_f1_mean": 0.0,
+      "event_f1_std": 0.0,
+      "event_f1_nonempty_mean": null,
+      "event_f1_nonempty_std": null,
+      "epochs_mean": 34.333333333333336,
+      "runs": [
+        {
+          "model_seed": 0,
+          "exact_accuracy": 1.0,
+          "exact_accuracy_nonempty": null,
+          "actor_f1": 0.0,
+          "actor_f1_nonempty": null,
+          "event_f1": 0.0,
+          "event_f1_nonempty": null,
+          "epochs": 1,
+          "final_loss": 1.489509105682373
+        },
+        {
+          "model_seed": 1,
+          "exact_accuracy": 1.0,
+          "exact_accuracy_nonempty": null,
+          "actor_f1": 0.0,
+          "actor_f1_nonempty": null,
+          "event_f1": 0.0,
+          "event_f1_nonempty": null,
+          "epochs": 1,
+          "final_loss": 1.3066520690917969
+        },
+        {
+          "model_seed": 2,
+          "exact_accuracy": 1.0,
+          "exact_accuracy_nonempty": null,
+          "actor_f1": 0.0,
+          "actor_f1_nonempty": null,
+          "event_f1": 0.0,
+          "event_f1_nonempty": null,
+          "epochs": 101,
+          "final_loss": 0.0
+        }
+      ]
+    },
+    "1": {
+      "delta": 1.0,
+      "graphs_with_actor_cuts": 30,
+      "graphs_with_event_cuts": 20,
+      "graphs_differing_from_inf": 4,
+      "test_actor_positives": 10,
+      "test_event_positives": 12,
+      "test_graphs_with_cuts": 6,
+      "exact_accuracy_mean": 1.0,
+      "exact_accuracy_std": 0.0,
+      "exact_accuracy_nonempty_mean": 1.0,
+      "exact_accuracy_nonempty_std": 0.0,
+      "actor_f1_mean": 0.75,
+      "actor_f1_std": 0.0,
+      "actor_f1_nonempty_mean": 1.0,
+      "actor_f1_nonempty_std": 0.0,
+      "event_f1_mean": 0.5,
+      "event_f1_std": 0.0,
+      "event_f1_nonempty_mean": 1.0,
+      "event_f1_nonempty_std": 0.0,
+      "epochs_mean": 301.0,
+      "runs": [
+        {
+          "model_seed": 0,
+          "exact_accuracy": 1.0,
+          "exact_accuracy_nonempty": 1.0,
+          "actor_f1": 0.75,
+          "actor_f1_nonempty": 1.0,
+          "event_f1": 0.5,
+          "event_f1_nonempty": 1.0,
+          "epochs": 401,
+          "final_loss": 0.003705216571688652
+        },
+        {
+          "model_seed": 1,
+          "exact_accuracy": 1.0,
+          "exact_accuracy_nonempty": 1.0,
+          "actor_f1": 0.75,
+          "actor_f1_nonempty": 1.0,
+          "event_f1": 0.5,
+          "event_f1_nonempty": 1.0,
+          "epochs": 301,
+          "final_loss": 0.07762882858514786
+        },
+        {
+          "model_seed": 2,
+          "exact_accuracy": 1.0,
+          "exact_accuracy_nonempty": 1.0,
+          "actor_f1": 0.75,
+          "actor_f1_nonempty": 1.0,
+          "event_f1": 0.5,
+          "event_f1_nonempty": 1.0,
+          "epochs": 201,
+          "final_loss": 0.009409965015947819
+        }
+      ]
+    },
+    "2": {
+      "delta": 2.0,
+      "graphs_with_actor_cuts": 30,
+      "graphs_with_event_cuts": 20,
+      "graphs_differing_from_inf": 4,
+      "test_actor_positives": 10,
+      "test_event_positives": 12,
+      "test_graphs_with_cuts": 6,
+      "exact_accuracy_mean": 1.0,
+      "exact_accuracy_std": 0.0,
+      "exact_accuracy_nonempty_mean": 1.0,
+      "exact_accuracy_nonempty_std": 0.0,
+      "actor_f1_mean": 0.75,
+      "actor_f1_std": 0.0,
+      "actor_f1_nonempty_mean": 1.0,
+      "actor_f1_nonempty_std": 0.0,
+      "event_f1_mean": 0.5,
+      "event_f1_std": 0.0,
+      "event_f1_nonempty_mean": 1.0,
+      "event_f1_nonempty_std": 0.0,
+      "epochs_mean": 234.33333333333334,
+      "runs": [
+        {
+          "model_seed": 0,
+          "exact_accuracy": 1.0,
+          "exact_accuracy_nonempty": 1.0,
+          "actor_f1": 0.75,
+          "actor_f1_nonempty": 1.0,
+          "event_f1": 0.5,
+          "event_f1_nonempty": 1.0,
+          "epochs": 201,
+          "final_loss": 0.01394603867083788
+        },
+        {
+          "model_seed": 1,
+          "exact_accuracy": 1.0,
+          "exact_accuracy_nonempty": 1.0,
+          "actor_f1": 0.75,
+          "actor_f1_nonempty": 1.0,
+          "event_f1": 0.5,
+          "event_f1_nonempty": 1.0,
+          "epochs": 301,
+          "final_loss": 0.015925729647278786
+        },
+        {
+          "model_seed": 2,
+          "exact_accuracy": 1.0,
+          "exact_accuracy_nonempty": 1.0,
+          "actor_f1": 0.75,
+          "actor_f1_nonempty": 1.0,
+          "event_f1": 0.5,
+          "event_f1_nonempty": 1.0,
+          "epochs": 201,
+          "final_loss": 0.005558348260819912
+        }
+      ]
+    },
+    "5": {
+      "delta": 5.0,
+      "graphs_with_actor_cuts": 26,
+      "graphs_with_event_cuts": 16,
+      "graphs_differing_from_inf": 0,
+      "test_actor_positives": 9,
+      "test_event_positives": 10,
+      "test_graphs_with_cuts": 5,
+      "exact_accuracy_mean": 0.875,
+      "exact_accuracy_std": 0.0,
+      "exact_accuracy_nonempty_mean": 1.0,
+      "exact_accuracy_nonempty_std": 0.0,
+      "actor_f1_mean": 0.625,
+      "actor_f1_std": 0.0,
+      "actor_f1_nonempty_mean": 1.0,
+      "actor_f1_nonempty_std": 0.0,
+      "event_f1_mean": 0.375,
+      "event_f1_std": 0.0,
+      "event_f1_nonempty_mean": 1.0,
+      "event_f1_nonempty_std": 0.0,
+      "epochs_mean": 1167.6666666666667,
+      "runs": [
+        {
+          "model_seed": 0,
+          "exact_accuracy": 0.875,
+          "exact_accuracy_nonempty": 1.0,
+          "actor_f1": 0.625,
+          "actor_f1_nonempty": 1.0,
+          "event_f1": 0.375,
+          "event_f1_nonempty": 1.0,
+          "epochs": 1101,
+          "final_loss": 0.040230248123407364
+        },
+        {
+          "model_seed": 1,
+          "exact_accuracy": 0.875,
+          "exact_accuracy_nonempty": 1.0,
+          "actor_f1": 0.625,
+          "actor_f1_nonempty": 1.0,
+          "event_f1": 0.375,
+          "event_f1_nonempty": 1.0,
+          "epochs": 1101,
+          "final_loss": 0.04032933712005615
+        },
+        {
+          "model_seed": 2,
+          "exact_accuracy": 0.875,
+          "exact_accuracy_nonempty": 1.0,
+          "actor_f1": 0.625,
+          "actor_f1_nonempty": 1.0,
+          "event_f1": 0.375,
+          "event_f1_nonempty": 1.0,
+          "epochs": 1301,
+          "final_loss": 0.04047073423862457
+        }
+      ]
+    },
+    "inf": {
+      "delta": "inf",
+      "graphs_with_actor_cuts": 26,
+      "graphs_with_event_cuts": 16,
+      "graphs_differing_from_inf": 0,
+      "test_actor_positives": 9,
+      "test_event_positives": 10,
+      "test_graphs_with_cuts": 5,
+      "exact_accuracy_mean": 0.875,
+      "exact_accuracy_std": 0.0,
+      "exact_accuracy_nonempty_mean": 1.0,
+      "exact_accuracy_nonempty_std": 0.0,
+      "actor_f1_mean": 0.625,
+      "actor_f1_std": 0.0,
+      "actor_f1_nonempty_mean": 1.0,
+      "actor_f1_nonempty_std": 0.0,
+      "event_f1_mean": 0.375,
+      "event_f1_std": 0.0,
+      "event_f1_nonempty_mean": 1.0,
+      "event_f1_nonempty_std": 0.0,
+      "epochs_mean": 1067.6666666666667,
+      "runs": [
+        {
+          "model_seed": 0,
+          "exact_accuracy": 0.875,
+          "exact_accuracy_nonempty": 1.0,
+          "actor_f1": 0.625,
+          "actor_f1_nonempty": 1.0,
+          "event_f1": 0.375,
+          "event_f1_nonempty": 1.0,
+          "epochs": 1001,
+          "final_loss": 0.04018965736031532
+        },
+        {
+          "model_seed": 1,
+          "exact_accuracy": 0.875,
+          "exact_accuracy_nonempty": 1.0,
+          "actor_f1": 0.625,
+          "actor_f1_nonempty": 1.0,
+          "event_f1": 0.375,
+          "event_f1_nonempty": 1.0,
+          "epochs": 1201,
+          "final_loss": 0.04143420234322548
+        },
+        {
+          "model_seed": 2,
+          "exact_accuracy": 0.875,
+          "exact_accuracy_nonempty": 1.0,
+          "actor_f1": 0.625,
+          "actor_f1_nonempty": 1.0,
+          "event_f1": 0.375,
+          "event_f1_nonempty": 1.0,
+          "epochs": 1001,
+          "final_loss": 0.04083480313420296
+        }
+      ]
+    }
+  }
+}

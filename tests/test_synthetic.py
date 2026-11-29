@@ -116,6 +116,52 @@ def test_generate_rejects_unknown_family():
         synthetic.generate("S99")
 
 
+@pytest.mark.parametrize("delta", [0.0, 1.0, 2.0, 5.0, math.inf])
+def test_relabel_matches_oracle(delta):
+    graph = synthetic.generate("S1", seed=0)
+    relabeled = synthetic.relabel(graph, delta)
+
+    assert relabeled is not graph
+    assert relabeled.delta == delta
+    assert relabeled.stream is graph.stream
+    assert relabeled.planted == graph.planted
+    assert relabeled.source == graph.source
+    assert relabeled.target == graph.target
+    assert relabeled.labels == {
+        kind: frozenset(values)
+        for kind, values in oracle.pair_cuts(
+            graph.stream, delta, graph.source, graph.target
+        ).items()
+    }
+    assert relabeled.global_labels == {
+        "actors": frozenset(oracle.actor_cuts(graph.stream, delta)),
+        "events": frozenset(oracle.event_cuts(graph.stream, delta)),
+    }
+
+
+def test_relabel_s5_delta_block_changes_labels():
+    graph = t_diamond(block="delta")
+    assert graph.delta == 2.0
+    assert graph.labels["actors"] == frozenset(
+        {graph.stream.labels.index("a")}
+    )
+
+    loose = synthetic.relabel(graph, math.inf)
+    assert loose.labels == {
+        "actors": frozenset(),
+        "events": frozenset(),
+        "transitions": frozenset(),
+    }
+    assert loose.planted == graph.planted
+    assert loose.stream is graph.stream
+
+
+def test_relabel_rejects_negative_delta():
+    graph = t_chain(length=2)
+    with pytest.raises(ValueError):
+        synthetic.relabel(graph, -1.0)
+
+
 def test_invalid_parameters():
     with pytest.raises(ValueError):
         t_chain(length=-1)

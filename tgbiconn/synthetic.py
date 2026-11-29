@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import math
 import random
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from . import oracle
 from .temporal_graph import Event, EventStream
@@ -72,6 +72,28 @@ def _build(
         planted=planted,
         labels=labels,
         params=params,
+        global_labels=global_labels,
+    )
+
+
+def relabel(graph: SyntheticGraph, delta: float) -> SyntheticGraph:
+    """Recalcula rótulos para outro `delta`, preservando o stream.
+
+    `planted` continua sendo o rótulo da construção original; use `labels` e
+    `global_labels` para o `delta` pedido. Serve para o experimento E6, em que o
+    mesmo grafo é avaliado sob várias esperas máximas.
+    """
+    if delta < 0:
+        raise ValueError("delta deve ser não negativo")
+    labels = _labels(graph.stream, delta, graph.source, graph.target)
+    global_labels = {
+        "actors": frozenset(oracle.actor_cuts(graph.stream, delta)),
+        "events": frozenset(oracle.event_cuts(graph.stream, delta)),
+    }
+    return replace(
+        graph,
+        delta=delta,
+        labels=labels,
         global_labels=global_labels,
     )
 
