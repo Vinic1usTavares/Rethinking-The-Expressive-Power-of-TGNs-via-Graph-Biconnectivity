@@ -12,14 +12,15 @@ Os planos estão em `plans/` e o memo formal em `docs/definitions.md`.
 O memo de definições está na versão 0.1. O oráculo de força bruta, os dominadores
 no DAG de expansão $D_{ev}^s$, os cortes de ator, os dominadores incrementais e
 as features temporais (distâncias, dominância, criticalidade e $\kappa$ por fluxo)
-estão implementados. A suíte tem 360 testes (R1–R10, diferenciais, T1,
+estão implementados. A suíte tem 409 testes (R1–R10, diferenciais, T1,
 casos-limite, incremental, features e DL) e as checagens ficam em
 `results/metrics/`.
 
-A extensão neural tem um piloto com **MLP sobre features causais**, sem message
-passing. TGN, TGAT e PINT ainda **não** foram implementados. O E1 será refeito
-com 100 grafos × 5 seeds e as figuras de E1 serão geradas a partir dos JSONs
-(ver `plans/04_dados_e_experimentos.md`).
+A extensão neural tem um **MLP sobre features causais**, sem message passing.
+TGN, TGAT e PINT ainda **não** foram implementados. O E1 foi rodado com 120
+grafos × 5 seeds: 47,9% no E1-pair e 27,4% no E1-global (agregado sem S9); o S9
+fica em 0,0% nos dois lados. As figuras de E1 são geradas a partir dos JSONs por
+`scripts/18_e1_figures.py` (ver `plans/04_dados_e_experimentos.md`).
 
 ## Estrutura
 

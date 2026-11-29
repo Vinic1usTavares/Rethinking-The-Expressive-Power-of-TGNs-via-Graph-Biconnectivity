@@ -5,9 +5,10 @@ sintéticos com gargalos plantados, (ii) ganho preditivo em benchmarks reais e
 (iii) viabilidade computacional em streaming. O plano separa o que tem ground
 truth do que é avaliação downstream.
 
-**Status:** piloto sintético em andamento. Gerador S1/S2/S4/S5, features
-cortadas em `t_max`, baseline MLP e WL temporal implementados. Nenhum dataset
-real baixado.
+**Status:** piloto sintético concluído (E1 e E6 rodados e versionados).
+Gerador S1/S2/S4/S5/S9, features cortadas em `t_max`, baseline MLP e WL
+temporal implementados. Nenhum dataset real baixado; TGN/TGAT/PINT ainda não
+treinados.
 
 ---
 
@@ -124,12 +125,13 @@ real baixado.
   colisões em 4.305 grafos. Para a tarefa relativa ao par, os testes feitos não
   produziram colisão estrutural; a colisão estrutural aparece na tarefa global.
 
-**Atualização (2026-11-28).** Os números de E1 hoje versionados
-(`e1_pair_evaluation.json`, `e1_global_evaluation.json`) vêm de 15 grafos de
-treino e 5 de teste, uma seed, e não devem ser citados como resultado final. O
-E1 será refeito com o protocolo de 100 grafos × 5 seeds descrito em §4. O mesmo
-vale para `e2_delta_robustness.json`: o script não variava `Δ` e será substituído
-pelo E6 (§4).
+**Atualização (2026-11-28).** O piloto antigo de E1 (15 grafos de treino, 5 de
+teste, uma seed) e o script `scripts/14_e1_global_s9.py` foram removidos. Os
+JSONs `e1_pair_evaluation.json`, `e1_global_evaluation.json`,
+`e1_consolidated_report.json` e `e1_runs.json` agora vêm do protocolo de 120
+grafos × 5 seeds descrito em §4, gerados por `scripts/15` e `scripts/16`. O
+mesmo vale para `e2_delta_robustness.json`, que foi renomeado e corrigido como
+E6 (`e6_delta_robustness.json`, §4). Os números finais do E1 estão em §4.
 
 ---
 
@@ -213,18 +215,28 @@ feito em validação; o teste é tocado uma vez.
 - **Aceite:** proposta ≥ 95% no hard; baselines ≤ 80%; diferença significativa
   (IC 95% não sobreposto ou teste pareado).
 
-**Protocolo da disciplina (2026-11-28).** O piloto atual (15 grafos de treino,
-5 de teste, uma seed) não sustenta os números de E1. O E1 será refeito com:
+**Protocolo executado (2026-11-28).** O piloto antigo (15 grafos de treino,
+5 de teste, uma seed) foi substituído pelo E1 final, com:
 
-- **100 grafos**: 20 seeds por família em S1, S2, S4, S5 e S9. No S9, as seeds
-  são balanceadas (10 triângulos, 10 ciclos).
-- **Split por grafo** 70/15/15, estratificado por família e, no S9, por lado;
-  nenhum grafo aparece em mais de uma partição.
-- **5 seeds de treino**; validação usada para early stopping; teste tocado uma
-  única vez ao final.
+- **120 grafos**: 20 estruturas distintas em S1, S2 e S4; 20 variantes em S5
+  (10 `order` + 10 `delta`); 40 variantes em S9 (20 triângulos + 20 ciclos).
+  A geração usa `synthetic.generate(..., profile="e1")`, que não altera o
+  comportamento de `profile="default"` usado pelo E6.
+- **S1/S2/S4**: `left`/`right` ∈ 1..5 (20 pares) e `length` ∈ 2..21; split
+  por estrutura 14/3/3, igual nos dois folds.
+- **S5/S9**: hold-out 2-fold por mecanismo/lado. O fold A treina em `order` e
+  testa em `delta` (S5) e treina em triângulos e testa no ciclo (S9); o fold B
+  inverte. As variantes temporais (`variant`) preservam o mecanismo/lado e os
+  rótulos plantados, e a colisão WL é preservada no S9.
+- **Validação**: apenas S1/S2/S4 (3 grafos por família, 9 no total) é usada
+  para early stopping; S5/S9 não têm validação própria no fold. O teste de cada
+  fold contém o mecanismo/lado nunca visto.
+- **5 seeds de treino**; `train_model` com validação, paciência e restauração
+  do melhor estado; teste tocado uma única vez ao final.
 - **Duas tarefas**: E1-pair (par consultado) e E1-global (cortes existenciais).
   O S9 é reportado **à parte** do agregado, porque é o contraexemplo de
-  expressividade e não deve contaminar a acurácia média.
+  expressividade e não deve contaminar a acurácia média. O S5 também é
+  reportado por mecanismo, já que cada fold testa um mecanismo diferente.
 - **Métricas**: acurácia exata graph-level, F1 de ator e de evento, média ±
   desvio e IC 95% entre seeds.
 - **Baseline atual**: MLP sobre features causais, **sem message passing**. Os
@@ -232,6 +244,42 @@ feito em validação; o teste é tocado uma vez.
   sustentada pelo argumento do WL temporal, não por uma TGN treinada.
 - **Aceite da disciplina**: pipeline reproduzível por um comando, teste
   intocado, S9 separado e todos os números com dispersão entre seeds.
+
+**Por que hold-out em S5/S9.** S5 tem apenas dois mecanismos de bloqueio
+(`order` e `delta`) e S9 tem apenas dois lados (triângulos e ciclo). Repetir
+variantes no treino e no teste mediria interpolação, não generalização. O
+hold-out 2-fold testa a regra em um mecanismo/lado nunca visto; o S9 é o
+contraexemplo WL e, por isso, fica fora do agregado. Em S1/S2/S4, as 20
+estruturas são parametrizadas de forma distinta e o split 14/3/3 garante que o
+teste não repete o stream exato do treino.
+
+**Resultados do E1 (2026-11-28).** Acurácia exata graph-level, média de 5 seeds
+de modelo por fold (10 runs por tarefa), com IC 95% entre seeds. O agregado
+exclui S9.
+
+| Tarefa | Agregado sem S9 | IC 95% | S9 (fora do agregado) |
+|---|---|---|---|
+| E1-pair | 47,9% | 46,7–49,1% | 0,0% (triângulos 0,0%; ciclo 0,0%) |
+| E1-global | 27,4% | 25,8–29,0% | 0,0% (triângulos 0,0%; ciclo 0,0%) |
+
+Por família (exato, E1-pair / E1-global): S1 100% / 16,7%, S2 100% / 56,7%,
+S4 96,7% / 100%, S5 2,0% / 0,0%, S9 0,0% / 0,0%. Por fold: pair A 48,4% e
+B 47,4%; global A 26,3% e B 28,4%. F1 no agregado sem S9: pair ator 0,563 e
+evento 0,340; global ator 0,956 e evento 0,551. O F1 de ator alto na tarefa
+global reflete a predição majoritária de “corte”, não acerto exato.
+
+O S5 é o ponto frágil: no bloco `order` a acurácia exata é 0,0% (n=5) e no
+bloco `delta` é 4,0% (n=5); o F1 de ator no bloco `delta` chega a 0,94, mas o
+grafo exato quase nunca é acertado. **Limitação do hold-out estrito de S5:**
+`order` usa `Δ = ∞` e `delta` usa `Δ = 2`, então o fold A nunca vê `Δ` finito
+no treino. O resultado mistura transferência de mecanismo com mudança do valor
+de `Δ` e não isola a generalização de `order` para `delta`. Um diagnóstico
+exploratório com `order` também em `Δ = 2` acertou S5 exato em 2 de 5 seeds
+(1,0) e zerou nas outras 3; por isso não foi adotado como protocolo.
+
+Artefatos: `results/metrics/e1_runs.json` (histórico e métricas por run),
+`e1_pair_evaluation.json`, `e1_global_evaluation.json` e
+`e1_consolidated_report.json`; figuras em `results/figures/` (§7).
 
 ### E2 — Ablações
 
@@ -388,12 +436,14 @@ dataset/strata, tempo, memória.
 
 ## 8. Critérios de aceite globais
 
-- [ ] E1: gap significativo no hard test; oráculo em 100%.
+- [ ] E1: baseline causal medido (47,9% pair, 27,4% global, S9 0%); falta
+      comparar TGN/TGAT/PINT e o teto oracle.
 - [ ] E2: dominância necessária; incremental idêntico e ≥ 5× mais rápido.
 - [ ] E3: sem regressão; ganho na strata de pontes em ≥ 1 dataset.
 - [ ] E4: overlação com betweenness acima do acaso; caso documentado.
 - [ ] E5: overhead ≤ 2× PINT; memória O(N+M).
-- [ ] E6: degradação graciosa documentada.
+- [x] E6: degradação graciosa documentada (Δ=5/∞ cai para 87,5% por um falso
+      positivo em grafo sem cortes).
 - [ ] E7: controles negativos não vencem.
 - [ ] Todos os resultados reproduzíveis por um comando em CPU (exceto treinos
       grandes, que podem exigir GPU em nuvem).

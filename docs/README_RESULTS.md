@@ -14,11 +14,14 @@ O objetivo central foi investigar a expressividade de TGNs na tarefa de biconect
   - Análise formal e validação do contraexemplo da **Figura S4 de Souza et al. (2022)** (Família S9: dois triângulos temporais disjuntos vs ciclo de 6).
 - **Camada Neural e Experimentos (`dl/` e `scripts/`)**:
   - Geração de instâncias sintéticas estritas (`S1`, `S2`, `S4`, `S5`, `S9`).
-  - **E1 (piloto preliminar)**: os números antigos de E1-pair e E1-global vêm de
-    15 grafos de treino, 5 de teste e uma única seed; **não devem ser citados
-    como resultado final**. O E1 será refeito com 100 grafos × 5 seeds, split
-    70/15/15 e S9 reportado à parte (ver
-    `plans/04_dados_e_experimentos.md`).
+  - **E1 (120 grafos × 5 seeds)**: S1/S2/S4 com 20 estruturas cada e split
+    14/3/3; S5 e S9 com hold-out 2-fold por mecanismo/lado; S9 reportado à
+    parte. Acurácia exata graph-level no agregado sem S9: **47,9%** no E1-pair
+    (IC95% 46,7–49,1%) e **27,4%** no E1-global (IC95% 25,8–29,0%). Por família
+    (pair/global): S1 100%/16,7%, S2 100%/56,7%, S4 96,7%/100%, S5 2,0%/0,0%.
+    S9 fica em 0,0% nos dois lados e nas duas tarefas. O S5 é a limitação
+    principal: `order` usa Δ=∞ e `delta` usa Δ=2, então o hold-out estrito
+    mistura transferência de mecanismo com mudança de Δ.
   - **E6 (robustez a Δ)**: 40 grafos (S1/S2/S4/S5, 10 seeds por família),
     $\Delta \in \{0, 1, 2, 5, \infty\}$, split treino/teste disjunto e 3 seeds
     de modelo. No subconjunto com ao menos um corte, a acurácia exata e o F1 de
@@ -28,12 +31,17 @@ O objetivo central foi investigar a expressividade de TGNs na tarefa de biconect
     Resultado em `results/metrics/e6_delta_robustness.json`.
 
 ## 3. Conclusão Principal para a Tese
-No piloto atual, um **MLP sobre features causais** (sem message passing, e não
-uma TGN treinada) resolve a tarefa relativa ao par e o subconjunto com cortes do
-E6. A limitação de expressividade de TGNs locais continua sustentada pelo
-argumento do WL temporal e pelo contraexemplo S9, não por uma TGN treinada; o
-E1 refeito deve medir essa lacuna com o protocolo completo antes de qualquer
-afirmação empírica mais forte.
+O **MLP sobre features causais** (sem message passing, e não uma TGN treinada)
+resolve S1, S2 e S4 na tarefa relativa ao par (96,7–100%), mas cai no E1-global
+(S1 16,7%, S2 56,7%, S4 100%), falha em S5 (2,0% pair, 0,0% global) e zera no
+S9. Isso é consistente com a leitura de que features causais simples capturam
+os gargalos plantados das famílias fáceis no par consultado, enquanto o
+contraexemplo WL (S9) e a mudança de mecanismo em S5 não são resolvidos pelo
+baseline. A limitação de expressividade de TGNs locais
+continua sustentada pelo argumento do WL temporal e pelo contraexemplo S9, não
+por uma TGN treinada: os números de E1 medem o **baseline causal**, não uma TGN.
+Comparar TGN/TGAT/PINT, o teto oracle e a ablação com biconectividade fica para
+a próxima etapa.
 
 ---
 *Gerado automaticamente pelos scripts de consolidação em `results/metrics/`.*

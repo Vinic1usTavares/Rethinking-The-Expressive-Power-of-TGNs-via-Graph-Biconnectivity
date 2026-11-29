@@ -223,13 +223,22 @@ def t_hourglass(
 
 
 def t_diamond(
-    seed: int = 0, block: str = "order", multiplicity: int = 2
+    seed: int = 0,
+    block: str = "order",
+    multiplicity: int = 2,
+    variant: int = 0,
 ) -> SyntheticGraph:
-    """S5: rota válida s -> a -> w e rota bloqueada s -> b -> w."""
+    """S5: rota válida s -> a -> w e rota bloqueada s -> b -> w.
+
+    `variant > 0` desloca os tempos das duas rotas sem mudar o mecanismo de
+    bloqueio nem os rótulos plantados. `variant=0` mantém a construção original.
+    """
     if block not in ("order", "delta"):
         raise ValueError("block deve ser 'order' ou 'delta'")
     if multiplicity < 2:
         raise ValueError("a rota bloqueada precisa de multiplicidade >= 2")
+    if variant < 0:
+        raise ValueError("variant deve ser não negativo")
     actors = ["s", "a", "b", "w"]
     events = []
     eid = 1
@@ -240,18 +249,25 @@ def t_diamond(
             events.append((u, v, t + 0.1 * k, eid))
             eid += 1
 
-    events.append(("s", "a", 1.0, 1))
-    events.append(("a", "w", 2.0, 2))
+    # Os deslocamentos são lineares na variante para que cada `variant` produza
+    # um stream diferente, mantendo a rota válida e o bloqueio intactos.
+    valid_shift = 0.1 * variant
+    blocked_shift = 0.2 * variant
+    events.append(("s", "a", 1.0 + valid_shift, 1))
+    events.append(("a", "w", 2.0 + valid_shift, 2))
     eid = 3
     if block == "order":
-        add("b", "w", 1.0)
-        add("s", "b", 3.0)
+        add("b", "w", 1.0 + blocked_shift)
+        add("s", "b", 3.0 + blocked_shift)
         delta = math.inf
     else:
-        add("s", "b", 1.0)
-        add("b", "w", 5.0)
+        add("s", "b", 1.0 + blocked_shift)
+        add("b", "w", 5.0 + blocked_shift)
         delta = 2.0
 
+    params = {"block": block, "multiplicity": multiplicity}
+    if variant:
+        params["variant"] = variant
     return _build(
         "S5",
         seed,
@@ -263,7 +279,7 @@ def t_diamond(
             "events": frozenset({1, 2}),
             "transitions": frozenset({(1, 2)}),
         },
-        {"block": block, "multiplicity": multiplicity},
+        params,
     )
 
 
@@ -279,13 +295,19 @@ COUNTEREXAMPLE_NAMES = ("u1", "v1", "w1", "u2", "v2", "w2")
 COUNTEREXAMPLE_NAMES_CYCLE = ("u1p", "w1p", "v1p", "u2p", "w2p", "v2p")
 
 
-def t_counterexample(seed: int = 0) -> SyntheticGraph:
+def t_counterexample(seed: int = 0, variant: int = 0) -> SyntheticGraph:
     """S9: Figura S4, dois triangulos temporais x um ciclo de 6.
 
     Cada aresta nao-dirigida vira dois eventos dirigidos no mesmo instante, para
     caber no modelo dirigido. O WL colide e o rotulo global de ator difere; use
     `global_labels`, nao `labels`, nesta familia.
+
+    `variant > 0` aplica a mesma permutação cíclica e o mesmo deslocamento
+    uniforme de tempos aos dois lados. A colisão WL e os rótulos globais são
+    preservados; `variant=0` mantém a construção original.
     """
+    if variant < 0:
+        raise ValueError("variant deve ser não negativo")
     side = "triangles" if seed % 2 == 0 else "cycle"
     edges = (
         COUNTEREXAMPLE_TRIANGLES if side == "triangles"
@@ -295,6 +317,17 @@ def t_counterexample(seed: int = 0) -> SyntheticGraph:
         COUNTEREXAMPLE_NAMES if side == "triangles"
         else COUNTEREXAMPLE_NAMES_CYCLE
     )
+    if variant:
+        shift = variant % len(names)
+        perm = [(i + shift) % len(names) for i in range(len(names))]
+        offset = 0.25 * (variant % 7)
+        edges = [(perm[u], perm[v], t + offset) for u, v, t in edges]
+        source_name = names[perm[0]]
+        target_name = names[perm[1]]
+    else:
+        source_name = names[0]
+        target_name = names[1]
+
     events = []
     eid = 0
     for u, v, t in edges:
@@ -302,6 +335,9 @@ def t_counterexample(seed: int = 0) -> SyntheticGraph:
         eid += 1
         events.append((names[v], names[u], t, eid))
         eid += 1
+    params = {"side": side}
+    if variant:
+        params["variant"] = variant
     return _build(
         "S9",
         seed,
@@ -309,9 +345,9 @@ def t_counterexample(seed: int = 0) -> SyntheticGraph:
         events,
         math.inf,
         None,
-        {"side": side},
-        source=names[0],
-        target=names[1],
+        params,
+        source=source_name,
+        target=target_name,
     )
 
 
@@ -324,22 +360,52 @@ FAMILIES = {
 }
 
 
-def generate(family: str, seed: int = 0) -> SyntheticGraph:
-    """Gera uma instância da família, com parâmetros escolhidos pela seed."""
-    rng = random.Random(seed)
+def generate(
+    family: str, seed: int = 0, profile: str = "default"
+) -> SyntheticGraph:
+    """Gera uma instância da família.
+
+    `profile="default"` preserva o comportamento histórico (E6 e testes).
+    `profile="e1"` usa o conjunto ampliado do E1: 20 estruturas distintas em
+    S1/S2/S4 e variantes temporais em S5/S9, mantendo os mecanismos e lados.
+    """
+    if profile not in ("default", "e1"):
+        raise ValueError(f"profile desconhecido: {profile}")
+    if profile == "default":
+        rng = random.Random(seed)
+        if family == "S1":
+            return t_hourglass(
+                seed,
+                left=rng.randint(1, 3),
+                right=rng.randint(1, 3),
+                multiplicity=2,
+            )
+        if family == "S2":
+            return t_cycle(
+                seed, left=rng.randint(1, 3), right=rng.randint(1, 3)
+            )
+        if family == "S4":
+            return t_chain(seed, length=rng.randint(2, 5))
+        if family == "S5":
+            return t_diamond(seed, block=rng.choice(("order", "delta")))
+        if family == "S9":
+            return t_counterexample(seed)
+        raise ValueError(f"família desconhecida: {family}")
+
+    # profile == "e1"
     if family == "S1":
-        return t_hourglass(
-            seed,
-            left=rng.randint(1, 3),
-            right=rng.randint(1, 3),
-            multiplicity=2,
-        )
+        left = seed % 5 + 1
+        right = seed // 5 + 1
+        return t_hourglass(seed, left=left, right=right, multiplicity=2)
     if family == "S2":
-        return t_cycle(seed, left=rng.randint(1, 3), right=rng.randint(1, 3))
+        left = seed % 5 + 1
+        right = seed // 5 + 1
+        return t_cycle(seed, left=left, right=right)
     if family == "S4":
-        return t_chain(seed, length=rng.randint(2, 5))
+        return t_chain(seed, length=2 + seed % 20)
     if family == "S5":
-        return t_diamond(seed, block=rng.choice(("order", "delta")))
+        block = "order" if seed % 2 == 0 else "delta"
+        return t_diamond(seed, block=block, variant=seed // 2)
     if family == "S9":
-        return t_counterexample(seed)
+        return t_counterexample(seed, variant=seed // 2)
     raise ValueError(f"família desconhecida: {family}")

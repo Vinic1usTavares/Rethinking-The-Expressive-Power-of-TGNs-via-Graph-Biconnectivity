@@ -6,6 +6,7 @@ from tgbiconn import oracle, synthetic
 from tgbiconn.synthetic import (
     FAMILIES,
     t_chain,
+    t_counterexample,
     t_cycle,
     t_diamond,
     t_hourglass,
@@ -173,3 +174,107 @@ def test_invalid_parameters():
         t_diamond(block="time")
     with pytest.raises(ValueError):
         t_diamond(multiplicity=1)
+    with pytest.raises(ValueError):
+        t_diamond(variant=-1)
+    with pytest.raises(ValueError):
+        t_counterexample(variant=-1)
+
+
+@pytest.mark.parametrize("family", ["S1", "S2", "S4", "S5"])
+def test_e1_profile_has_20_distinct_structures(family):
+    graphs = [
+        synthetic.generate(family, seed, profile="e1")
+        for seed in range(20)
+    ]
+    assert len({graph.stream.digest() for graph in graphs}) == 20
+    assert len({tuple(sorted(graph.params.items())) for graph in graphs}) == 20
+
+
+def test_e1_profile_s5_has_10_variants_per_block():
+    graphs = [
+        synthetic.generate("S5", seed, profile="e1")
+        for seed in range(20)
+    ]
+    order = [graph for graph in graphs if graph.params["block"] == "order"]
+    delta = [graph for graph in graphs if graph.params["block"] == "delta"]
+    assert len(order) == len(delta) == 10
+    assert len({graph.stream.digest() for graph in order}) == 10
+    assert len({graph.stream.digest() for graph in delta}) == 10
+
+
+def test_e1_profile_s9_has_20_variants_per_side():
+    graphs = [
+        synthetic.generate("S9", seed, profile="e1")
+        for seed in range(40)
+    ]
+    triangles = [
+        graph for graph in graphs if graph.params["side"] == "triangles"
+    ]
+    cycle = [graph for graph in graphs if graph.params["side"] == "cycle"]
+    assert len(triangles) == len(cycle) == 20
+    assert len({graph.stream.digest() for graph in triangles}) == 20
+    assert len({graph.stream.digest() for graph in cycle}) == 20
+    assert not (
+        {graph.stream.digest() for graph in triangles}
+        & {graph.stream.digest() for graph in cycle}
+    )
+
+
+@pytest.mark.parametrize("family", ["S1", "S2", "S4", "S5", "S9"])
+def test_e1_profile_planted_matches_labels(family):
+    total = 40 if family == "S9" else 20
+    for seed in range(total):
+        graph = synthetic.generate(family, seed, profile="e1")
+        assert graph.planted == graph.labels
+        assert graph.source != graph.target
+
+
+@pytest.mark.parametrize("family", ["S1", "S2", "S4", "S5", "S9"])
+def test_e1_profile_default_is_unchanged(family):
+    for seed in range(8):
+        old = synthetic.generate(family, seed)
+        new = synthetic.generate(family, seed, profile="default")
+        assert old.stream.digest() == new.stream.digest()
+        assert old.params == new.params
+        assert old.planted == new.planted
+        assert old.labels == new.labels
+        assert old.global_labels == new.global_labels
+
+
+def test_generate_rejects_unknown_profile():
+    with pytest.raises(ValueError):
+        synthetic.generate("S1", 0, profile="x")
+
+
+@pytest.mark.parametrize("block", ["order", "delta"])
+@pytest.mark.parametrize("variant", range(1, 6))
+def test_diamond_variants_preserve_block_and_labels(block, variant):
+    graph = t_diamond(block=block, variant=variant)
+    assert graph.planted == graph.labels
+    assert graph.params["block"] == block
+    assert graph.labels["actors"] == frozenset(
+        {graph.stream.labels.index("a")}
+    )
+    assert graph.labels["events"] == frozenset({1, 2})
+    assert graph.labels["transitions"] == frozenset({(1, 2)})
+
+
+@pytest.mark.parametrize("variant", range(1, 8))
+def test_counterexample_variants_preserve_wl_collision(variant):
+    from dl.temporal_wl import wl_signature
+
+    triangles = t_counterexample(seed=0, variant=variant)
+    cycle = t_counterexample(seed=1, variant=variant)
+    assert triangles.params["side"] == "triangles"
+    assert cycle.params["side"] == "cycle"
+    assert wl_signature(
+        triangles.stream, rounds=6, directed=False
+    ) == wl_signature(cycle.stream, rounds=6, directed=False)
+    assert triangles.global_labels["actors"] == frozenset()
+    assert cycle.global_labels["actors"] == frozenset(range(6))
+
+
+@pytest.mark.parametrize("variant", [1, 2, 3])
+def test_counterexample_variant_planted_matches_labels(variant):
+    graph = t_counterexample(seed=0, variant=variant)
+    assert graph.planted == graph.labels

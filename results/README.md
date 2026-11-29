@@ -48,11 +48,18 @@ Benchmarks (gravam em `results/raw/`):
 
 | Arquivo | Conteúdo | Comando |
 |---|---|---|
+| `metrics/e1_runs.json` | 10 runs do E1 (5 seeds × 2 folds), histórico de treino e métricas por run | `scripts/15_e1_evaluation.py` |
+| `metrics/e1_pair_evaluation.json` | E1-pair: agregado sem S9, por família, por fold e S9 à parte | `scripts/16_consolidate_e1.py` |
+| `metrics/e1_global_evaluation.json` | E1-global: mesma estrutura do E1-pair | `scripts/16_consolidate_e1.py` |
+| `metrics/e1_consolidated_report.json` | relatório único com config, folds, tarefas e resumo | `scripts/16_consolidate_e1.py` |
 | `metrics/e6_delta_robustness.json` | acurácia exata e F1 por `Δ`, com 40 grafos (S1/S2/S4/S5), split disjunto e 3 seeds de modelo | `scripts/17_e6_robustness.py` |
 
-Os JSONs de E1 em `metrics/` são um piloto antigo (15 grafos de treino, 5 de
-teste, uma seed) e serão substituídos pelo E1 de 100 grafos × 5 seeds descrito
-em `plans/04_dados_e_experimentos.md`.
+E1 usa 120 grafos: S1/S2/S4 com 20 estruturas cada e split 14/3/3; S5 e S9 com
+hold-out 2-fold por mecanismo/lado; S9 fora do agregado. Resultado principal:
+47,9% no E1-pair e 27,4% no E1-global (agregado sem S9, 5 seeds por fold);
+S9 fica em 0,0% nos dois lados. O S5 usa `Δ=∞` em `order` e `Δ=2` em `delta`,
+então o hold-out estrito mistura transferência de mecanismo com mudança de `Δ`;
+ver `plans/04_dados_e_experimentos.md` §4.
 
 ## O que ainda não está coberto
 

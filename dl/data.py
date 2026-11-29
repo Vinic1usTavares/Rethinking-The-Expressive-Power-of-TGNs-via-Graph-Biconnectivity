@@ -165,3 +165,94 @@ def check_no_overlap(parts: tuple[list[int], list[int], list[int]]) -> None:
             if i in seen:
                 raise ValueError(f"indice repetido no split: {i}")
             seen.add(i)
+
+
+@dataclass(frozen=True)
+class E1Fold:
+    """Partições de um fold do E1.
+
+    `s5_train`/`s5_test` e `s9_train`/`s9_test` registram o mecanismo ou lado
+    que entra em cada partição; o teste é sempre o complemento do treino.
+    """
+
+    name: str
+    train: list[int]
+    val: list[int]
+    test: list[int]
+    s5_train: str
+    s5_test: str
+    s9_train: str
+    s9_test: str
+
+
+def e1_folds(
+    graphs: list[SyntheticGraph], seed: int = 42
+) -> list[E1Fold]:
+    """2-fold hold-out por mecanismo (S5) e por lado (S9).
+
+    S1/S2/S4 usam o mesmo split 14/3/3 nos dois folds. No fold A, S5 treina em
+    `order` e testa em `delta`, e S9 treina em triângulos e testa no ciclo; no
+    fold B, as atribuições se invertem. Cada fold cobre todos os grafos uma vez.
+    """
+    by_family: dict[str, list[int]] = {}
+    for i, graph in enumerate(graphs):
+        by_family.setdefault(graph.family, []).append(i)
+
+    base_positions = [
+        i
+        for family in ("S1", "S2", "S4")
+        for i in by_family.get(family, [])
+    ]
+    if not base_positions:
+        raise ValueError("E1 precisa de S1, S2 ou S4")
+    base_graphs = [graphs[i] for i in base_positions]
+    b_train, b_val, b_test = split_graphs(base_graphs, seed=seed)
+    base_train = [base_positions[j] for j in b_train]
+    base_val = [base_positions[j] for j in b_val]
+    base_test = [base_positions[j] for j in b_test]
+
+    s5 = by_family.get("S5", [])
+    s9 = by_family.get("S9", [])
+    if not s5 or not s9:
+        raise ValueError("E1 precisa de S5 e S9")
+    s5_order = [i for i in s5 if graphs[i].params.get("block") == "order"]
+    s5_delta = [i for i in s5 if graphs[i].params.get("block") == "delta"]
+    s9_triangles = [
+        i for i in s9 if graphs[i].params.get("side") == "triangles"
+    ]
+    s9_cycle = [i for i in s9 if graphs[i].params.get("side") == "cycle"]
+    if not (s5_order and s5_delta and s9_triangles and s9_cycle):
+        raise ValueError(
+            "E1 precisa dos dois mecanismos de S5 e dos dois lados de S9"
+        )
+
+    specs = (
+        ("A", s5_order, s5_delta, s9_triangles, s9_cycle),
+        ("B", s5_delta, s5_order, s9_cycle, s9_triangles),
+    )
+    folds = []
+    for name, s5_train, s5_test, s9_train, s9_test in specs:
+        train = base_train + s5_train + s9_train
+        val = list(base_val)
+        test = base_test + s5_test + s9_test
+        parts = (train, val, test)
+        check_no_overlap(parts)
+        covered = sorted(train + val + test)
+        if covered != list(range(len(graphs))):
+            missing = sorted(set(range(len(graphs))) - set(covered))
+            raise ValueError(
+                f"fold {name} nao cobre todos os grafos; faltam {missing}"
+            )
+        folds.append(
+            E1Fold(
+                name=name,
+                train=train,
+                val=val,
+                test=test,
+                s5_train=graphs[s5_train[0]].params["block"],
+                s5_test=graphs[s5_test[0]].params["block"],
+                s9_train=graphs[s9_train[0]].params["side"],
+                s9_test=graphs[s9_test[0]].params["side"],
+            )
+        )
+    return folds
