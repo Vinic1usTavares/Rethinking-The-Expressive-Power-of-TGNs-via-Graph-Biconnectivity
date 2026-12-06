@@ -1,0 +1,3334 @@
+% ============================================================
+% Temporal Graph Biconnectivity
+% Self-contained article (article class; no neurips_2026.sty required)
+%
+% Compile from this directory:
+%   pdflatex main.tex
+%   pdflatex main.tex
+%
+% Figures are read from ../results/figures/ (and results/figures/ when
+% compiling from the repository root).
+% ============================================================
+
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\graphicspath{{../results/figures/}{results/figures/}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\hash}{\operatorname{hash}}
+\newcommand{\idom}{\operatorname{idom}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Cut}{\operatorname{Cut}}
+\newcommand{\Reach}{\operatorname{Reach}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\D}{\widehat{D}}
+\newcommand{\Gstar}{G^{\star}}
+\newcommand{\ie}{\emph{i.e.}}
+\newcommand{\eg}{\emph{e.g.}}
+\newcommand{\cf}{\emph{cf.}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\ind}[1]{\mathbf{1}\!\left[#1\right]}
+\newcommand{\status}[1]{\textcolor{blue!60!black}{\textbf{Status:} #1}}
+\providecommand{\hexagon}{\mathrm{hex}}
+
+% Compact paragraph headings
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=2pt}
+
+\title{\bfseries Temporal Graph Biconnectivity:\\[2pt]
+Group Dominators, Expressive Limits, and a Distance--Dominator--Multiplicity WL}
+
+\author{%
+  Rud\'a Dantas Ruoso Brand\~ao \quad Vin\'icius Tavares Mendes dos Santos\\[2pt]
+  Funda\c{c}\~ao Getulio Vargas\\[2pt]
+  \texttt{\small Course project --- Deep Learning, 2026/2}
+}
+
+\date{November 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Graph biconnectivity is a central expressivity metric for static GNNs: Zhang et al.\ (2023)
+show that 1-WL cannot identify cut vertices or bridges, that GD-WL with shortest-path
+distance solves edge-biconnectivity, and that GD-WL with resistance distance solves
+vertex-biconnectivity. We ask what becomes of this program when the graph is a
+stream of timestamped events. Temporal reachability is directed and time-dependent, so the
+three static characterizations---vertex deletion, pair certificates, and block-cut
+trees---cease to coincide. We formalize temporal actor, event, and transition cuts on the
+canonical expansion DAG, prove that actor cuts are \emph{group} dominators rather than
+vertex dominators, and isolate a multiplicity $\kappa$ that measures how many incident
+events must be removed. We prove a static reduction, a hierarchy of the three cut notions,
+and non-monotonicity under window growth. On the expressivity side, we prove that temporal
+1-WL---and hence every message-passing TGN bounded by it---cannot distinguish a 6-actor
+counterexample (two temporal triangles vs.\ a 6-cycle) whose global actor-cut labels differ,
+and that a per-node MLP cannot separate the global task even with the implemented causal
+features. We then propose \emph{T-GD-WL}, a temporal WL augmented with distance, dominator,
+and $\kappa$ profiles. We prove that the dominator profile carries the information needed to
+determine event and transition cuts but not actor cuts, and that the $\kappa$ profile carries
+the information needed to determine actor cuts; these are information-content results, and
+the substantive claims are the negative results and the R1/R6 separation. For each fixed
+source, the boolean profile is bounded by temporal 2-FWL with source individualization (one
+run per source), leaving the all-sources case open; a distance-only refinement is provably
+not actor-cut expressive. We implement the
+structural core and audit it with 18{,}798 comparisons over 340 distinct streams/graphs
+(920 stream--$\Delta$ configurations), with zero failures, plus 409 tests; temporal 1-WL and
+a causal MLP baseline are also implemented. On the synthetic E1 benchmark the baseline
+reaches 47.9\% weighted (74.7\% macro) pair and 27.4\% weighted (43.3\% macro) global exact
+accuracy. S9-global is a confirmation of the expressivity theorem, not a statistical result:
+the per-node features collide and the labels are disjoint by construction. E6 is a label
+sensitivity study: $\Delta=5$ coincides with $\Delta=\infty$ because the longest wait in the
+generator is four, not because the model is robust. The baseline is a lower bound, not a TGN;
+T-GD-WL and Temporal GD-Attention are proposed and not trained, walk-aggregating models such
+as PINT are not covered, and real-data experiments are left for future work.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================
+
+Temporal graph networks (TGNs) are the standard tool for learning from streams of
+timestamped interactions $(u,v,t)$: TGN \cite{rossi2020tgn}, TGAT \cite{xu2020tgat}, and
+their descendants aggregate recent events into node memories and update them as the stream
+advances \cite{holme2012,kazemi2020}. Their empirical success hides a familiar theoretical
+question. Static message
+passing is bounded by 1-WL \cite{xu2019gin}, and Zhang et al.\ \cite{zhang2023biconnectivity}
+show that this bound is not cosmetic: cut vertices and bridges---the elementary objects of
+graph biconnectivity---are invisible to 1-WL, to substructure-counting GNNs, and to several
+higher-order variants. The remedy they propose, GD-WL, injects a global distance metric
+(shortest-path distance for edge-biconnectivity, resistance distance for
+vertex-biconnectivity) into the WL aggregation and recovers full expressivity for the
+corresponding biconnectivity problems.
+
+This paper asks the temporal version of the same question:
+\begin{quote}
+\emph{What is a ``cut'' in a temporal graph, which temporal GNNs can detect it, and which
+global structural profile restores expressivity?}
+\end{quote}
+The question is not a mechanical transfer. In a static undirected graph, ``$v$ is a cut
+vertex'', ``every path from $a$ to $b$ passes through $v$'', and ``$v$ is an articulation
+point of the block-cut tree'' are three faces of one object. In a temporal graph,
+reachability is \emph{directed} and \emph{time-dependent}: $s \rightsquigarrow w$ does not
+imply $w \rightsquigarrow s$, and reachability is not transitive because two individually
+valid temporal paths may not be concatenable in time. The three faces separate, and the
+separation is not a technicality---it is the phenomenon the theory has to explain.
+
+\paragraph{The central structural fact.}
+The natural temporal analogue of a cut vertex is an \emph{actor} $v$ whose removal (all
+events incident to $v$) destroys at least one time-respecting path. Modeling an actor by the
+set of its copies in a time-expanded network is the standard construction for flows over time
+\cite{ford1958,skutella2009}; what is not standard is the expressivity question. We work with
+the canonical expansion DAG $D^s_{\mathrm{ev}}$, rooted at the source $s$, whose nodes are
+events and whose arcs are valid continuations. In this DAG, an event cut is a node dominator
+and a transition cut is an arc dominator. An actor cut, however, is \emph{not} a node
+dominator: it is a \emph{group dominator}, a set $S_v$ of event nodes that collectively
+separates the root from the target. The canonical example is R1
+(Table~\ref{tab:examples}): two parallel temporal routes through the
+same actor $a$ at different times. Removing $a$ destroys every route, but no single event
+incident to $a$ lies on all routes. Any attempt to contract $S_v$ into one node creates
+cycles and spurious reachability (Section~\ref{sec:group}). We formalize this actor cut as a
+group dominator and introduce the \emph{multiplicity} $\kappa_v(s,w)$: the minimum number of
+events incident to $v$ whose removal separates $s$ from $w$. R1 has $\kappa=2$.
+
+This distinction is the through-line of the paper. It explains why a dominator tree---the
+obvious temporal import of Tarjan's algorithm---is sufficient for event and transition cuts
+but insufficient for actor cuts. It also explains why the implemented conservative
+approximation, which promotes event cuts to actor cuts, is sound but incomplete: it can
+only see group cuts of multiplicity one.
+
+\paragraph{Contributions.}
+We organize the contributions by status, because the repository contains a verified
+structural core and a much smaller neural artifact, and conflating the two would be
+misleading.
+
+\begin{enumerate}[label=\textbf{C\arabic*.},leftmargin=2.2em]
+\item \textbf{Definitions and structural theory} \status{proved and implemented.}
+We formalize temporal actor (A1/A2), event (B1), and transition (B2) cuts relative to a
+window $W$ and a maximum wait $\Delta$; prove the path and removal correspondences between
+the stream and the subdivided expansion DAG; prove that actor cuts are exactly group
+dominators $S_v$; define $\kappa_v$ and compute it by max-flow; prove the static reduction
+T1, the hierarchy transition $\Rightarrow$ event $\Rightarrow$ actor (conditionally), and
+non-monotonicity of the global cut set under window growth. The core is implemented in
+\texttt{tgbiconn/} and checked against a brute-force oracle.
+
+\item \textbf{A temporal expressivity counterexample} \status{proved and verified.}
+We prove that the temporal 1-WL of Souza et al.\ \cite{souza2022pint}, in the unmarked
+(global) variant implemented in \texttt{dl/temporal\_wl.py}, cannot distinguish two
+temporal triangles from a temporal 6-cycle on six actors, although the global actor-cut
+labels are ``none'' and ``all six''. The collision is structural: the two graphs have the
+same multiset of local (time, direction) patterns under the bijection. We also prove a
+stronger impossibility for the trained baseline: under the same bijection, the implemented
+global actor features are row-wise identical and the event features have the same sorted
+multiset, while the actor labels are all-zero vs.\ all-one. Hence no deterministic per-node
+MLP can fit both.
+
+\item \textbf{T-GD-WL: a distance--dominator--$\kappa$ WL} \status{proposed; theorems
+proved, not implemented.}
+We define three temporal profiles: a distance profile $(\delta,\lambda,\eta)$, a dominator
+profile (the colored idom chain), and an actor profile (the multiplicity multiset $\kappa$). We prove:
+(a) the dominator profile carries the information needed to determine event and transition
+cuts; (b) it does \emph{not} carry the information needed to determine actor cuts (R1
+vs.\ R6); (c) the $\kappa$ profile carries the information needed to determine actor cuts;
+(d) the boolean version is computable by temporal 2-FWL with source
+individualization, so for each fixed source the boolean profile is at most as powerful as
+temporal 2-FWL; and (e) a refinement that uses only the distance profile is not
+actor-cut expressive: on the T1 reduction it coincides with SPD-WL, and the wheel/double-cycle
+pair of Zhang et al.\ \cite{zhang2023biconnectivity} separates SPD-WL from cut vertices. The resulting
+picture is a partial order, not a linear ladder:
+\[
+\text{temporal 1-WL}\;\not\Rightarrow\;\text{actor cuts},\quad
+T\text{-}D\text{-}WL\;\not\Rightarrow\;\text{actor cuts},\quad
+P_{\mathrm{dom}}\;\not\Rightarrow\;\text{actor cuts},
+\]
+while $P_{\mathrm{dom}}\cup P_\kappa$ determines all three cut notions, and the boolean
+profile is contained in temporal 2-FWL with source individualization (one run per source).
+The strict separations we prove are between the
+dominator-only profile and the dominator-plus-$\kappa$ profile (R1 vs.\ R6), and between
+a distance-only refinement and the $\kappa$-augmented profile; the exact position of the
+all-sources profile relative to 2-FWL, and whether it requires 3-FWL, is open.
+
+\item \textbf{Architecture and implementation} \status{architecture proposed; baseline
+implemented and trained.}
+We specify Temporal GD-Attention, a Graphormer-GD-style attention layer whose bias is a
+learned embedding of the temporal profile, and prove a neural equivalence theorem: with
+exact profiles, injective embeddings, and unbounded width, the architecture simulates
+T-GD-WL. The theorem is an expressivity statement, not a training guarantee. The model that
+was actually trained is \texttt{ActorEventMLP}, two independent MLPs over 20 causal actor
+features and 19 causal event features, with no message passing. The TGN/TGAT placeholder
+\texttt{dl/tgn.py} returns zeros and is not used.
+
+\item \textbf{Empirical protocol and honest negative results} \status{executed on synthetic
+data; real data not executed.}
+We report the verified structural checks (18{,}798 comparisons over 340 distinct
+streams/graphs and 920 stream--$\Delta$ configurations, 0 failures; 409 tests), the E1
+synthetic benchmark (120 graphs, two folds, five model seeds; 47.9\% weighted and 74.7\%
+macro pair exact accuracy; 27.4\% weighted and 43.3\% macro global exact accuracy, both
+excluding S9), the E6 label-sensitivity study, the WL random search, the conservative
+actor-cut recall, and the incremental-maintenance checks. S9-global is reported as a
+theorem check, not as a statistical estimate; S9-pair is discussed separately because its
+pair labels are identical on both sides. The baseline is a \emph{lower bound} and a sanity
+check, not evidence for or against T-GD-WL. Real datasets, E2--E5/E7, and the
+TGN/TGAT/PINT baselines were not run; we state the planned protocols and mark them as
+future work.
+\end{enumerate}
+
+\paragraph{What this paper is not.}
+It is not a claim that temporal message passing learns temporal cuts. The only trained model
+here is a per-node/per-event MLP with hand-crafted causal features; the README and
+\texttt{docs/README\_RESULTS.md} explicitly warn that the E1 numbers are the causal baseline,
+not a TGN. It is also not a claim that the proposed T-GD-WL is practical at scale: the exact
+$\kappa$ profile requires a max-flow per actor and pair, and the architecture that would
+consume it has not been trained. The paper's contribution is the structural theory, the
+separation results, and a precise map of what remains.
+
+\paragraph{Organization.}
+Section~\ref{sec:prelim} fixes notation and develops temporal biconnectivity.
+Section~\ref{sec:limits} proves the temporal 1-WL and MLP limitations.
+Section~\ref{sec:tgdwl} develops T-GD-WL and its theorems.
+Section~\ref{sec:arch} specifies Temporal GD-Attention and the implemented baseline.
+Section~\ref{sec:experiments} reports experiments and non-executed protocols.
+Section~\ref{sec:conclusion} concludes. Appendices contain full proofs, algorithm details,
+and a claim ledger.
+
+% ============================================================
+\section{Preliminaries and Temporal Graph Biconnectivity}
+\label{sec:prelim}
+% ============================================================
+
+\subsection{Temporal graphs, paths, and reachability}
+\label{sec:paths}
+
+\begin{definition}[Temporal graph]
+\label{def:temporal-graph}
+A \emph{temporal graph} is a triple $G=(V,E,\tau)$ where $V$ is a finite set of
+\emph{actors}, $E=\{e_1,\dots,e_N\}$ is a finite multiset of \emph{events}
+$e=(u,v,t,\mathrm{eid})$ with $u,v\in V$, $u\neq v$, $t\in\R$, and $\mathrm{eid}$ a
+deterministic identifier. We write $\tau(e)=t$, $\operatorname{tail}(e)=u$,
+$\operatorname{head}(e)=v$. Events are ordered by
+\[
+e\prec f \quad\Longleftrightarrow\quad
+\bigl(\tau(e),\mathrm{eid}(e)\bigr)<\bigl(\tau(f),\mathrm{eid}(f)\bigr),
+\]
+lexicographically. The order is strict: simultaneous events are tie-broken by
+$\mathrm{eid}$ and can be chained only in that order. A window is an interval
+$W=[t_0,t_1]$; $G|_W$ keeps the events with $t\in W$.
+\end{definition}
+
+The tie-break is part of the instance, not a preprocessing detail. Changing it can change
+which temporal paths exist and therefore which cuts are labeled. The implementation exposes
+this through \texttt{EventStream}, which sorts by $(t,\mathrm{eid})$ and rejects duplicate
+\emph{eids} and self-loops (\texttt{tgbiconn/\allowbreak temporal\_\allowbreak graph.py}).
+
+\begin{definition}[Time-respecting path and reachability]
+\label{def:path}
+A \emph{time-respecting path} in $G|_W$ is a sequence $P=(e_1,\dots,e_k)$, $k\ge 1$, with
+\begin{enumerate}[label=(\roman*)]
+\item $\operatorname{head}(e_i)=\operatorname{tail}(e_{i+1})$ for $i<k$;
+\item $e_i\prec e_{i+1}$ for $i<k$;
+\item $\tau(e_{i+1})-\tau(e_i)\le \Delta$ for $i<k$;
+\item $t_0\le \tau(e_i)\le t_1$ for all $i$.
+\end{enumerate}
+We write $s\rightsquigarrow^W_\Delta w$ if such a path starts at $s$ and ends at $w$, and
+$R^W_\Delta(G)=\{(s,w):s\rightsquigarrow^W_\Delta w\}$. By convention $s\rightsquigarrow s$
+via the empty path. The \emph{maximum wait} $\Delta\in[0,\infty]$ is fixed throughout.
+\end{definition}
+
+Reachability is reflexive by convention, not symmetric, and not transitive in general. The
+last point is a common source of errors: if $u\rightsquigarrow v$ and
+$v\rightsquigarrow w$, the witnessing paths may not be concatenable because the second may
+start before the first arrives. Example R10 in Table~\ref{tab:examples} is the minimal
+counterexample; any algorithm that closes reachability transitively without carrying time is
+wrong.
+
+\subsection{Three removal semantics and three cut notions}
+\label{sec:cuts}
+
+\begin{definition}[Removals]
+\label{def:removals}
+For an event $e$, an actor $v$, and a continuation arc $a=(e_i,e_j)$ (defined in
+Section~\ref{sec:dag}), let $G-e$ remove the event, $G-v$ remove every event incident to
+$v$ (as tail or head), and $G-a$ remove the continuation while keeping both events.
+\end{definition}
+
+The three operations have different meanings: removing an event removes an interaction,
+removing an actor removes a participant, and removing a transition removes a possible
+continuation at an actor. They should not be conflated.
+
+\begin{definition}[Temporal actor cut, A1]
+\label{def:actor-cut}
+An actor $v\in V$ is a \emph{temporal actor cut} of $G$ relative to $(W,\Delta)$ if there
+exist $s,w\in V\setminus\{v\}$, $s\neq w$, such that
+\[
+s\rightsquigarrow^W_\Delta w \ \text{in }G
+\qquad\text{and}\qquad
+s\not\rightsquigarrow^W_\Delta w \ \text{in }G-v.
+\]
+\end{definition}
+
+The exclusion $s,w\neq v$ is essential. Without it, every actor with an incident event
+would be a cut for pairs that have it as an endpoint, since removing $v$ removes its own
+events. The static analogue (a cut vertex is defined by pairs in different components after
+removal) has the same exclusion.
+
+\begin{definition}[Pair certificate, A2]
+\label{def:pair-cut}
+Actor $v$ is a cut for the ordered pair $(s,w)$ if $v\notin\{s,w\}$, $s\neq w$,
+$s\rightsquigarrow w$ in $G$, and \emph{every} time-respecting path from $s$ to $w$ uses at
+least one event incident to $v$. Write $S_v$ for the set of events incident to $v$.
+\end{definition}
+
+\begin{lemma}[A1 $\Leftrightarrow$ A2]
+\label{lem:a1-a2}
+For $v\notin\{s,w\}$, $v$ is an actor cut for $(s,w)$ in the sense of
+Definition~\ref{def:actor-cut} if and only if it satisfies Definition~\ref{def:pair-cut}.
+\end{lemma}
+
+\begin{proof}
+($\Rightarrow$) If removing $v$ destroys $s\rightsquigarrow w$, no path from $s$ to $w$
+avoids $S_v$; hence every path uses $S_v$. ($\Leftarrow$) If every path uses $S_v$,
+removing $S_v$ removes all paths, so $s\not\rightsquigarrow w$ in $G-v$.
+\end{proof}
+
+\begin{definition}[Temporal event cut, B1]
+\label{def:event-cut}
+An event $e\in E$ is a \emph{temporal event cut} if there exist $s,w\in V$, $s\neq w$, with
+$s\rightsquigarrow w$ in $G$ and $s\not\rightsquigarrow w$ in $G-e$. There is no exclusion of
+$s$ or $w$ relative to the endpoints of $e$: an event is an interaction, and the static
+analogue is a bridge, not a cut vertex. An event cut is \emph{trivial by pair degree} if it
+has a witness pair $(s,w)$ with $\operatorname{outdeg}(s)=1$ or
+$\operatorname{indeg}(w)=1$. This is a property of the witness, not of the event: the event
+remains a cut, and the flag is reported separately
+(\texttt{oracle.trivial\_event\_cuts}). In particular, an event that is the unique
+time-respecting route between its own endpoints is always an event cut; the trivial flag
+records the cases in which the source has a single outgoing event or the target a single
+incoming event.
+\end{definition}
+
+\begin{definition}[Temporal transition cut, B2]
+\label{def:transition-cut}
+Let $a=(e_i,e_j)$ be a continuation arc: $\operatorname{head}(e_i)=\operatorname{tail}(e_j)$,
+$e_i\prec e_j$, and $\tau(e_j)-\tau(e_i)\le\Delta$. Then $a$ is a \emph{temporal transition
+cut} if there exist $s,w\in V$, $s\neq w$, with $s\rightsquigarrow w$ in $G$ and every
+time-respecting path from $s$ to $w$ uses the continuation $e_i\to e_j$. Artificial arcs
+from the source root or to the target sink are not transitions.
+\end{definition}
+
+\subsection{The canonical expansion DAG}
+\label{sec:dag}
+
+Fix a source $s$. The expansion DAG turns temporal reachability into ordinary reachability.
+
+\begin{definition}[Expansion DAG $D^s_{\mathrm{ev}}$]
+\label{def:dag}
+The graph $D^s_{\mathrm{ev}}=(N_s,A_s)$ has nodes
+\[
+N_s=E\cup\{r_s\}\cup\{\omega_w:w\in V\},
+\]
+where $r_s$ is an artificial root and each $\omega_w$ is an artificial sink, and arcs
+\begin{enumerate}[label=(\roman*)]
+\item $r_s\to e$ for every event $e$ with $\operatorname{tail}(e)=s$;
+\item $e_i\to e_j$ whenever $\operatorname{head}(e_i)=\operatorname{tail}(e_j)$,
+$e_i\prec e_j$, and $\tau(e_j)-\tau(e_i)\le\Delta$;
+\item $e\to\omega_w$ whenever $\operatorname{head}(e)=w$.
+\end{enumerate}
+All events are restricted to $G|_W$. The \emph{subdivided} expansion $\D^s_{\mathrm{ev}}$
+replaces each continuation arc $e_i\to e_j$ by $e_i\to a_{ij}\to e_j$, where $a_{ij}$ is an
+arc node. The subdivision is what makes transition cuts node dominators.
+\end{definition}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=10mm and 14mm,
+  every node/.style={font=\small},
+  ev/.style={circle,draw,minimum size=7mm,fill=blue!8},
+  arc/.style={rectangle,draw,minimum size=4mm,fill=orange!20,inner sep=1pt},
+  root/.style={circle,draw,minimum size=6mm,fill=green!15},
+  sink/.style={circle,draw,minimum size=7mm,fill=red!10},
+  >={Stealth[length=2mm]}
+]
+\node[root] (r) {$r_s$};
+\node[ev,right=of r] (e1) {$e_1$};
+\node[arc,right=of e1] (a12) {$a_{12}$};
+\node[ev,right=of a12] (e2) {$e_2$};
+\node[sink,right=of e2] (w) {$\omega_w$};
+\node[ev,below=of e1] (e3) {$e_3$};
+\node[sink,right=of e3] (b) {$\omega_b$};
+\draw[->] (r) -- (e1);
+\draw[->] (e1) -- (a12);
+\draw[->] (a12) -- (e2);
+\draw[->] (e2) -- (w);
+\draw[->] (e3) -- (b);
+\draw[->] (r) to[bend right=25] (e3);
+\draw[->] (e3) to[bend right=25] (e2);
+\end{tikzpicture}
+\caption{The subdivided expansion DAG for a source $s$. Event nodes are blue, arc nodes
+orange, the root green, and sinks red. An event cut is an event node that dominates
+$\omega_w$; a transition cut is an arc node that dominates $\omega_w$; an actor cut is a
+\emph{set} $S_v$ that dominates $\omega_w$ and need not contain a single dominating node
+(R1).}
+\label{fig:dag}
+\end{figure}
+
+Figure~\ref{fig:dag} illustrates the construction. The path $r_s\to e_1\to a_{12}\to e_2\to\omega_w$
+is the canonical route to $w$; the branch through $e_3$ reaches a different sink $\omega_b$, so
+$e_3$ does not dominate $\omega_w$.
+
+\begin{lemma}[Path correspondence]
+\label{lem:path}
+For $s\neq w$, $s\rightsquigarrow^W_\Delta w$ if and only if $\omega_w$ is reachable from
+$r_s$ in $D^s_{\mathrm{ev}}$.
+\end{lemma}
+
+\begin{proof}
+Given a temporal path $e_1,\dots,e_k$ from $s$ to $w$, the arcs $r_s\to e_1$,
+$e_i\to e_{i+1}$, and $e_k\to\omega_w$ exist by construction. Conversely, a path
+$r_s\to e_1\to\cdots\to e_k\to\omega_w$ uses only continuation arcs between events, so the
+events satisfy the time-respecting conditions, with $\operatorname{tail}(e_1)=s$ and
+$\operatorname{head}(e_k)=w$.
+\end{proof}
+
+\begin{lemma}[Removal correspondence]
+\label{lem:removal}
+Under the correspondence of Lemma~\ref{lem:path}: removing event $e$ corresponds to
+removing the event node $e$; removing actor $v$ corresponds to removing the set $S_v$ of
+event nodes; removing continuation $a=(e_i,e_j)$ corresponds to removing the arc node
+$a_{ij}$ (or the arc $e_i\to e_j$ in the unsubdivided DAG).
+\end{lemma}
+
+\begin{proof}
+Immediate: each event is a node; a path uses an event incident to $v$ exactly when it uses a
+node of $S_v$; a continuation is an arc (or an arc node).
+\end{proof}
+
+\begin{remark}[Why not contract an actor]
+\label{rem:no-contract}
+If all nodes of $S_v$ were contracted into one node, a temporal cycle
+$v\to a\to b\to v$ with increasing times would become a cycle in the DAG, creating spurious
+reachability. Any contraction that avoids the cycle must remove an arc and loses
+reachability. The correct object is a group dominator (Section~\ref{sec:group}), not a node
+dominator.
+\end{remark}
+
+\subsection{Group dominators and the multiplicity \texorpdfstring{$\kappa$}{kappa}}
+\label{sec:group}
+
+\begin{definition}[Dominator and group dominator]
+\label{def:dom}
+In a flow graph with root $r$, a node $x$ \emph{dominates} a node $y$ if every path from
+$r$ to $y$ contains $x$; $x$ is the \emph{immediate dominator} $\idom(y)$ if it is the
+last dominator before $y$ on every path. The dominator tree $T$ has an edge
+$\idom(y)\to y$. A set $S$ \emph{dominates} $y$ if every path from $r$ to $y$ contains at
+least one node of $S$.
+\end{definition}
+
+\begin{theorem}[A1 $\Leftrightarrow$ A2 $\Leftrightarrow$ A3]
+\label{thm:a3}
+For $v\notin\{s,w\}$, the following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+\item $v$ is an actor cut for $(s,w)$ (Definitions~\ref{def:actor-cut} and~\ref{def:pair-cut});
+\item every time-respecting path from $s$ to $w$ uses $S_v$;
+\item $S_v$ dominates $\omega_w$ in $D^s_{\mathrm{ev}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i)$\Leftrightarrow$(ii) is Lemma~\ref{lem:a1-a2}. (ii)$\Leftrightarrow$(iii) follows from
+Lemmas~\ref{lem:path} and~\ref{lem:removal}: paths $r_s\to\omega_w$ correspond to temporal
+paths, and using an event of $S_v$ is using a node of $S_v$.
+\end{proof}
+
+\begin{definition}[Multiplicity $\kappa$]
+\label{def:kappa}
+For $v\notin\{s,w\}$ with $s\rightsquigarrow w$, the \emph{multiplicity} of $v$ for
+$(s,w)$ is
+\[
+\kappa_v(s,w)=\min\bigl\{|A|:A\subseteq S_v,\ \text{every }s\to w\text{ path uses }A\bigr\},
+\]
+with $\kappa_v(s,w)=\infty$ if $s\not\rightsquigarrow w$ or no subset of $S_v$ separates
+the pair. Equivalently, $\kappa_v(s,w)$ is the minimum number of events incident to $v$
+whose removal destroys $s\rightsquigarrow w$.
+\end{definition}
+
+The following consequences are immediate and useful:
+\begin{itemize}
+\item $v$ is an actor cut for $(s,w)$ iff $\kappa_v(s,w)<\infty$;
+\item $\kappa_v(s,w)=1$ iff some event incident to $v$ is an event cut for $(s,w)$; in this
+case the conservative approximation of Section~\ref{sec:conservative} is exact for that pair;
+\item $\kappa_v(s,w)>1$ means the cut is \emph{genuinely of group type}: no single event
+suffices. R1 has $\kappa=2$.
+\end{itemize}
+
+The implementation computes $\kappa$ by max-flow in the expansion DAG
+(\texttt{tgbiconn.\allowbreak features.\allowbreak \_kappa\_\allowbreak in\_\allowbreak DAG} and
+\texttt{kappa\_flow}). Give every event
+node incident to $v$ capacity $1$ and every other node capacity $k+1$, where $k=|S_v|$;
+connect consecutive nodes with capacity $k+1$. By max-flow/min-cut, a flow of value at most
+$k$ uses only unit-capacity nodes, hence is a subset of $S_v$; a flow of value $k+1$ means
+no subset of $S_v$ separates the pair, and the function returns $\infty$. The brute-force
+oracle \texttt{tgbiconn.\allowbreak oracle.\allowbreak kappa} enumerates subsets and is used only for auditing.
+
+\paragraph{The conservative approximation.}
+\label{sec:conservative}
+The function \texttt{tgbiconn.\allowbreak biconnectivity.\allowbreak conservative\_\allowbreak actor\_\allowbreak cuts} reports actor $v$
+for $(s,w)$ when some event $e\in S_v$ is an event cut for $(s,w)$. Since an event cut is a
+single-node dominator, the approximation is computable from the idom chain alone, and it is
+sound: every reported cut is a true actor cut, because removing $v$ removes $e$ and
+therefore every path. It is incomplete exactly when the pair has a group cut with
+$\kappa\ge2$ and no event cut, as in R1. The function is used in
+Section~\ref{sec:experiments} as a cheap baseline, and its recall is measured against the
+brute-force oracle.
+
+\begin{proposition}[Hierarchy]
+\label{prop:hierarchy}
+The following implications hold:
+\[
+\text{transition cut}
+\;\Longrightarrow\;
+\text{event cut}
+\;\Longrightarrow\;
+\text{actor cut (if the event is incident to an actor not in the pair)}.
+\]
+The reverse implications fail in general.
+\end{proposition}
+
+\begin{proof}
+If every $s\to w$ path uses the arc $a=(e_i,e_j)$, then every path uses the event node
+$e_i$; hence $e_i$ is an event cut for the same pair. If $e$ is an event cut for $(s,w)$
+and $e\in S_v$ with $v\notin\{s,w\}$, removing $v$ removes $e$, so $v$ is an actor cut for
+$(s,w)$. The reverse implications fail by R1 (actor cut, no event cut), R2 (event cut, no
+actor cut because the affected pairs have an endpoint), and R3 (event cut, no transition
+cut because the bottleneck is a fusion with two incoming arcs).
+\end{proof}
+
+\subsection{The static reduction and what it does not cover}
+\label{sec:static}
+
+\begin{theorem}[T1: static reduction]
+\label{thm:t1}
+Let $G=(V,E_G)$ be a connected undirected graph with $|V|=n\ge 3$. Build $\Gstar$ with the
+same actors and, for every edge $\{u,v\}\in E_G$ and every $t\in\{1,\dots,n\}$, the two
+events $(u,v,t)$ and $(v,u,t)$. Take $\Delta=\infty$ and $W=[1,n]$. Then for every $v\in V$,
+\[
+v\text{ is a cut vertex of }G
+\quad\Longleftrightarrow\quad
+v\text{ is a temporal actor cut in }\Gstar.
+\]
+\end{theorem}
+
+\begin{proof}
+($\Rightarrow$) If $v$ is a cut vertex, choose $s,w\neq v$ in different components of
+$G-v$; this is possible because $n\ge3$. Since $G$ is connected, there is a simple path from
+$s$ to $w$; it has at most $n-1$ edges, and because every edge of $G$ has events at every
+time $1,\dots,n$, traversing it in increasing time order gives a temporal path in $\Gstar$.
+Hence $s\rightsquigarrow w$ in $\Gstar$. Every temporal path from $s$ to $w$ projects to a
+static walk, which must pass through $v$; hence it uses an event incident to $v$. Removing
+$v$ therefore destroys $s\rightsquigarrow w$.
+
+($\Leftarrow$) If $v$ is not a cut vertex, $G-v$ is connected. For any $s,w\neq v$, choose a
+simple path in $G-v$ with at most $n-1$ edges. Since every edge has events at every time
+$1,\dots,n$, traverse the path in increasing time order, using at most $n-1$ events. The
+result is a temporal path in $\Gstar-v$, so $v$ does not separate $s$ from $w$.
+\end{proof}
+
+T1 is the sanity check that the temporal definition is a genuine generalization. It is also
+the bridge to the static expressivity literature: it lets us transfer the SPD-WL
+counterexample to a distance-only temporal refinement (Theorem~\ref{thm:dist-insufficient}).
+Two caveats matter. First, T1 is stated for the existential quantifier (there exists a pair
+$(s,w)$); the universal and source-relative variants do not reduce to cut vertices in the
+same way. Second, T1 requires temporal reachability of the separated pair; if no pair in
+different components is temporally reachable, there is no cut to witness. The thick
+temporalization supplies that reachability.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{The canonical examples. Notation $x\to y@t$ is the event $(x,y,t)$; $\Delta=\infty$
+unless stated. Actor, event, and transition entries are the global labels (existential over
+all pairs), not only the featured pair. A dagger marks an event cut that is trivial by pair
+degree, i.e., every witness $(s,w)$ has $\operatorname{outdeg}(s)=1$ or
+$\operatorname{indeg}(w)=1$; the event is still a cut. These are the regression cases used by
+the test suite.}
+\label{tab:examples}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.5cm}p{3.1cm}p{1.6cm}p{2.4cm}p{2.0cm}p{2.9cm}@{}}
+\toprule
+ID & Events & Actor & Event & Transition & Lesson\\
+\midrule
+R1 & $s\to a@1$, $a\to w@2$, $s\to a@5$, $a\to w@6$ & $a$ ($\kappa=2$) & --- & --- & group cut\\
+R2 & $u\to v@1$ & --- & $e^\dagger$ & --- & bridge $\neq$ articulation\\
+R3 & $s\to a@1$, $s\to a@2$, $a\to w@3$ & $a$ ($\kappa=1$) & $e_3^\dagger$ & --- & fusion bottleneck\\
+R4 & $s\to a@1$, $a\to b@2$, $b\to w@3$ & $a,b$ & $e_1^\dagger$, $e_2^\dagger$, $e_3^\dagger$ & $(e_1,e_2),(e_2,e_3)$ & chain\\
+R5 & $s\to a@1$, $a\to w@2$, $s\to b@3$, $b\to w@2$ & $a$ & $e_1$, $e_2$, $e_3^\dagger$, $e_4^\dagger$ & $(e_1,e_2)$ & time creates a cut\\
+R6 & $s\to a@1$, $a\to w@2$, $s\to b@1$, $b\to w@2$ & --- & $e_1^\dagger$, $e_2^\dagger$, $e_3^\dagger$, $e_4^\dagger$ & --- & betweenness $\neq$ cut\\
+R7 & $s\to v@1$, $v\to w@2$, $w\to y@3$, $y\to s@4$ & $v,w,y$ & all four$^\dagger$ & all three & directionality\\
+R8a & $W_1$: $s\to a@1$, $a\to w@2$; $W_2$ adds $s\to b@5$, $b\to w@6$ & $\{a\}$; $\varnothing$ & $\{e_1^\dagger,e_2^\dagger\}$; $\{e_1^\dagger,\dots,e_4^\dagger\}$ & $(e_1,e_2)$; $\varnothing$ & cut disappears\\
+R8b & $W_1$: $s\to b@1$, $b\to w@2$; $W_2$ adds $s\to a@5$, $a\to x@6$ & $\{b\}$; $\{a,b\}$ & $\{e_1^\dagger,e_2^\dagger\}$; $\{e_1^\dagger,\dots,e_4^\dagger\}$ & $(e_1,e_2)$; $(e_1,e_2),(e_3,e_4)$ & cut appears\\
+R9 & $s_1\to v@1$, $v\to w@2$, $s_2\to w@1$ & $v$ (existential) & $e_1^\dagger$, $e_2^\dagger$, $e_3^\dagger$ & $(e_1,e_2)$ & existential $\neq$ universal\\
+R10 & $u\to v@5$, $v\to w@1$ & --- & $e_1^\dagger$, $e_2^\dagger$ & --- & reachability is not transitive\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:r5} draws R5, the minimal witness that temporal biconnectivity is not an
+import of the static notion: the underlying graph is a cycle, yet the time order makes $a$ a
+temporal cut.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  actor/.style={circle,draw,minimum size=7mm,fill=blue!8},
+  >={Stealth[length=2mm]},
+  edge label/.style={font=\scriptsize,fill=white,inner sep=1pt}
+]
+\node[actor] (s) at (0,0) {$s$};
+\node[actor] (a) at (2,1.2) {$a$};
+\node[actor] (b) at (2,-1.2) {$b$};
+\node[actor] (w) at (4,0) {$w$};
+\draw[->] (s) -- node[edge label,above left] {$1$} (a);
+\draw[->] (a) -- node[edge label,above right] {$2$} (w);
+\draw[->] (s) -- node[edge label,below left] {$3$} (b);
+\draw[->] (b) -- node[edge label,below right] {$2$} (w);
+\end{tikzpicture}
+\caption{R5: the underlying undirected graph is the cycle $s-a-w-b-s$, which has no cut
+vertex and no bridge. The temporal order invalidates the route through $b$ because $b\to w$
+occurs at time $2$, before $s\to b$ at time $3$. Hence $a$ is a temporal actor cut and
+$e_1,e_2$ are event cuts, although the static graph is biconnected. This is the minimal
+witness that temporal biconnectivity is not an import of the static notion.}
+\label{fig:r5}
+\end{figure}
+
+\subsection{Global quantifiers and non-monotonicity}
+\label{sec:global}
+
+Fix $v$. There are four readings of ``$v$ is a cut'', and they are not equivalent:
+\begin{itemize}
+\item \textbf{E (existential, primary):} $\exists s\,\exists w$ such that $v$ separates
+$(s,w)$.
+\item \textbf{S (source-relative):} for a fixed $s$, $\exists w$ such that $v$ separates
+$(s,w)$.
+\item \textbf{US (universal per source):} $\forall s\,\exists w_s$ such that $v$ separates
+$(s,w_s)$; the target may depend on $s$.
+\item \textbf{UT (universal per target):} $\exists w\,\forall s$ such that $v$ separates
+$(s,w)$; the target is fixed.
+\end{itemize}
+UT and US imply E; E implies neither. UT and US are not equivalent in general. T1 is a
+statement about E. A global super-source computes UT (all sources to a fixed target), not US
+(a possibly different target for each source). The implementation's primary global label is
+existential: \texttt{oracle.actor\_cuts} returns, for each actor, a witness pair $(s,w)$ if
+one exists. The pair labels in \texttt{oracle.pair\_cuts} are the source-relative version
+for a queried pair.
+
+\begin{proposition}[Non-monotonicity]
+\label{prop:nonmonotone}
+Fix $s,w,v$ with $v\notin\{s,w\}$ and $s\rightsquigarrow w$ in $W_1$. If $v$ is not a cut
+for $(s,w)$ in $W_1$, then it is not a cut for $(s,w)$ in any $W_2\supseteq W_1$ (and the
+same holds when $\Delta$ grows). However, the \emph{global} set of actor cuts is not
+monotone under window growth: cuts can disappear (R8a) and appear (R8b).
+\end{proposition}
+
+\begin{proof}
+For a fixed pair, a path avoiding $v$ in $W_1$ remains a path avoiding $v$ in $W_2$; hence
+non-cut status is preserved. For the global set, R8a adds an alternative route and destroys
+$a$'s cut status for $(s,w)$; R8b makes a previously unreachable pair reachable through
+$a$, creating a cut. Both are explicit in Table~\ref{tab:examples}.
+\end{proof}
+
+The practical consequence is that ``cut'' is not a fixed attribute of an actor. For a fixed
+pair, the status is decreasing in the window; for the global set, it can oscillate. Any
+deployment that reports cuts should report the window and $\Delta$, and should distinguish
+persistence from appearance/disappearance. The implementation's \texttt{instance\_hash}
+includes the window, $\Delta$, and the tie-break precisely because the labels depend on all
+three.
+
+\subsection{Block-cut structures: what is computable and what is open}
+\label{sec:blockcut}
+
+The static theory has a block-cut tree. The temporal theory has three candidate objects, and
+they should not be conflated.
+
+\paragraph{(i) Structural bridge-block tree of the expansion DAG.}
+The underlying undirected graph of $\D^s_{\mathrm{ev}}$ has bridges and 2-edge-connected
+components, computable in linear time. This yields a tree of event/transition blocks for a
+fixed source. It is a legitimate structural object, but it is a statement about
+\emph{events and arcs}, not about actors: an actor cut is a group dominator, and a group
+dominator need not be a single articulation point of the expansion graph. Under the
+degenerate T1 temporalization, the event-level structure mirrors the static block structure,
+but the actor-level statement does not follow.
+
+\paragraph{(ii) Per-source dominator ``criticality tree''.}
+For each source $s$, the dominator tree $T_s$ of $\D^s_{\mathrm{ev}}$ is computable and
+gives the event and transition cuts for every target. The implementation exposes it through
+\texttt{idom\_labels} and \texttt{source\_cuts}. The criticality scores
+(\texttt{criticality\_scores}) count how many pairs each event or transition separates. This
+is the object used by the fast exact algorithms for event/transition cuts. It is \emph{not}
+a block-cut tree for actors, because it only sees single-node dominators.
+
+\paragraph{(iii) Semantic temporal block-cut tree.}
+The object that would deserve the name---a tree whose blocks are maximal temporally
+2-connected subgraphs and whose separators are actor cuts---is open. A naive temporal
+analogue of Menger's theorem \cite{menger1927} is false: Berman \cite{berman1996} showed that the
+vertex-variant for strict temporal paths fails, Kempe, Kleinberg, and Kumar \cite{kempe2002}
+gave the standard counterexamples and studied the resulting connectivity problems, and
+Zschoche et al.\ \cite{zschoche2020} analyzed the complexity of finding small temporal
+separators. The static equivalence between ``no cut'' and ``two disjoint paths'' therefore
+does not transfer. The open problem is to identify which variant---vertex-disjoint or
+event-disjoint, strict or non-strict, with or without waiting---admits a min--max theorem,
+and whether that variant yields a block-cut tree for actors. The repository's
+\texttt{docs/definitions.md} lists this as open item N1--N14; we do not claim a solution.
+What we do claim is the group-dominator characterization (Theorem~\ref{thm:a3}), which is the
+right local separator notion even without a global block tree. Table~\ref{tab:static-temporal}
+summarizes the correspondence between the static and temporal notions and marks the open row.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Static versus temporal biconnectivity. The temporal column is the object formalized
+in this paper; the ``object in $\D^s_{\mathrm{ev}}$'' column is what the implementation
+computes. The last row is open.}
+\label{tab:static-temporal}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{2.8cm}p{3.8cm}p{3.0cm}p{4.2cm}@{}}
+\toprule
+Static & Temporal (this paper) & Object in $\D^s_{\mathrm{ev}}$ & Observation\\
+\midrule
+cut vertex & actor cut (A1/A2) & group $S_v$ & group, not a node\\
+bridge & event cut (B1) & node $e$ & removal of an interaction\\
+--- & transition cut (B2) & arc node $a_{ij}$ & continuation at an actor\\
+dominator tree & per-source tree $T_s$ & $\idom_s$ & one per source\\
+block-cut tree & semantic temporal block-cut tree & --- & open\\
+2-connectivity & temporal 2-connectivity & --- & open\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Relation to the static theory of Zhang et al.}
+\label{sec:relation}
+
+Zhang et al.\ \cite{zhang2023biconnectivity} prove that 1-WL, substructure-counting WL, and
+several higher-order variants cannot solve any biconnectivity problem; that SPD-WL is fully
+expressive for edge-biconnectivity (Theorem~4.1); that SPD-WL is \emph{not} expressive for
+vertex-biconnectivity (Figure~2(c)); that RD-WL is expressive for
+vertex-biconnectivity (Theorem~4.2); and that 2-FWL dominates both (Theorem~4.5). Our
+temporal theory mirrors this structure with three differences:
+\begin{enumerate}[label=(\alph*)]
+\item the base object is a stream, not an undirected graph, so the expansion DAG and the
+time order carry information that has no static counterpart;
+\item actor cuts are group dominators, so the static ``cut vertex'' is replaced by a
+multiplicity $\kappa$, and the conservative event-cut approximation is incomplete exactly
+when $\kappa>1$;
+\item the natural global profile is not a single distance but a triple of distance,
+dominator, and cut-multiplicity information. The negative results
+(Section~\ref{sec:limits}) show that neither a distance-only refinement nor dominators alone
+suffice.
+\end{enumerate}
+
+The next section makes the expressivity gap precise.
+
+% ============================================================
+\section{Limitations of Message-Passing TGNs}
+\label{sec:limits}
+% ============================================================
+
+This section proves three negative results. The first is a collision of temporal 1-WL on a
+six-actor temporal graph whose \emph{global} actor-cut labels differ. The second strengthens
+the collision for the specific baseline trained in this project: a deterministic per-node
+MLP cannot fit both sides of the counterexample, even with the implemented causal features.
+The third shows that a refinement that uses only distance information cannot be
+actor-cut expressive, by reduction to the static SPD-WL counterexample of Zhang et al.
+
+\subsection{Temporal 1-WL and its implemented variant}
+\label{sec:wl}
+
+Souza et al.\ \cite{souza2022pint} extend the Weisfeiler--Leman test \cite{weisfeiler1968}
+to temporal graphs by treating a temporal graph as a multigraph with timestamped edges. For a snapshot $G(t)$ and node colors
+$c^\ell(v)$, the update is
+\begin{equation}
+\label{eq:wl}
+c^{\ell+1}(v)
+=
+\mathrm{HASH}\!\left(
+c^\ell(v),\;
+\left\{\!\!\left\{\,
+\bigl(c^\ell(u),\,e_{uv}(t'),\,t'\bigr)
+\;:\;(u,v,t')\in G(t)
+\,\right\}\!\!\right\}
+\right),
+\end{equation}
+where $\{\!\!\{\cdot\}\!\!\}$ denotes a multiset. The test stops when the color multisets of
+the two graphs diverge; if they never do, the graphs are indistinguishable to temporal 1-WL.
+Souza et al.\ prove that message-passing TGNs with injective updates are as powerful as this
+test (Proposition~6), and that sufficiently deep MP-TGNs cannot benefit from memory.
+
+The implementation in \texttt{dl/temporal\_wl.py} follows \eqref{eq:wl} with two declared
+differences. First, events are directed: each event contributes an \texttt{out} message to
+its tail and an \texttt{in} message to its head, so the message is
+$(\text{color of the other endpoint},\tau,\text{direction})$. The undirected variant is
+available with \texttt{directed=False} and contributes an \texttt{edge} message to both
+endpoints. Second, the default excludes the event identifier; \texttt{include\_eid=True}
+adds it, which is how the implementation exposes the tie-break between simultaneous events.
+Timestamps are absolute event times, not inter-event gaps. The hash is a BLAKE2b digest
+truncated to 64 bits, which is deterministic across runs.
+
+\begin{definition}[Temporal 1-WL signature]
+\label{def:wl-sig}
+For a stream $G$, rounds $R$, direction mode, and optional source/target marks, let
+$c^R_G(v)$ be the color produced by \eqref{eq:wl} after $R$ refinements (or at the fixed
+point, whichever comes first). The \emph{signature} is the sorted tuple
+$\mathrm{sig}_R(G)=\mathrm{sort}\{c^R_G(v):v\in V\}$.
+\end{definition}
+
+The initial colors in \texttt{initial\_colors} encode the source/target marks as
+$(\ind{v=s},\ind{v=w})$; without marks, every node starts with the same color. This detail
+matters for the counterexample: the collision below is a statement about the \emph{unmarked}
+(global) variant. With a source/target mark, the initial colors can break the symmetry, and
+the implementation does not claim a collision for the pair-relative task.
+
+\subsection{The S9 counterexample}
+\label{sec:s9}
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\scriptsize},
+  v/.style={circle,draw,minimum size=6mm,fill=blue!8},
+  >={Stealth[length=1.8mm]},
+  lab/.style={font=\tiny,fill=white,inner sep=0.5pt}
+]
+\node[v] (u1) at (0,0) {$u_1$};
+\node[v] (v1) at (1.5,0) {$v_1$};
+\node[v] (w1) at (0.75,1.3) {$w_1$};
+\node[v] (u2) at (2.7,0) {$u_2$};
+\node[v] (v2) at (4.2,0) {$v_2$};
+\node[v] (w2) at (3.45,1.3) {$w_2$};
+\draw[->] (u1) -- node[lab,below] {3} (v1);
+\draw[->] (u1) -- node[lab,left] {2} (w1);
+\draw[->] (v1) -- node[lab,right] {1} (w1);
+\draw[->] (u2) -- node[lab,below] {3} (v2);
+\draw[->] (u2) -- node[lab,left] {2} (w2);
+\draw[->] (v2) -- node[lab,right] {1} (w2);
+\node[font=\tiny] at (0.75,-0.55) {triangle 1};
+\node[font=\tiny] at (3.45,-0.55) {triangle 2};
+\end{tikzpicture}
+\caption*{(a) Two temporal triangles.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\scriptsize},
+  v/.style={circle,draw,minimum size=6mm,fill=green!8},
+  >={Stealth[length=1.8mm]},
+  lab/.style={font=\tiny,fill=white,inner sep=0.5pt}
+]
+\node[v] (u1) at (0,0) {$u_1'$};
+\node[v] (w1) at (1.5,0) {$w_1'$};
+\node[v] (v1) at (2.25,1.3) {$v_1'$};
+\node[v] (u2) at (1.5,2.6) {$u_2'$};
+\node[v] (w2) at (0,2.6) {$w_2'$};
+\node[v] (v2) at (-0.75,1.3) {$v_2'$};
+\draw[->] (u1) -- node[lab,below] {2} (w1);
+\draw[->] (w1) -- node[lab,right] {1} (v1);
+\draw[->] (v1) -- node[lab,right] {3} (u2);
+\draw[->] (u2) -- node[lab,above] {2} (w2);
+\draw[->] (w2) -- node[lab,left] {1} (v2);
+\draw[->] (v2) -- node[lab,left] {3} (u1);
+\end{tikzpicture}
+\caption*{(b) One temporal 6-cycle.}
+\end{minipage}
+\caption{S9: two temporal triangles versus a temporal 6-cycle. Each undirected edge is
+represented by two directed events at the same timestamp; the labels on the arrows are the
+timestamps. The bijection is $u_1\leftrightarrow u_1'$,
+$v_1\leftrightarrow v_1'$, $w_1\leftrightarrow w_1'$, and the same for the second
+component. Under this bijection the two graphs have the same multiset of local
+(time, direction) patterns at every node, but their global actor-cut labels are
+$\varnothing$ and all six actors, respectively.}
+\label{fig:s9}
+\end{figure}
+
+\begin{definition}[S9]
+\label{def:s9}
+The two graphs in Figure~\ref{fig:s9} have actors $V=\{u_1,v_1,w_1,u_2,v_2,w_2\}$ and
+events
+\[
+\begin{aligned}
+E_{\triangle}=\{&(u_1,v_1,3),(u_1,w_1,2),(v_1,w_1,1),\\
+&(u_2,v_2,3),(u_2,w_2,2),(v_2,w_2,1)\},
+\end{aligned}
+\]
+and
+\[
+E_{\hexagon}=\{
+(u_1',w_1',2),(w_1',v_1',1),(v_1',u_2',3),
+(u_2',w_2',2),(w_2',v_2',1),(v_2',u_1',3)
+\},
+\]
+with every undirected edge represented by both directions at the same timestamp. The
+bijection $\phi$ maps $u_1\mapsto u_1'$, $v_1\mapsto v_1'$, $w_1\mapsto w_1'$, and
+$u_2\mapsto u_2'$, $v_2\mapsto v_2'$, $w_2\mapsto w_2'$.
+\end{definition}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Local pattern of S9. Because each undirected edge contributes both directions at
+the same timestamp, the multiset of incident $(\tau,\text{direction})$ pairs at a node is
+determined by the multiset of incident edge times. The table lists those times; the
+correspondence under $\phi$ is exact. This is the first invariant used in the proof of
+Theorem~\ref{thm:s9-collision}; Table~\ref{tab:s9-neighborhoods} gives the typed
+neighborhoods that make the induction work.}
+\label{tab:s9-pattern}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Graph & $u_1/u_1'$ & $v_1/v_1'$ & $w_1/w_1'$ & $u_2/u_2'$ & $v_2/v_2'$ & $w_2/w_2'$\\
+\midrule
+Triangles & $\{2,3\}$ & $\{1,3\}$ & $\{1,2\}$ & $\{2,3\}$ & $\{1,3\}$ & $\{1,2\}$\\
+6-cycle   & $\{2,3\}$ & $\{1,3\}$ & $\{1,2\}$ & $\{2,3\}$ & $\{1,3\}$ & $\{1,2\}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Typed neighborhoods of S9. The type of a node is its incident-time set:
+$A=\{1,2\}$, $B=\{1,3\}$, $C=\{2,3\}$. Each entry lists $(\tau,\text{type of the other
+endpoint})$ for the incident edges. The multisets at $v$ and $\phi(v)$ are equal for every
+$v$, even though the graphs are not isomorphic: the time-3 edges of the cycle connect the
+two triangles, so the neighbor identities differ while the neighbor types agree. This is the
+second invariant used in the proof of Theorem~\ref{thm:s9-collision}.}
+\label{tab:s9-neighborhoods}
+\begin{tabular}{@{}lclc@{}}
+\toprule
+Triangles & Typed neighborhood & Cycle & Typed neighborhood\\
+\midrule
+$u_1$ & $(3,B),(2,A)$ & $u_1'$ & $(2,A),(3,B)$\\
+$v_1$ & $(3,C),(1,A)$ & $v_1'$ & $(1,A),(3,C)$\\
+$w_1$ & $(2,C),(1,B)$ & $w_1'$ & $(2,C),(1,B)$\\
+$u_2$ & $(3,B),(2,A)$ & $u_2'$ & $(3,B),(2,A)$\\
+$v_2$ & $(3,C),(1,A)$ & $v_2'$ & $(1,A),(3,C)$\\
+$w_2$ & $(2,C),(1,B)$ & $w_2'$ & $(2,C),(1,B)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Temporal 1-WL collides on S9]
+\label{thm:s9-collision}
+For the unmarked variant (no source/target flags), the two graphs of
+Definition~\ref{def:s9} have the same temporal 1-WL signature for every number of rounds
+$R\ge0$, in both the directed and the undirected mode. Moreover, the colors match under the
+bijection $\phi$: $c^R_{\triangle}(v)=c^R_{\hexagon}(\phi(v))$ for every $v$ and every $R$.
+\end{theorem}
+
+\begin{proof}
+The naive induction ``the color of a neighbor $v'$ equals the color of $\phi(v')$'' is
+\emph{false} here, because $\phi$ is not a graph isomorphism: the time-3 edges of the cycle
+connect the two triangles. The correct invariant matches neighbors by \emph{type}, not by
+identity.
+
+For a node $v$, let $M(v)$ be its incident-time multiset and let
+\[
+N(v)=\left\{\!\!\left\{(\tau(e),M(v'))\;:\;e=(v,v')\text{ incident to }v\right\}\!\!\right\}
+\]
+be its \emph{typed neighborhood}. Table~\ref{tab:s9-pattern} gives $M(v)=M(\phi(v))$ for
+every $v$, and Table~\ref{tab:s9-neighborhoods} gives $N(v)=N(\phi(v))$ for every $v$. The
+latter is a matching between the incident edges of $v$ and of $\phi(v)$ that preserves the
+timestamp and maps the other endpoint to a node with the same incident-time type.
+
+We prove by induction on $R$ the conjunction of three statements:
+\begin{enumerate}[label=(\alph*)]
+\item $c^R_{\triangle}(v)=c^R_{\hexagon}(\phi(v))$ for every $v$;
+\item for every $v$, the matched incident edges of $v$ and $\phi(v)$ have neighbors of equal
+  color at round $R$;
+\item $c^R$ is constant on each incident-time type $A,B,C$.
+\end{enumerate}
+For $R=0$, (a) holds because the unmarked initial color is the same constant in both graphs,
+(b) holds because all colors are equal, and (c) holds for the same reason.
+
+Assume (a), (b), and (c) at round $R$. Fix $v$ and consider its incident messages. In the directed
+mode, each incident event contributes either an \texttt{out} message at the tail or an
+\texttt{in} message at the head. Since every undirected edge is represented by both
+directions at the same timestamp, the message multiset at $v$ is
+\[
+\left\{\!\!\left\{
+\bigl(c^R(v'),\tau,\text{dir}\bigr)
+:\ (v,v',\tau)\text{ incident to }v,\ \text{dir}\in\{\texttt{in},\texttt{out}\}
+\right\}\!\!\right\}.
+\]
+By (b), the matched edge at $\phi(v)$ has the same $\tau$, the same direction, and a
+neighbor of equal color. Hence the message multiset at $v$ equals the message multiset at
+$\phi(v)$. Applying the deterministic hash in \eqref{eq:wl} gives (a) at round $R+1$.
+
+For (c), by the induction hypothesis the message multiset at $v$ depends only on the typed
+neighborhood $N(v)$ and on the colors of the types, not on the identity of $v$. All nodes of
+a given type have the same $N$ (Table~\ref{tab:s9-neighborhoods}), so the hash gives them the
+same color at round $R+1$. Finally, (b) at round $R+1$ follows from (c) at round $R+1$: the
+matching of $N(v)$ maps neighbors to neighbors of the same type, hence of the same color.
+The undirected mode is the same argument with the single direction \texttt{edge}. Therefore
+(a)--(c) hold for all $R$, the color correspondence holds, and sorting the colors gives the
+same signature.
+\end{proof}
+
+The theorem is a statement about the unmarked variant. If the source and target are marked,
+the initial colors are not constant, and the induction can fail at the marked nodes. This is
+why the empirical pair-relative search in Section~\ref{sec:wlsearch} does not find the
+collision: it marks the source and target, and it uses pair-relative labels. The S9
+counterexample is a \emph{global} counterexample, not a counterexample for an arbitrary
+queried pair. We emphasize this because it would be easy to overstate.
+
+\begin{remark}[S9 is separated by any pair profile]
+\label{rem:s9-pair}
+The collision of Theorem~\ref{thm:s9-collision} is a statement about a per-node invariant.
+It does not show that pair-relative information is insufficient, and it does not motivate
+$\kappa$. The simplest pair profile already separates the two graphs: counting reachable
+ordered pairs gives $12$ in the two-triangle graph and $20$ in the 6-cycle (the values
+stored in \texttt{results/metrics/wl\_counterexample.json}). S9 therefore isolates the
+limitation of per-node temporal 1-WL---and of the per-node MLP baseline built on top of
+it---rather than the need for group dominators. The need for $\kappa$ comes from R1 vs.\ R6
+(Proposition~\ref{prop:dom-actor}) and from the T1 reduction.
+\end{remark}
+
+\subsection{The global actor-cut labels differ}
+\label{sec:s9-labels}
+
+\begin{table}[t]
+\centering
+\small
+\caption{S9 labels from the brute-force oracle, in the undirected 6-event reading and in the
+directed 12-event reading used by the event features $x_E\in\R^{12\times19}$. Actor cuts are
+the same in both readings. In the undirected reading both graphs have all six events as cuts;
+in the directed reading the triangles have six event cuts (one direction per undirected edge)
+and the cycle has all twelve. The global actor-cut sets are disjoint in size, none versus all
+six, and the label that separates them is the existential task ``does there exist an actor
+cut?''.}
+\label{tab:s9-labels}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Graph & Reading & Global actor cuts & Global event cuts\\
+\midrule
+Two triangles & undirected (6 events) & $\varnothing$ & $\{0,1,2,3,4,5\}$\\
+Two triangles & directed (12 events) & $\varnothing$ & $\{0,2,4,6,8,10\}$\\
+6-cycle & undirected (6 events) & $\{u_1',v_1',w_1',u_2',v_2',w_2'\}$ & $\{0,1,2,3,4,5\}$\\
+6-cycle & directed (12 events) & $\{u_1',v_1',w_1',u_2',v_2',w_2'\}$ & $\{0,1,\dots,11\}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{sloppypar}
+Table~\ref{tab:s9-labels} reports the labels computed by
+\texttt{dl.\allowbreak counterexample.\allowbreak report} for the undirected reading
+(stored in \texttt{results/\allowbreak metrics/\allowbreak wl\_\allowbreak
+counterexample.\allowbreak json}) and by
+\texttt{tgbiconn.\allowbreak synthetic.\allowbreak t\_\allowbreak counterexample} with the same
+oracle for the directed reading. The two triangles have no global actor cut:
+removing one actor destroys paths inside its own triangle, but any pair not involving the
+removed actor is either in the other triangle or is the pair of the two remaining actors in
+the same triangle, which is still joined by their direct event (in both directions); hence
+the existential condition is not witnessed.
+\end{sloppypar}
+
+The 6-cycle has all six actors as global cuts, but the static observation that a cycle minus
+a vertex is a path is not the reason; the remaining path can be temporally incompatible.
+For example, remove $v_1'$ and consider $(w_1',u_2')$. The only time-respecting route is
+$w_1'\to v_1'@1\to u_2'@3$, which uses $v_1'$. The alternative around the cycle would require
+$w_1'\to u_1'@2\to v_2'@3$, and then $v_2'\to w_2'@1$, which goes backwards in time.
+Hence $v_1'$ separates the pair. The same argument, with the corresponding pair, works for
+each of the six actors; the oracle confirms all six. The event-cut sets depend on the
+reading. In the undirected 6-event reading both graphs have all six events as cuts. In the
+directed 12-event reading used by $x_E$ in Theorem~\ref{thm:mlp-s9}, the triangles have six
+event cuts (one direction per undirected edge, eids $\{0,2,4,6,8,10\}$) and the cycle has
+all twelve. Thus the event head also separates the two graphs in the directed reading; the
+actor-cut separation is the one that survives in both readings.
+
+\begin{corollary}[MP-TGNs inherit the S9 limitation]
+\label{cor:s9-mptgn}
+Any message-passing TGN whose power is bounded by temporal 1-WL cannot decide the global
+task ``does there exist an actor cut?'' on the S9 pair. In particular, injective MP-TGNs,
+which Souza et al.\ show are as powerful as temporal 1-WL (Proposition~6), cannot separate
+the two graphs.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:s9-collision}, the two graphs have the same temporal 1-WL signature. By
+the assumed bound, any MP-TGN produces the same graph-level representation for both. But
+the global labels differ (Table~\ref{tab:s9-labels}), so no function of that representation
+can decide the task on both graphs.
+\end{proof}
+
+The corollary is a statement about the standard MP-TGN class, not about every temporal
+architecture. Walk-aggregating TGNs (WA-TGNs) are not bounded by temporal 1-WL in the same
+way, and Souza et al.\ show that MP-TGNs and WA-TGNs are incomparable. PINT belongs to the
+walk-aggregating family: its relative positional features count temporal walks, and the two
+S9 graphs differ in cycle structure (the 6-cycle connects the two triangles at time $3$), so
+PINT may well separate them. We did not run PINT and do not claim that it fails; whether its
+walk counts separate S9 is an explicit open question. The collision rules out the MP-TGN
+family that includes TGN and TGAT under standard causal aggregation, and nothing more.
+
+\subsection{A per-node MLP cannot separate the global task}
+\label{sec:mlp-impossibility}
+
+The collision of Theorem~\ref{thm:s9-collision} is about temporal 1-WL. The trained
+baseline is not a WL test; it is a per-node/per-event MLP over hand-crafted features. The
+next theorem shows that the baseline fails for a stronger reason on the global task: the
+features themselves are identical under the bijection, while the labels are not.
+
+\begin{theorem}[MLP impossibility on S9-global]
+\label{thm:mlp-s9}
+Consider the global task, in which the model receives no source/target marks and predicts a
+binary label for every actor and every event. Let $f_A:\R^{20}\to\R$ and
+$f_E:\R^{19}\to\R$ be arbitrary deterministic per-node and per-event functions (the two
+heads of \texttt{ActorEventMLP}). Then no pair $(f_A,f_E)$ fits both S9 graphs: for every
+choice, at least one actor prediction is wrong on one of the two graphs.
+\end{theorem}
+
+\begin{proof}
+The global sample is built by \texttt{dl.data.build\_sample(graph, task="global")}, which
+calls \texttt{snapshot(stream, delta, None, None)}. The actor feature matrix
+$x_A\in\R^{6\times20}$ and the event feature matrix $x_E\in\R^{12\times19}$ are computed
+from the stream, the wait $\Delta$, and the actor degrees/times; no source or target flag is
+set.
+
+We first derive $x_A^{\triangle}[v]=x_A^{\hexagon}[\phi(v)]$ analytically, reading the twenty
+coordinates of Table~\ref{tab:features}. In the global task there is no source or target mark
+and $\Delta=\infty$, so coordinates $1$, $2$, and $11$--$20$ are constant across both graphs
+and all actors:
+\[
+\text{is\_source}=\text{is\_target}=0,\quad
+\text{arrival}=\text{arrival\_ok}=\text{reaches\_target}=0,
+\]
+\[
+\begin{aligned}
+&\text{forward\_gap}=1,\quad \text{forward\_ok}=0,\\
+&\text{src\_out}=\text{tgt\_in}=0,\quad
+\text{n\_actors}=\log(1+6),\\
+&\text{delta\_inf}=1,\quad \text{delta\_norm}=0.
+\end{aligned}
+\]
+For coordinates $3$--$7$, each actor is incident to exactly two undirected edges in both
+graphs, and each undirected edge of S9 yields one outgoing and one incoming directed event.
+Hence every actor in both graphs has
+\[
+\text{out\_deg}=\text{in\_deg}=2,\quad \text{deg}=4,\quad
+\text{out\_nbrs}=\text{in\_nbrs}=2.
+\]
+Coordinates $8$--$10$ are the first incident time, the last incident time, and the difference
+between the last time of the stream (which is $3$ in both graphs) and the last incident time.
+The incident-time sets in the triangles are $\{1,2\}$, $\{1,3\}$, $\{2,3\}$; the hexagon has
+the same three sets, and $\phi$ maps each actor to an actor with the same incident-time set
+(Definition~\ref{def:s9} and Figure~\ref{fig:s9}). Thus \texttt{first\_t},
+\texttt{last\_t}, and \texttt{silence} agree under $\phi$. All twenty coordinates are
+accounted for, so the actor rows agree.
+
+For the event head, a direct comparison of the two $12\times 19$ matrices gives
+$\mathrm{sort}(x_E^{\triangle})=\mathrm{sort}(x_E^{\hexagon})$ as multisets of rows. This is
+a finite computation on the two instances: it was confirmed with the implementation and is
+recorded as a consistency check. It is not used below, because the impossibility already
+follows from the actor head. Unlike the actor rows, the event rows are not invariant under
+arbitrary renumbering of simultaneous events, since the gap and degree-so-far coordinates
+depend on the order; the equality is asserted only for the eid order used by the
+implementation, which is the one recorded in Table~\ref{tab:s9-labels}.
+
+For the actor head, the prediction on the triangles is $p^{\triangle}_v=f_A(x_A^{\triangle}[v])$
+and on the cycle is $p^{\hexagon}_{\phi(v)}=f_A(x_A^{\hexagon}[\phi(v)])$. By the first
+equality, $p^{\triangle}_v=p^{\hexagon}_{\phi(v)}$ for every $v$. The actor labels are
+$y^{\triangle}_v=0$ for all $v$ and $y^{\hexagon}_{\phi(v)}=1$ for all $v$
+(Table~\ref{tab:s9-labels}). If any $p^{\triangle}_v>0$, the triangles prediction has a
+false positive. If $p^{\triangle}_v\le0$ for all $v$, then
+$p^{\hexagon}_{\phi(v)}\le0$ for all $v$, so the cycle prediction has six false negatives.
+There is no third case. The actor head alone makes the pair impossible.
+
+The event head is not a way out in the directed reading used here. The triangles have six
+positive event labels out of twelve (the events with eids $\{0,2,4,6,8,10\}$), while the
+cycle has all twelve positive (Table~\ref{tab:s9-labels}). Since the event feature rows have
+the same multiset, any per-event function yields the same number $k$ of positive predictions
+on both graphs. An exact fit would require $k=6$ on the triangles and $k=12$ on the cycle.
+Hence no $f_E$ fits both either; for instance, a constant positive head is correct on the
+cycle but produces six false positives on the triangles. The impossibility therefore holds
+for the pair $(f_A,f_E)$ a fortiori. (In the undirected six-event reading all six labels are
+positive in both graphs, and the event head is not an obstruction; the theorem uses the
+directed features $x_E\in\R^{12\times19}$.)
+\end{proof}
+
+\begin{remark}[What the theorem does and does not say]
+\label{rem:mlp-scope}
+Theorem~\ref{thm:mlp-s9} is a statement about the \emph{global} task and the \emph{implemented
+features}. It does not apply to the pair task, because the pair task sets the source/target
+flags and these flags differ under $\phi$; the empirical 0\% on S9-pair is a result, not a
+formal impossibility. In fact, all $40$ S9 variants used by E1 have the same pair labels on
+both sides, $\{\text{actors}:\varnothing,\ \text{events}:\{0\}\}$; the pair query is not the
+same query under $\phi$, and the failure is a transfer failure of the event head rather than
+a label-distribution shift. It also does not say that a message-passing model with different
+features must fail; it says that this particular per-node MLP cannot fit the two graphs,
+which is exactly the baseline used in E1.
+\end{remark}
+
+\begin{remark}[Variants used by E1]
+\label{rem:s9-variants}
+The E1 generator does not use only the base S9 of Definition~\ref{def:s9}. It applies a
+cyclic relabeling of the six actors and a uniform time shift to both sides
+(\texttt{t\_counterexample(seed, variant=seed//2)}). The statement of
+Theorem~\ref{thm:mlp-s9} is invariant under this operation: conjugating $\phi$ by the
+relabeling gives the corresponding bijection, the actor feature rows still match, and the
+labels are still all-zero versus all-one. We verified the row equality for all $20$
+variants used by E1, with the variant-adjusted bijection. The base bijection of
+Definition~\ref{def:s9} is the special case $\text{variant}=0$.
+\end{remark}
+
+\subsection{Distance-only refinements are not actor-cut expressive}
+\label{sec:dist-insufficient}
+
+The static theory suggests that injecting a distance metric may be enough. In the temporal
+setting, the first candidate is the triple of earliest arrival, latest departure, and
+temporal spread.
+
+\begin{definition}[Distance profile]
+\label{def:dist-profile}
+For an ordered pair $(s,w)$ with $s\neq w$, define
+\begin{align*}
+\delta(s,w) &= \min\{\tau(e_k): (e_1,\dots,e_k)\text{ is a time-respecting path from }s
+\text{ to }w\},\\
+\lambda(s,w) &= \max\{\tau(e_1): (e_1,\dots,e_k)\text{ is a time-respecting path from }s
+\text{ to }w\},\\
+\eta(s,w) &= \bigl|\{\tau(e_k): (e_1,\dots,e_k)\text{ is a time-respecting path from }s
+\text{ to }w\}\bigr|,
+\end{align*}
+with value $\infty$ (respectively $-\infty$, $0$) when no path exists. The distance profile
+is $P_{\mathrm{dist}}(s,w)=(\delta(s,w),\lambda(s,w),\eta(s,w))$.
+\end{definition}
+
+The implementation computes $\delta$ in \texttt{features.earliest\_arrival} (source
+$-\infty$, unreachable \texttt{None}) and $\lambda$ in
+\texttt{features.latest\_departure} (the latest departure that still reaches the target).
+The third coordinate is a convenience for the negative result; the implementation does not
+use it as a model feature.
+
+\begin{theorem}[Distance-only insufficiency]
+\label{thm:dist-insufficient}
+Let $T\text{-}D\text{-}WL$ be the color refinement
+\[
+c^{\ell+1}(v)=\hash\Bigl(c^\ell(v),\bigl\{\!\!\bigl\{(P_{\mathrm{dist}}(v,u),c^\ell(u)):u\neq v\bigr\}\!\!\bigr\}\Bigr)
+\]
+with constant initial color, i.e.\ the distance-only instance of the update of
+Section~\ref{sec:tgdwl}. There exist two temporal graphs on nine actors, with different
+global actor-cut labelings, on which $T\text{-}D\text{-}WL$ has the same actor signature and
+the same pair signature (Definition~\ref{def:tgdwl-sig}) at every round.
+\end{theorem}
+
+\begin{proof}
+Read $P_{\mathrm{dist}}$ with strictly increasing timestamps,
+$\tau(e_1)<\cdots<\tau(e_k)$. This is the reading under which the profile is a function of
+the static distance; under the lexicographic tie-break of
+Definition~\ref{def:temporal-graph}, simultaneous events can be chained and the coordinates
+depend on \texttt{eid} instead (Remark~\ref{rem:dist-ties}).
+
+\emph{Step 1: $P_{\mathrm{dist}}$ is a bijective function of the static distance.}
+Let $G=\Gstar(H)$ be a T1 temporalization as in Theorem~\ref{thm:t1}, with $n$ actors,
+$\Delta=\infty$ and $W=[1,n]$, and fix $s\neq w$ with $d=\mathrm{dist}_H(s,w)$. Every
+time-respecting path projects to a static walk, so it has $k\ge d$ events, and distinct
+integer timestamps in $[1,n]$ give $\delta(s,w)\ge d$; traversing a shortest path at times
+$1,\dots,d$ gives $\delta(s,w)=d$. A path with $k\ge d$ events has first event at time at most
+$n-k+1\le n-d+1$, and the bound is attained by the shortest path scheduled at
+$n-d+1,\dots,n$, so $\lambda(s,w)=n-d+1$. The attainable arrival times are exactly
+$\{d,\dots,n\}$, hence $\eta(s,w)=n-d+1$. Therefore
+\[
+P_{\mathrm{dist}}(s,w)=\bigl(d,\;n-d+1,\;n-d+1\bigr),
+\]
+which is determined by $d$ and determines $d$ through its first coordinate. By convention
+$P_{\mathrm{dist}}(s,s)=\bot$, so the diagonal is constant.
+
+\emph{Step 2: the refinement is SPD-WL.} Replacing $P_{\mathrm{dist}}(u,v)$ by
+$\mathrm{dist}(u,v)$ is a bijective relabelling of the pair label, so the update above induces
+the same partition of $V$ as the GD-WL update of Zhang et al.\ with the shortest-path
+distance, i.e.\ SPD-WL, with a constant initial color.
+
+\emph{Step 3: the witness.} Let $H_1$ be the wheel on nine vertices: the cycle
+$1-2-\cdots-8-1$ plus a vertex $z$ adjacent to $1,\dots,8$. Let $H_2$ be the two $4$-cycles
+$1-2-3-4-1$ and $5-6-7-8-5$ plus the same vertex $z$ adjacent to $1,\dots,8$. Both graphs
+have $9$ vertices, $16$ edges and diameter $2$. In both, $z$ has the distance multiset
+$\{1^{(8)}\}$ and every other vertex has $\{1^{(3)},2^{(5)}\}$; the subgraph induced on the
+eight rim vertices is $2$-regular in both cases. Hence, after one round, both graphs carry
+exactly the partition $\{z\}\mid V\setminus\{z\}$, each rim vertex sees the same multiset of
+(distance, class) pairs in the two graphs, and the partition is stable. The counts of ordered
+pairs by $(\text{class}(s),\text{class}(w),\mathrm{dist})$ also agree: the nine diagonal pairs
+carry the constant label $\bot$; the hub--rim pairs contribute $d=1$; and the rim--rim pairs
+split into the $16$ ordered edges at $d=1$ and the remaining $40$ at $d=2$, in both graphs,
+because the rim subgraph is $2$-regular with eight edges. Hence the multiset of triples
+$(c^R(s),c^R(w),P(s,w))$ agrees at every round $R$, i.e.\ the pair signature agrees as well.
+
+By Theorem~\ref{thm:t1}, the actor-cut labeling of $\Gstar(H_i)$ is the cut-vertex labeling
+of $H_i$. The wheel $H_1$ has no cut vertex; removing $z$ from $H_2$ leaves two components,
+so $z$ is a cut vertex of $H_2$. Thus $z$ is an actor cut in $\Gstar(H_2)$ and not in
+$\Gstar(H_1)$, while both graphs have the same actor and pair signatures. Any function of
+those signatures assigns $z$ the same value in both graphs and cannot produce the two
+labelings.
+\end{proof}
+
+\begin{corollary}[Adding the spread and the departure time does not help]
+\label{cor:eta}
+On the T1 temporalization, $\lambda(s,w)=\eta(s,w)=n-\delta(s,w)+1$; all three coordinates of
+$P_{\mathrm{dist}}(s,w)$ are determined by $\delta(s,w)$ alone. Adding them to the profile
+therefore does not change the conclusion of Theorem~\ref{thm:dist-insufficient}.
+\end{corollary}
+
+\begin{proof}
+Immediate from Step~1 of the proof of Theorem~\ref{thm:dist-insufficient}.
+\end{proof}
+
+\begin{remark}[Ties, and what the reduction does not cover]
+\label{rem:dist-ties}
+Definition~\ref{def:dist-profile} inherits the lexicographic order of
+Definition~\ref{def:temporal-graph}, which allows simultaneous events to be chained when
+their \texttt{eid}s increase. On a T1 temporalization this can make $\delta(s,w)<d$ and
+$\lambda(s,w)$ as large as $n$; the profile then depends on the \texttt{eid} assignment and is
+not a function of the distance matrix. Theorem~\ref{thm:dist-insufficient} is stated for the
+strict-time reading, the distance-only object; the tie-aware profile is a different,
+\texttt{eid}-dependent invariant outside the scope of the reduction.
+\end{remark}
+
+Theorem~\ref{thm:dist-insufficient} is the temporal analogue of the static fact that SPD-WL
+cannot solve vertex-biconnectivity: on T1, the distance-only refinement \emph{is} SPD-WL, and
+the wheel/double-cycle pair separates its power from actor cuts. Note what the theorem does
+\emph{not} say. It does not say that the distance matrix is insufficient: in an unweighted
+graph $d(u,v)=1$ if and only if $u$ and $v$ are adjacent, so the full matrix determines the
+graph and hence its cut vertices. The loss happens in the refinement, which keeps for each
+actor only the multiset of (distance, color) pairs. Nor is it a statement that distances are
+useless: they suffice for edge-biconnectivity in the static case, and the temporal distance
+profile may suffice for temporal event cuts. It is a statement that a distance-only
+refinement cannot see the \emph{group} structure of actor cuts. The next section adds the
+missing structure.
+
+\subsection{Empirical WL search}
+\label{sec:wlsearch}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Random search for temporal 1-WL collisions on small pair-relative tasks
+(\texttt{scripts/11\_wl\_search.py}). The search groups graphs by $(n,m,\Delta,\text{signature})$
+and counts groups that contain both labels. The first row has timestamp ties; the second
+uses distinct timestamps; the third adds the event identifier. The single tie-induced
+ambiguity disappears when \texttt{eid} is included.}
+\label{tab:wlsearch}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Setting & Graphs & Reachable & Groups & Ambiguous & Labels $0/1$\\
+\midrule
+With ties & 5{,}000 & 2{,}700 & 2{,}275 & 1 & 1{,}263/1{,}437\\
+Distinct times & 8{,}000 & 4{,}305 & 2{,}899 & 0 & 1{,}964/2{,}341\\
+Distinct times + \texttt{eid} & 8{,}000 & 4{,}305 & 3{,}796 & 0 & 1{,}964/2{,}341\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:wlsearch} summarizes the search. It is a stress test, not a proof. The
+pair-relative task marks the source and target and asks whether the queried pair has an
+actor or event cut; the search uses $n\in[2,5]$, $m\in[2,7]$, and
+$\Delta\in\{\infty,0,1\}$ (or $\{\infty,1,2\}$ for the distinct-time runs). With distinct
+timestamps, no collision was found among 4{,}305 reachable graphs. With ties, one group was
+ambiguous, and adding \texttt{eid} removed the ambiguity by exposing the tie-break. The
+S9 global collision of Theorem~\ref{thm:s9-collision} is not in this search because it is
+unmarked and global; the two results are complementary, not contradictory.
+
+The search also compared T-Hourglass (S1) with T-Cycle (S2) across a $3\times3$ grid, but the
+two families have different numbers of actors and events at every grid point, so the
+signatures differ for a trivial reason. The valid S1/S2 comparison is the S9 pair, not the
+grid; we report the negative control to avoid overinterpreting the search.
+
+% ============================================================
+\section{T-GD-WL: A Distance--Dominator--Multiplicity WL}
+\label{sec:tgdwl}
+% ============================================================
+
+Section~\ref{sec:limits} leaves us with a precise gap. Temporal 1-WL cannot see actor
+cuts; a per-node MLP cannot either; and a distance-only refinement is not actor-cut
+expressive. The missing information is the \emph{group} structure of the separator: an actor
+cut is a set $S_v$ of events, and the relevant question is how many events of $S_v$ every
+$s\to w$ path must use. This section turns that observation into an algorithm, \emph{T-GD-WL},
+and proves exactly what each of its three profile components can and cannot decide.
+
+The section separates two levels that are easy to conflate. The \emph{profiles} are
+polynomial-time preprocessing computed from the stream; the \emph{WL refinement} is a
+message-passing loop over actor colors that consumes the profiles. The information-content
+theorems are statements about the profiles. The neural equivalence theorem of
+Section~\ref{sec:arch} is a statement about the refinement and the readout. Keeping the
+levels apart is what makes the positive and negative results compatible: a profile can carry
+a label while the plain refinement is not, because the refinement is only as good as the
+profile it is given.
+
+\subsection{Pair profiles}
+\label{sec:profiles}
+
+Throughout, $G=(V,E,\tau)$ is a temporal graph with $|V|=n$, $|E|=N$, window $W$, maximum
+wait $\Delta$, and expansion DAG $D^s_{\mathrm{ev}}$ as in Definition~\ref{def:dag}. Write
+$\D^s_{\mathrm{ev}}$ for the subdivided DAG, in which every continuation arc $e_i\to e_j$ is
+replaced by $e_i\to a_{ij}\to e_j$. For a source $s$ and target $w\neq s$ with
+$s\rightsquigarrow^W_\Delta w$, let $T_s$ be the dominator tree of $\D^s_{\mathrm{ev}}$
+rooted at $r_s$.
+
+\begin{definition}[Dominator profile]
+\label{def:dom-profile}
+The \emph{dominator profile} of the ordered pair $(s,w)$ is the labelled chain
+\[
+P_{\mathrm{dom}}(s,w)
+=
+\Bigl(\,\mathrm{lab}(x)\;:\;x\in \mathrm{Anc}_{T_s}(\omega_w)\setminus\{r_s\}\,\Bigr),
+\]
+where $\mathrm{Anc}_{T_s}(\omega_w)$ is the set of strict ancestors of $\omega_w$ in
+$T_s$, and
+\[
+\mathrm{lab}(x)=
+\begin{cases}
+(\text{event},\mathrm{rk}(e)) & x \text{ is the event node } e,\\
+(\text{arc},\mathrm{rk}(e_i),\mathrm{rk}(e_j)) & x \text{ is the arc node } a_{ij},
+\end{cases}
+\]
+where $\mathrm{rk}(e)$ is the rank of $e$ in the total order $\prec$ (equivalently, the pair
+consisting of $\tau(e)$ and the rank of $e$ among the events with timestamp $\tau(e)$). The
+rank is a canonical identifier: it is invariant under any renumbering of the eids that
+preserves $\prec$,
+whereas the raw eid is not. The chain is ordered from the dominator closest to $r_s$ to the
+one closest to $\omega_w$. If $s=w$ or $s\not\rightsquigarrow w$, set
+$P_{\mathrm{dom}}(s,w)=\bot$.
+\end{definition}
+
+The definition is exactly what \texttt{tgbiconn.dominators.source\_cuts} returns for a
+source: it walks \texttt{idom} from $\omega_w$ to the root with \texttt{\_ancestors} and
+splits the result into \texttt{events} and \texttt{transitions}. The implementation returns
+\texttt{eid}s; on a fixed labeled instance the rank $\mathrm{rk}$ is a bijection with the eid, so
+the two representations agree. The rank is the canonical representative used in the
+invariance lemma below, and it is stable under re-indexing and under order-preserving
+renumbering of the eids.
+
+\begin{definition}[Multiplicity profile]
+\label{def:kappa-profile}
+For $s\neq w$ with $s\rightsquigarrow^W_\Delta w$, the \emph{multiplicity profile} is the
+multiset
+\[
+P_{\kappa}(s,w)
+=
+\bigl\{\!\!\bigl\{ (\kappa_v(s,w),\,c^0(v)) : v\in V\setminus\{s,w\} \bigr\}\!\!\bigr\},
+\]
+where $\kappa_v$ is as in Definition~\ref{def:kappa} and $c^0$ is the canonical initial
+color of Section~\ref{sec:tgdwl-alg}. When $c^0$ is injective on $V$ (a design choice
+available to the non-uniform theorem), this multiset is equivalent to the vector
+$(\kappa_v(s,w))_{v\in V\setminus\{s,w\}}$. If $s=w$ or $s\not\rightsquigarrow w$, set
+$P_\kappa(s,w)=\bot$.
+\end{definition}
+
+\begin{definition}[Temporal pair profile]
+\label{def:pair-profile}
+The \emph{temporal pair profile} is the triple
+\[
+P(s,w)=\bigl(P_{\mathrm{dist}}(s,w),\,P_{\mathrm{dom}}(s,w),\,P_{\kappa}(s,w)\bigr),
+\]
+with $P_{\mathrm{dist}}$ as in Definition~\ref{def:dist-profile}. The three components are
+\emph{orthogonal}: each can be equal while another differs, and the theorems below use that
+independence.
+\end{definition}
+
+Two cost remarks matter for what follows. First, $P_{\mathrm{dom}}$ is cheap: one dominator
+tree per source gives the chain for every target, so all $P_{\mathrm{dom}}(s,\cdot)$ cost
+$O(n(N+A))$ after the DAGs are built, where $A$ is the number of continuation arcs. Second,
+$P_\kappa$ is not cheap in the same sense: it is a multiset of $n-2$ pairs per pair, so
+storing all pairs is $\Theta(n^3)$ entries, and each entry is a max-flow. The implementation
+therefore exposes both \texttt{kappa\_flow} (one actor) and \texttt{kappa\_table} (all actors
+for one pair, reusing the DAG and the reachability vector), and never materializes the full
+$n^3$ table in the training pipeline. The theory below uses the full profile; the
+implementation computes it lazily.
+
+\subsection{The algorithm}
+\label{sec:tgdwl-alg}
+
+T-GD-WL has three phases: profile computation, actor refinement, and readout.
+
+\begin{algorithm}[t]
+\caption{T-GD-WL$(G,\Delta,W,R)$}
+\label{alg:tgdwl}
+\begin{algorithmic}[1]
+\Require temporal graph $G=(V,E,\tau)$, wait $\Delta$, window $W$, rounds $R$
+\Ensure actor colors $c^R:V\to\{0,1\}^{*}$ and pair colors $\rho:V\times V\to\{0,1\}^{*}$
+\State $\mathcal{P}\gets\varnothing$
+\State $c^0(v)\gets\hash\bigl(\text{invariants of }S_v\bigr)$ for all $v\in V$
+  \Comment{Section~\ref{sec:arch}}
+\ForAll{$s\in V$}
+  \State $D\gets\textsc{BuildDag}(G|_W,s,\Delta)$ \Comment{\texttt{build\_dag}}
+  \State $T_s\gets\textsc{DominatorTree}(D)$ \Comment{\texttt{immediate\_dominators}}
+  \State $\mathrm{reach}\gets\textsc{Reachable}(D)$
+  \ForAll{$w\in V\setminus\{s\}$ with $\mathrm{reach}[\omega_w]$}
+    \State $P_{\mathrm{dom}}(s,w)\gets\textsc{AncestorChain}(T_s,\omega_w)$
+      \Comment{\texttt{source\_cuts}}
+    \State $P_{\kappa}(s,w)\gets\bigl\{\!\!\bigl\{(\textsc{KappaFlow}(D,s,w,v),c^0(v)) : v\notin\{s,w\}\bigr\}\!\!\bigr\}$
+      \Comment{\texttt{kappa\_table}}
+    \State $P_{\mathrm{dist}}(s,w)\gets(\textsc{EarliestArrival},\textsc{LatestDeparture},\textsc{Spread})$
+    \State $\mathcal{P}[s,w]\gets(P_{\mathrm{dist}},P_{\mathrm{dom}},P_{\kappa})$
+  \EndFor
+\EndFor
+\For{$\ell=0$ to $R-1$}
+  \ForAll{$v\in V$}
+    \State $c^{\ell+1}(v)\gets\hash\Bigl(c^\ell(v),\;
+      \bigl\{\!\!\bigl\{ (P(v,u),c^\ell(u)) : u\in V\setminus\{v\} \bigr\}\!\!\bigr\}\Bigr)$
+  \EndFor
+\EndFor
+\State $\rho(s,w)\gets\hash\bigl(c^R(s),c^R(w),P(s,w)\bigr)$ for all $s,w$
+\State \Return $\bigl(c^R,\rho\bigr)$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{definition}[T-GD-WL signature]
+\label{def:tgdwl-sig}
+For a stream $G$ and parameters $(\Delta,W,R)$, the \emph{actor signature} is the sorted
+multiset $\mathrm{sig}^{\mathrm{act}}_R(G)=\mathrm{sort}\{c^R(v):v\in V\}$, and the
+\emph{pair signature} is the sorted multiset
+$\mathrm{sig}^{\mathrm{pair}}_R(G)=\mathrm{sort}\{\rho(s,w):s,w\in V\}$. Two graphs are
+T-GD-WL equivalent at round $R$ if both signatures agree.
+\end{definition}
+
+\begin{lemma}[Invariance of T-GD-WL]
+\label{lem:invariance}
+Let $(\sigma,\varrho)$ be an isomorphism of temporal graphs: $\sigma:V\to V'$ is a bijection
+of actors and $\varrho:E\to E'$ is a bijection of events such that
+$\tau(\varrho(e))=\tau(e)$,
+$\operatorname{tail}(\varrho(e))=\sigma(\operatorname{tail}(e))$,
+$\operatorname{head}(\varrho(e))=\sigma(\operatorname{head}(e))$, and $e\prec f$ iff
+$\varrho(e)\prec\varrho(f)$. Assume $c^0$ is the canonical initial color, that the
+profiles use the labels of Definitions~\ref{def:dom-profile} and~\ref{def:kappa-profile}, and
+that, when $c^0$ includes external source/target marks, $\sigma$ preserves them. Then for
+every $R\ge0$ and every $v\in V$,
+\[
+c^R_{G'}(\sigma(v))=c^R_G(v),
+\qquad
+\rho_{G'}(\sigma(s),\sigma(w))=\rho_G(s,w)\quad\text{for all }s,w\in V.
+\]
+\end{lemma}
+
+\begin{proof}
+Induction on $R$. For $R=0$, $c^0$ is a function of the isomorphism class of the events
+incident to $v$, so $c^0_{G'}(\sigma(v))=c^0_G(v)$. Assume the claim for $R=\ell$. The
+distance profile $P_{\mathrm{dist}}$ depends only on times and on the order $\prec$, which
+$\varrho$ preserves. The dominator profile $P_{\mathrm{dom}}$ uses the rank $\mathrm{rk}$ of
+Definition~\ref{def:dom-profile}, which is invariant under $\varrho$ because $\varrho$
+preserves $\prec$. The multiplicity profile $P_\kappa$ is the multiset
+$\{\!\!\{(\kappa_v,c^0(v))\}\!\!\}$, so it is transported bijectively by $\sigma$. Hence
+\[
+\bigl(P_{G'}(\sigma(v),\sigma(u)),c^\ell_{G'}(\sigma(u))\bigr)
+=
+\bigl(P_G(v,u),c^\ell_G(u)\bigr)
+\]
+for every $u$, and the multiset over $u$ is mapped bijectively to the multiset over
+$\sigma(u)$. Applying the deterministic hash gives the claim at $\ell+1$. The pair readout is
+a function of $h_s^{(R)}$, $h_w^{(R)}$, and $\varphi(s,w)$, all of which are equivariant by
+the same argument, so it gives $\rho_{G'}(\sigma(s),\sigma(w))=\rho_G(s,w)$. The global
+readout is per actor and uses $\kappa_v(s,w)$; under $\sigma$ it becomes the readout of
+$\sigma(v)$ with $\kappa_{\sigma(v)}(\sigma(s),\sigma(w))$, so it is equivariant as well.
+\end{proof}
+
+The refinement is deliberately standard. It is the GD-WL update of Zhang et al.\
+\cite{zhang2023biconnectivity} with the scalar distance replaced by the pair profile. The
+initial color $c^0(v)$ is an isomorphism-invariant summary of the events incident to $v$;
+Lemma~\ref{lem:invariance} records the consequence: with the canonical labels of
+Definitions~\ref{def:dom-profile} and~\ref{def:kappa-profile}, the actor colors and the pair
+colors are invariant under actor renaming and order-preserving eid renumbering. A concrete
+choice of $c^0$, used by the baseline of Section~\ref{sec:arch}, is the 20-dimensional
+actor feature vector, hashed. T-GD-WL itself is not wired, so this is a design choice rather
+than an implemented default. Nothing in the completeness theorems depends on the choice of
+$c^0$, because the profiles enter through $P(v,u)$ and through the readout. This is the
+sense in which the profiles, not the refinement, carry the cut information.
+
+\subsection{The dominator profile is complete for event and transition cuts}
+\label{sec:dom-complete}
+
+\begin{theorem}[Dominator completeness for event and transition cuts]
+\label{thm:dom-complete}
+Fix $s,w\in V$ with $s\neq w$ and $s\rightsquigarrow^W_\Delta w$. For every event $e$,
+\[
+e \text{ is an event cut for } (s,w)
+\quad\Longleftrightarrow\quad
+\mathrm{lab}(e)\in P_{\mathrm{dom}}(s,w).
+\]
+For every continuation arc $a=(e_i,e_j)$,
+\[
+a \text{ is a transition cut for } (s,w)
+\quad\Longleftrightarrow\quad
+\mathrm{lab}(a)\in P_{\mathrm{dom}}(s,w).
+\]
+Here $\mathrm{lab}$ is the canonical label of Definition~\ref{def:dom-profile}.
+Consequently $P_{\mathrm{dom}}(s,w)$ determines the event-cut and transition-cut labelings
+of the pair, and the labels are read off without further computation.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:path} and Lemma~\ref{lem:removal}, temporal paths from $s$ to $w$
+correspond bijectively to paths from $r_s$ to $\omega_w$ in $\D^s_{\mathrm{ev}}$, and using
+event $e$ corresponds to visiting the event node $e$. Hence $e$ is an event cut for $(s,w)$
+if and only if every $r_s\to\omega_w$ path visits $e$, i.e., $e$ dominates $\omega_w$ in the
+flow graph rooted at $r_s$.
+
+In a flow graph, the set of dominators of a node $y$ is exactly the set of ancestors of $y$
+in the dominator tree, including $y$ itself. Therefore the strict dominators of $\omega_w$
+are precisely the nodes on the path from $\idom(\omega_w)$ up to (but excluding) $r_s$,
+which is the chain enumerated by \texttt{\_ancestors} and recorded in
+$P_{\mathrm{dom}}(s,w)$. The event nodes on that chain are exactly the event cuts, because
+the chain contains every strict dominator and no non-dominator. The same argument applies to
+the arc nodes: the subdivision makes the continuation $e_i\to e_j$ a node $a_{ij}$, every
+path that uses the continuation visits $a_{ij}$, and conversely; hence $a$ is a transition
+cut for $(s,w)$ if and only if $a_{ij}$ dominates $\omega_w$, which is exactly membership in
+the chain.
+\end{proof}
+
+\begin{corollary}[Why \texttt{source\_cuts} is exact]
+\label{cor:source-cuts-exact}
+The function \texttt{tgbiconn.dominators.source\_cuts} computes exactly the event-cut and
+transition-cut sets for every target reachable from a fixed source. No approximation is
+involved: the idom chain is the full dominator set, not a subset.
+\end{corollary}
+
+\begin{proof}
+Immediate from Theorem~\ref{thm:dom-complete} and the implementation note after
+Definition~\ref{def:dom-profile}.
+\end{proof}
+
+Theorem~\ref{thm:dom-complete} is a positive result, and it is worth being explicit about
+what it does \emph{not} say. It says nothing about actor cuts. The chain is a set of
+\emph{event and arc nodes}; an actor cut is a \emph{group} $S_v$ of event nodes, and a group
+dominator need not contain any single dominator. The next result makes that failure
+concrete.
+
+\subsection{The dominator profile is not complete for actor cuts}
+\label{sec:dom-incomplete}
+
+\begin{proposition}[Dominator insufficiency for actor cuts]
+\label{prop:dom-actor}
+There exist two temporal graphs $G_1,G_2$ and a pair $(s,w)$ such that
+$P_{\mathrm{dom}}^{G_1}(s,w)=P_{\mathrm{dom}}^{G_2}(s,w)=\varnothing$, yet an actor $a$ is
+a cut for $(s,w)$ in $G_1$ and is not a cut for $(s,w)$ in $G_2$. Hence no function of
+$P_{\mathrm{dom}}$ alone decides the actor-cut predicate.
+\end{proposition}
+
+\begin{proof}
+Take $\Delta=1$ and
+\[
+\begin{aligned}
+G_1:\quad & s\to a@1,\ a\to w@2,\ s\to a@5,\ a\to w@6,\\
+G_2:\quad & s\to a@1,\ a\to w@2,\ s\to b@1,\ b\to w@2.
+\end{aligned}
+\]
+$G_1$ is the stream of R1 in Table~\ref{tab:examples} evaluated at $\Delta=1$ (the table
+states R1 at $\Delta=\infty$), and $G_2$ is R6 at $\Delta=1$; we use the same actor labels
+$s,a,w$ and the extra actor $b$ in $G_2$. In $G_1$ the two routes are
+$s\to a@1\to w@2$ and $s\to a@5\to w@6$. With $\Delta=1$, the cross continuation
+$s\to a@1\to w@6$ is forbidden (the wait is $5$), so the expansion DAG of $G_1$ for source
+$s$ consists of two disjoint chains
+$r_s\to e_1\to e_2\to\omega_w$ and $r_s\to e_3\to e_4\to\omega_w$. In $G_2$ all waits are
+$1$, so its expansion DAG is the same at $\Delta=1$ and at $\Delta=\infty$: two disjoint
+chains $r_s\to e_1'\to e_2'\to\omega_w$ and $r_s\to e_3'\to e_4'\to\omega_w$. In both DAGs
+no event node other than $r_s$ and $\omega_w$ dominates $\omega_w$: each chain is an
+alternative, so neither chain's internal nodes are on every path. Hence
+$P_{\mathrm{dom}}(s,w)=\varnothing$ in both graphs.
+
+The conclusion does not depend on the convention. At $\Delta=\infty$ the $G_1$ DAG has the
+additional path $r_s\to e_1\to e_4\to\omega_w$, but no event lies on all three paths:
+$e_1$ misses the $e_3e_4$ chain, $e_4$ misses the $e_1e_2$ chain, and $e_2,e_3$ each miss a
+chain. Thus no single event dominates and $P_{\mathrm{dom}}(s,w)$ is still empty.
+
+Now consider actor $a$. In $G_1$, every $s\to w$ path uses an event incident to $a$ (in fact
+all four events are incident to $a$), so removing $a$ destroys both routes and $a$ is a cut
+for $(s,w)$; the multiplicity is $\kappa_a(s,w)=2$, because one must remove one event from
+each chain (at $\Delta=\infty$, the set $\{e_1,e_4\}$ is a minimum hitting set for the three
+paths). In $G_2$, the route $s\to b@1\to w@2$ avoids every event incident to $a$, so
+removing $a$ leaves $s\rightsquigarrow w$ intact and $a$ is not a cut for $(s,w)$; indeed
+$\kappa_a(s,w)=\infty$. The two graphs have the same dominator profile for the pair and
+different actor-cut labels, which proves the claim. The values were checked at both $\Delta$
+values with \texttt{oracle.pair\_cuts} and \texttt{features.kappa\_table} on the
+implementation.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\small
+\caption{The per-pair witness of Proposition~\ref{prop:dom-actor}, with $\Delta=1$. The R1
+row of Table~\ref{tab:examples} is the same stream at $\Delta=\infty$; the dominator chain is
+empty in both conventions, and the multiplicity is unchanged. The multiplicity separates the
+graphs: $a$ is a group cut of size two in $G_1$ and no cut at all in $G_2$. This is the
+formal reason the conservative event-cut approximation misses R1.}
+\label{tab:dom-insufficient}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lp{5.6cm}ccc@{}}
+\toprule
+Graph & Events & $P_{\mathrm{dom}}(s,w)$ & $\kappa_a(s,w)$ & $a$ cut for $(s,w)$?\\
+\midrule
+$G_1$ (R1) & $s\to a@1,\ a\to w@2,\ s\to a@5,\ a\to w@6$ & $\varnothing$ & $2$ & yes\\
+$G_2$ (R6) & $s\to a@1,\ a\to w@2,\ s\to b@1,\ b\to w@2$ & $\varnothing$ & $\infty$ & no\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Proposition~\ref{prop:dom-actor} is the precise statement behind the empirical recall gap of
+Section~\ref{sec:experiments}: the conservative approximation is exact exactly when
+$\kappa=1$, and it misses every pair whose only separators are group cuts with $\kappa\ge2$.
+Table~\ref{tab:dom-insufficient} records the witness. The missing ingredient is not another
+node in the DAG; it is the \emph{number} of events of $S_v$ that a path must use.
+
+\subsection{The multiplicity profile is complete for actor cuts}
+\label{sec:kappa-complete}
+
+\begin{theorem}[Multiplicity completeness for actor cuts]
+\label{thm:kappa-complete}
+Fix $s,w\in V$ with $s\neq w$ and $s\rightsquigarrow^W_\Delta w$. For every actor
+$v\notin\{s,w\}$,
+\[
+v \text{ is an actor cut for } (s,w)
+\quad\Longleftrightarrow\quad
+\kappa_v(s,w)<\infty.
+\]
+Consequently, when $c^0$ is injective on $V$, the multiset $P_\kappa(s,w)$ determines the
+actor-cut labeling of the pair, and the global existential label of $v$ is the disjunction
+over all pairs of the corresponding entry.
+\end{theorem}
+
+\begin{proof}
+By Definition~\ref{def:kappa}, $\kappa_v(s,w)$ is the minimum size of a subset
+$A\subseteq S_v$ that intersects every $s\to w$ path, with value $\infty$ when no such
+subset exists. If $v$ is an actor cut for $(s,w)$, then by Theorem~\ref{thm:a3} the full set
+$S_v$ intersects every path, so the minimum is finite and at most $|S_v|$. Conversely, if
+$\kappa_v(s,w)<\infty$, some $A\subseteq S_v$ intersects every path; since $A\subseteq S_v$,
+removing $v$ removes $A$ and destroys $s\rightsquigarrow w$, so $v$ is an actor cut for
+$(s,w)$ by Definition~\ref{def:actor-cut}. The two directions give the equivalence. The
+multiset $P_\kappa(s,w)$ contains the pair $(\kappa_v(s,w),c^0(v))$; since $c^0$ is
+injective, the entry for $v$ is identified, so the pair labeling is determined. The global
+statement follows by existentially quantifying the pair, which is a disjunction over the
+entries of the profile.
+\end{proof}
+
+\begin{corollary}[When the conservative approximation is exact]
+\label{cor:conservative-exact}
+For a pair $(s,w)$ and actor $v\notin\{s,w\}$, the conservative event-cut approximation
+returns $v$ if and only if $\kappa_v(s,w)=1$. It is exact on the pair exactly when every
+actor cut of the pair has multiplicity one.
+\end{corollary}
+
+\begin{proof}
+The conservative approximation reports $v$ when some event $e\in S_v$ is an event cut for
+$(s,w)$ (Section~\ref{sec:conservative}). By Theorem~\ref{thm:dom-complete}, that happens
+exactly when some single event of $S_v$ lies on every path, which is exactly
+$\kappa_v(s,w)=1$. If $\kappa_v(s,w)>1$, no single event suffices, and the approximation
+misses the pair. The second sentence is the definition of exactness on the pair.
+\end{proof}
+
+Theorem~\ref{thm:kappa-complete} is an \emph{information-content} result, not a
+characterization theorem. Once actor cuts are defined as group separators and the quantity
+$\kappa$ is named, the equivalence $\kappa_v(s,w)<\infty \iff v$ is an actor cut for
+$(s,w)$ is immediate: the profile contains the answer by construction.
+Theorem~\ref{thm:dom-complete} is less tautological because the idom chain is computed
+algorithmically, but it is still a statement that the profile \emph{is} the dominator set.
+Neither theorem is analogous to the static results of Zhang et al., where SPD and RD are
+cheap quantities that do not contain the cut-vertex label and nevertheless determine it. The
+substantive contributions of this paper are elsewhere: the negative results (temporal 1-WL,
+per-node MLPs, and distance-only refinements all fail) and the separation between
+$P_{\mathrm{dom}}$ and $P_\kappa$ on R1 vs.\ R6. A natural open question is whether a
+cheaper, label-free pair profile---bounded disjoint-path counts, or source-aggregated
+quantities rather than the full per-pair table---can still separate the same examples. We do
+not answer it. The profiles are best read as an upper bound on what a pair-relative
+algorithm can know, not as a minimal sufficient statistic. The implementation computes
+$\kappa$ by max-flow in the expansion DAG: every event node incident to $v$ gets capacity
+one, every other node gets
+capacity $|S_v|+1$, and consecutive nodes are connected with capacity $|S_v|+1$. By
+max-flow/min-cut, a cut of value at most $|S_v|$ uses only unit-capacity nodes and is
+therefore a subset of $S_v$; a value of $|S_v|+1$ means no subset of $S_v$ separates the
+pair, and the function returns $\infty$ (\texttt{features.\_kappa\_in\_DAG}). The brute-force
+oracle \texttt{oracle.kappa} enumerates subsets and is used only for auditing.
+
+\subsection{Upper bound: temporal 2-FWL}
+\label{sec:2fwl}
+
+The 2-FWL test is the two-dimensional case of the Weisfeiler--Leman hierarchy
+\cite{cai1992,grohe2017}. The positive results so far are about what the profiles contain. The next question is
+whether they exceed a standard higher-order benchmark. For a fixed source, we show that the
+\emph{boolean} content of the profiles is contained in temporal 2-FWL on the expansion DAG,
+with the source individualized. Concretely, the
+\emph{boolean profile} of a pair $(s,w)$ is the tuple of bits that say, for every event $e$,
+every continuation $a$, and every actor $v$, whether that object is a cut for $(s,w)$; it is
+the indicator version of $P_{\mathrm{dom}}\cup P_\kappa$ and excludes the numeric value of
+$\kappa$.
+
+\begin{definition}[Temporal 2-FWL]
+\label{def:2fwl}
+Fix a source $s$ and let $D=\D^s_{\mathrm{ev}}$ with node set $N$. Add the actors as
+isolated nodes, giving the universe $U=N\cup V$, and let $\mathrm{inc}\subseteq N\times V$
+be the incidence relation ``event node $e$ is incident to actor $v$''. Temporal 2-FWL
+assigns a color $c^\ell(x,y)$ to every ordered pair $(x,y)\in U^2$, initialized with the
+atomic type of $x$ and $y$ (root, sink, event, arc node, actor) and the relations
+$\mathrm{arc}(x,y)$ and $\mathrm{inc}(x,v)$, and refined by
+\[
+c^{\ell+1}(x,y)
+=
+\hash\!\left(
+c^\ell(x,y),\;
+\left\{\!\!\left\{\,
+\bigl(c^\ell(x,z),\,c^\ell(z,y)\bigr)\;:\;z\in U
+\,\right\}\!\!\right\}
+\right).
+\]
+The root $r_s$ is a distinguished constant of the universe, so this is 2-FWL with
+individualization of the source; one run computes the profile for this source only.
+\end{definition}
+
+\begin{theorem}[Boolean profile is bounded by temporal 2-FWL with source individualization]
+\label{thm:2fwl}
+Fix a source $s$ and individualize $r_s$ as in Definition~\ref{def:2fwl}. The following
+predicates are computable from the temporal 2-FWL colors in $O(|N|)$ rounds:
+\begin{enumerate}[label=(\roman*)]
+\item reachability $s\rightsquigarrow w$ for every $w$;
+\item for every event $e$, whether $e$ is an event cut for $(s,w)$;
+\item for every continuation $a$, whether $a$ is a transition cut for $(s,w)$;
+\item for every actor $v$, whether $v$ is an actor cut for $(s,w)$;
+\item for every actor $v$, whether $\kappa_v(s,w)=1$.
+\end{enumerate}
+The numeric value of $\kappa_v(s,w)$ for $\kappa\ge2$ is not claimed. Equivalently, one
+2-FWL run per source computes the boolean profile for that source; the theorem does not
+claim a single run for all sources (Remark~\ref{rem:2fwl-scope}).
+\end{theorem}
+
+\begin{proof}
+The argument has three steps.
+
+\emph{Reachability.} Initialize a boolean $\mathrm{reach}^0(x,y)=1$ iff $x=y$ or
+$\mathrm{arc}(x,y)$. The 2-FWL update can compute
+\[
+\mathrm{reach}^{\ell+1}(x,y)
+=
+\mathrm{reach}^\ell(x,y)
+\;\lor\;
+\exists z\in N\;\bigl(\mathrm{reach}^\ell(x,z)\land \mathrm{arc}(z,y)\bigr),
+\]
+because $\mathrm{reach}^\ell(x,z)$ is a function of the pair color $c^\ell(x,z)$,
+$\mathrm{arc}(z,y)$ is a function of $c^\ell(z,y)$, and the multiset over $z$ in the update
+exposes whether such a $z$ exists. After $\ell$ rounds, $\mathrm{reach}^\ell$ is the set of
+pairs joined by a path of length at most $\ell+1$; since $D$ is acyclic and has $|N|$ nodes,
+$\mathrm{reach}^{|N|-1}$ is the transitive closure. In particular
+$\mathrm{reach}(r_s,\omega_w)$ is available, which gives (i).
+
+\emph{Deletion.} For a removed object $x$ and a node $y$, define the derived boolean
+\[
+R(x,y)=\neg\,\mathrm{blocked}(x,y)\;\land\;
+\bigl(\mathrm{arc}(r_s,y)\;\lor\;\exists z\,(R(x,z)\land\mathrm{arc}(z,y))\bigr),
+\]
+with
+\[
+\mathrm{blocked}(x,y)=
+\begin{cases}
+\ind{y=x}, & x\text{ an event or arc node},\\
+\ind{\mathrm{inc}(y,x)}, & x\text{ an actor},
+\end{cases}
+\]
+as a least fixed point. For an actor $x$, removing the event nodes incident to $x$
+suffices: every arc node whose intermediate actor is $x$ has both endpoint events
+incident to $x$ and becomes isolated. By induction on the round $\ell$, $R^\ell(x,y)$ is
+a function of the 2-FWL color $c^\ell(x,y)$; the base case is part of the initial coloring,
+and the recursive step is exactly the 2-FWL aggregation over $z$ of the pair colors
+$(x,z)$ and $(z,y)$. Every simple path in the DAG has at most $|N|-1$ arcs, so
+$R^{|N|-1}(x,y)$ holds iff there is a path from $r_s$ to $y$ avoiding $x$ (respectively
+avoiding $S_x$). Hence
+\[
+x\text{ dominates }\omega_w
+\iff
+\mathrm{reach}(r_s,\omega_w)\land\neg R(x,\omega_w).
+\]
+Taking $x=e$ gives (ii); taking $x=a_{ij}$ gives (iii).
+
+\emph{Group deletion.} For an actor $v$, the same recursion with
+$\mathrm{blocked}(v,y)=\ind{\mathrm{inc}(y,v)}$ computes reachability in $D-S_v$, so
+\[
+v\text{ is an actor cut for }(s,w)
+\iff
+\mathrm{reach}(r_s,\omega_w)\land\neg R(v,\omega_w),
+\]
+which gives (iv).
+
+\emph{Multiplicity one.} Finally,
+\[
+\kappa_v(s,w)=1
+\iff
+\exists e\;\bigl(\mathrm{inc}(e,v)\land
+\mathrm{reach}(r_s,\omega_w)\land\neg R(e,\omega_w)\bigr).
+\]
+The existential over $e$ is one 2-FWL aggregation for the pair $(v,\omega_w)$:
+$\mathrm{inc}(e,v)$ is a function of $c(v,e)$ and $R(e,\omega_w)$ is a function of
+$c(e,\omega_w)$. This gives (v).
+\end{proof}
+
+\begin{remark}[What the upper bound does not say]
+\label{rem:2fwl-scope}
+Theorem~\ref{thm:2fwl} is an upper bound on the \emph{boolean} profile. It does not say that
+temporal 2-FWL computes the numeric multiplicity $\kappa_v(s,w)$, which is a min-cut value
+and is not known to be definable in two-variable counting logic. The theorem is per source:
+$r_s$ is individualized, and one run computes the profile for that source. It does not
+claim that a single 2-FWL run over the temporal graph computes the profile for all sources.
+The all-sources profile is a ternary relation (source, separator, target); whether it is
+contained in 2-FWL, or requires 3-FWL, is open. It also does not say that
+2-FWL is \emph{sufficient} for the task: the theorem places T-GD-WL below a benchmark, it
+does not show that the benchmark is reachable by a practical architecture. The practical
+claim is the one in Section~\ref{sec:arch}: the boolean profile is realizable by a
+GD-Attention layer with the profile as an edge bias.
+\end{remark}
+
+\subsection{The hierarchy, and what remains open}
+\label{sec:hierarchy}
+
+\begin{proposition}[Proven separations]
+\label{prop:separations}
+The following hold.
+\begin{enumerate}[label=(\roman*)]
+\item $P_{\mathrm{dom}}$ determines event and transition cuts but not actor cuts
+  (Theorems~\ref{thm:dom-complete} and~\ref{prop:dom-actor}).
+\item $P_{\kappa}$ determines actor cuts (Theorem~\ref{thm:kappa-complete}), and
+  $P_{\mathrm{dom}}\cup P_{\kappa}$ determines all three cut notions.
+\item a distance-only refinement does not determine actor cuts
+  (Theorem~\ref{thm:dist-insufficient}); no claim is made for event or transition cuts.
+\item T-GD-WL separates the S9 pair that temporal 1-WL does not, on the global actor-cut
+  task (S9, Theorem~\ref{thm:s9-collision}); this is a separation of the two tests, not a
+  claim that $\kappa$ is the necessary ingredient.
+\item For each fixed source, the boolean profile is contained in temporal 2-FWL with the
+  source individualized (Theorem~\ref{thm:2fwl}); the all-sources version is open.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i), (ii), and (iii) are the cited theorems. For (iv), S9 has the same temporal 1-WL
+signature in both graphs but different global actor-cut labelings, and
+Theorem~\ref{thm:kappa-complete} reads the latter from $P_\kappa$; a function that is
+constant on the WL signature cannot produce two different labelings, so T-GD-WL separates a
+pair that temporal 1-WL does not. The separation is on the global actor-cut task; by
+Remark~\ref{rem:s9-pair}, reachability alone already distinguishes the two graphs, so the
+witness does not identify $\kappa$ as necessary. The comparison is
+between isomorphism-invariant tests: by Lemma~\ref{lem:invariance}, the actor and pair
+colors of T-GD-WL are invariant under actor renaming and order-preserving eid renumbering,
+so the separation is not an artifact of names. (v) is Theorem~\ref{thm:2fwl}.
+\end{proof}
+
+\begin{remark}[No total order]
+\label{rem:no-total-order}
+Proposition~\ref{prop:separations} is a set of separations, not a linear chain. In
+particular we do not claim that $P_{\mathrm{dom}}\cup P_\kappa$ dominates
+$P_{\mathrm{dist}}$, or that temporal 2-FWL is strictly stronger than the profile: the
+containment in Theorem~\ref{thm:2fwl} is one-directional. The honest picture is a partial
+order with three incomparable or incompletely compared components, and the only strict
+separations are the ones proved. Two clarifications. First,
+Theorems~\ref{thm:dom-complete} and~\ref{thm:kappa-complete} are information-content
+statements: $P_\kappa$ contains the actor-cut label by construction and $P_{\mathrm{dom}}$
+is the dominator set by construction; they are not cheap characterizations in the spirit of
+SPD/RD. Second, S9 separates temporal 1-WL from a per-pair profile, including plain
+reachability (Remark~\ref{rem:s9-pair}); it does not show that $\kappa$ is necessary.
+\end{remark}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Cost of the components of T-GD-WL. $n=|V|$, $N=|E|$, $A$ is the number of
+continuation arcs ($A\le N^2$), and $\mathrm{MF}$ is the cost of one max-flow on the
+expansion DAG. ``Implemented'' means the component exists in the repository and is tested;
+``proposed'' means it is defined here but not wired into a training loop.}
+\label{tab:complexity}
+\begin{tabular}{@{}p{4.2cm}p{3.4cm}p{3.3cm}p{1.9cm}@{}}
+\toprule
+Component & Implementation & Cost & Status\\
+\midrule
+Expansion DAG (one source) & \texttt{build\_dag} & $O(N+A)$ & implemented\\
+Dominator tree (one source) & \texttt{immediate\_\allowbreak dominators} & $O(NA)$ worst, near-linear & implemented\\
+Event/transition cuts (all targets) & \texttt{source\_cuts} & $O(N+A)$ after idom & implemented\\
+All sources, event/transition & loop over \texttt{source\_cuts} & $O(n(N+A))$ & implemented\\
+$\kappa$ for one actor & \texttt{kappa\_flow} & one $\mathrm{MF}$ & implemented\\
+$\kappa$ for all actors, one pair & \texttt{kappa\_table} & $n\cdot\mathrm{MF}$ & implemented\\
+Full $P_\kappa$ table & not materialized & $\Theta(n^3)$ entries & proposed\\
+T-GD-WL refinement & not wired & $O(Rn^2)$ hashes & proposed\\
+Global actor readout \eqref{eq:global-readout} & not wired & $O(n^3d)$ & proposed\\
+Temporal GD-Attention & not implemented & $O(Rn^2d)$ & proposed\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:complexity} is deliberately blunt about status. The structural components
+are implemented and audited; the joint algorithm and the neural architecture are proposals.
+This matters for reading the experiments: the numbers in Section~\ref{sec:experiments} come
+from the MLP baseline, not from T-GD-WL. The role of T-GD-WL in this paper is to explain
+\emph{why} the baseline fails and \emph{what} a correct architecture would have to compute.
+
+\begin{remark}[Why not just use the profile as a feature?]
+\label{rem:why-not-feature}
+A practitioner could object that the profile is already a feature, so the WL refinement is
+unnecessary. For the pair task, that objection is correct: the pair label is a function of
+$P(s,w)$, and a per-pair classifier can read it. The refinement matters for the
+\emph{global} task and for \emph{inductive} prediction. The global label of an actor $v$ is
+a disjunction over pairs, and a per-node model that never sees pair information cannot
+compute it (Theorem~\ref{thm:mlp-s9}). The refinement transports that information in two
+steps, and it matters which step carries what. After one round,
+$c^1(v)=\hash\bigl(c^0(v),\{\!\!\{(P(v,u),c^0(u))\}\!\!\}\bigr)$ contains the
+\emph{row} $P(v,\cdot)$, that is, the profiles in which $v$ is an endpoint; it does not
+contain the coordinates $\kappa_v(s,w)$ in which $v$ is the separator. After two rounds,
+$c^2(v)$ contains $c^1(s)$ for every $s$, and $c^1(s)$ encodes the row $P(s,\cdot)$; hence
+$c^2(v)$ determines the whole table $\{P(s,w)\}_{s,w}$, including every $\kappa_v(s,w)$ with
+$s,w\neq v$. So the separator information reaches the actor color at round two, through the
+colors of the neighbors, and for $R\ge2$ the global label is a function of $c^R(v)$ alone.
+The per-actor readout \eqref{eq:global-readout} makes the same information available at
+$R<2$; the two routes are redundant by design, and the readout is the one that survives when
+the refinement is truncated. This is the precise sense in which the profiles, not the
+refinement, carry the separator: the refinement only redistributes them.
+The inductive setting is the reason the profiles must be computed from the stream rather
+than looked up: at test time the graph is new, and the profile has to be recomputed. This is
+also why the cost table matters: a profile that costs a max-flow per pair is not free, and a
+practical architecture will need either a cheaper approximation or a learned surrogate. We
+return to this in Section~\ref{sec:conclusion}.
+\end{remark}
+
+% ============================================================
+\section{Model Architecture and Implementation}
+\label{sec:arch}
+% ============================================================
+
+This section has two halves that must not be confused. The first half specifies
+\emph{Temporal GD-Attention}, the neural architecture that is intended to realize T-GD-WL.
+It is a proposal: it is defined by equations, its expressivity is stated as a theorem, and
+it is \emph{not} trained in this paper. The second half documents the model that \emph{is}
+trained, \texttt{ActorEventMLP}, a per-node/per-event MLP over causal features with no
+message passing. The experiments of Section~\ref{sec:experiments} are results for the second
+model. The gap between the two is the object of study, not an implementation detail.
+
+\subsection{Temporal GD-Attention}
+\label{sec:tgdatten}
+
+Fix a temporal graph $G$, a window $W$, and a wait $\Delta$. For every actor $v$ let
+$x_v\in\R^{20}$ be the implemented actor feature vector of Section~\ref{sec:features-impl},
+and for every event $e$ let $x_e\in\R^{19}$ be the event feature vector. Let
+$\varphi(v,u)\in\R^{d_\varphi}$ be an embedding of the pair profile $P(v,u)$ of
+Definition~\ref{def:pair-profile}. The embedding is the only place where cut information
+enters, and it is computed from the stream, not from labels:
+\begin{align}
+\varphi_{\mathrm{dist}}(v,u) &= \mathrm{MLP}_{\mathrm{dist}}\bigl(P_{\mathrm{dist}}(v,u)\bigr),
+\label{eq:phi-dist}\\
+\varphi_{\mathrm{dom}}(v,u) &=
+  \sum_{x\in P_{\mathrm{dom}}(v,u)} \mathrm{MLP}_{\mathrm{lab}}\bigl(\mathrm{lab}(x)\bigr),
+\label{eq:phi-dom}\\
+\varphi_{\kappa}(v,u) &=
+  \sum_{z\in V\setminus\{v,u\}}
+  \mathrm{MLP}_{\kappa}\bigl(\kappa_z(v,u),c^0(z)\bigr),
+\label{eq:phi-kappa}\\
+\varphi(v,u) &= \bigl[\varphi_{\mathrm{dist}}(v,u);\,
+  \varphi_{\mathrm{dom}}(v,u);\,\varphi_{\kappa}(v,u)\bigr].
+\label{eq:phi}
+\end{align}
+Both sums in \eqref{eq:phi} are permutation-invariant because the underlying objects are a set
+(the dominator chain) and a multiset (the multiplicity profile). In the existence
+construction, take $\mathrm{MLP}_{\mathrm{lab}}$ and $\mathrm{MLP}_{\kappa}$ to output one-hot
+codes over the finite sets of labels and of pairs $(\kappa_z,c^0(z))$ that occur, padded to a
+common width; then each sum is the indicator or count vector of its object, which is
+injective on that finite set. With the canonical labels of Definition~\ref{def:dom-profile},
+the construction is invariant under actor renaming and order-preserving eid renumbering.
+There is no fixed coordinate order and no separate permutation-invariant variant.
+
+A Temporal GD-Attention layer updates actor states $h_v^{(\ell)}\in\R^{d}$ by a
+profile-biased attention mechanism in the style of graph attention
+\cite{velickovic2018gat}:
+\begin{align}
+q_v &= W_Q h_v^{(\ell)}, \qquad k_u = W_K h_u^{(\ell)}, \qquad v_u = W_V h_u^{(\ell)},
+\label{eq:qkv}\\
+s_{vu} &= \frac{q_v^\top k_u}{\sqrt{d}} + w_\varphi^\top \varphi(v,u) + b_{\mathrm{dir}},
+\label{eq:score}\\
+\alpha_{vu} &= \frac{\exp(s_{vu})}{\sum_{u'\in V\setminus\{v\}}\exp(s_{vu'})},
+\label{eq:softmax}\\
+m_v &= \Bigl[\,
+  \sum_{u\in V\setminus\{v\}} \alpha_{vu}\, v_u
+  \;;\;
+  \sum_{u\in V\setminus\{v\}}
+  \mathrm{MLP}_{\mathrm{msg}}\bigl(\varphi(v,u),h_u^{(\ell)}\bigr)
+  \Bigr],
+\label{eq:message}\\
+h_v^{(\ell+1)} &=
+  h_v^{(\ell)} +
+  \mathrm{MLP}_{\mathrm{upd}}\bigl([h_v^{(\ell)}; m_v]\bigr),
+\label{eq:update}
+\end{align}
+with $h_v^{(0)}=\mathrm{MLP}_{\mathrm{in}}(x_v)$, learned $W_Q,W_K,W_V$, and learned bias
+$b_{\mathrm{dir}}$. In the existence construction, $\mathrm{MLP}_{\mathrm{msg}}$ outputs a
+one-hot code over the finite set of pair types $(\varphi(v,u),h_u^{(\ell)})$ that occur, so
+the second block of \eqref{eq:message} is the vector of multiplicities of those types and
+carries the multiset exactly. The attention average is an additional feature. We omit layer
+normalization \cite{ba2016layernorm} in the existence theorem; with $\mathrm{LN}$, the theorem
+needs the explicit hypothesis that $\mathrm{LN}$ is injective on the finite set of pre-LN
+vectors (Section~\ref{sec:neural-equiv}). The pair readout is
+\begin{equation}
+\pi(s,w) = \mathrm{MLP}_{\mathrm{out}}\bigl([h_s^{(R)}; h_w^{(R)}; \varphi(s,w)]\bigr),
+\label{eq:pair-readout}
+\end{equation}
+and the global readout aggregates the pair profiles into a per-actor state
+\begin{equation}
+z_v = \frac{1}{n^2}\sum_{\substack{s,w\in V\setminus\{v\}\\ s\neq w}}
+  \mathrm{MLP}_{\mathrm{glob}}\bigl(\kappa_v(s,w),\,h_s^{(R)},\,h_w^{(R)}\bigr),
+\qquad
+\hat{y}_v = \mathrm{MLP}_{\mathrm{act}}\bigl([h_v^{(R)}; z_v]\bigr),
+\label{eq:global-readout}
+\end{equation}
+where $\kappa_v(s,w)$ is the actor-indexed entry of the multiplicity profile: the readout is
+given the labeled profile table, which is equivariant by Lemma~\ref{lem:invariance}. The entry
+is mapped to a reserved symbol when it is $\infty$ or when the pair is not reachable, and the
+empty sum is taken to be zero. When $c^0$ is injective on $V$, the same entry is also
+determined by the multiset $P_\kappa(s,w)$. The readout
+is per actor because the label is: a graph-level state shared by all actors cannot select the
+coordinate that belongs to $v$ once the actor states coincide, and the implemented global
+features can be row-wise identical, so coincidence is not hypothetical. The price is a
+readout of cost $O(n^3d)$---one pass over the pair table per actor---which is the same order
+as $P_\kappa$ itself and is recorded in Table~\ref{tab:complexity}.
+The event head is deliberately simple: $\hat{y}_e=\mathrm{MLP}_{\mathrm{ev}}(x_e)$, because
+event cuts are already complete from the dominator profile and do not require pair
+aggregation. A richer event head could attend to the chain, but it is not needed for the
+expressivity statement.
+
+\begin{remark}[Why attention and not plain message passing]
+\label{rem:why-attention}
+The profile $\varphi(v,u)$ is a \emph{pair} object: it depends on both endpoints. A plain
+GNN layer aggregates messages indexed by the neighbor $u$ only, so it would have to store
+the pair information in the node state and hope that the readout can recover it. Attention
+with the pair bias \eqref{eq:score} makes the pair object an explicit input to the weight,
+which is exactly the GD-WL mechanism of Zhang et al.\ with the distance replaced by the
+profile. The multiset $\{\!\!\{(P(v,u),c(u))\}\!\!\}$ of the T-GD-WL update is carried by
+the unnormalized second block of \eqref{eq:message}: with an injective $\varphi$ and an
+$\mathrm{MLP}_{\mathrm{msg}}$ that outputs a one-hot code for each pair type on the finite
+set, the sum is the count vector of the multiset. The attention average is an additional
+feature; it is not the source of injectivity.
+\end{remark}
+
+\subsection{Neural equivalence with T-GD-WL}
+\label{sec:neural-equiv}
+
+The following theorem is the bridge between the combinatorial algorithm and the
+architecture. It is an existence result under exact arithmetic and unbounded width. It is
+\emph{not} a statement about training, and it is not a statement about the baseline.
+
+\begin{theorem}[Neural equivalence, non-uniform version]
+\label{thm:neural-equiv}
+Let $\mathcal{G}$ be a finite set of temporal graphs with profiles computed exactly, and fix
+$R\ge0$. There exists a Temporal GD-Attention network with $R$ layers, exact profile
+embeddings \eqref{eq:phi}, and width polynomial in $n$ and in the number of distinct
+profile values on $\mathcal{G}$, such that for every $G\in\mathcal{G}$:
+\begin{enumerate}[label=(\roman*)]
+\item the actor states $h_v^{(R)}$ induce the same partition of $V$ as the T-GD-WL colors
+  $c^R(v)$ of Definition~\ref{def:tgdwl-sig};
+\item the pair readout $\pi(s,w)$ is injective on the T-GD-WL pair colors $\rho(s,w)$;
+\item the global readout \eqref{eq:global-readout} computes the global actor-cut label of
+  every actor, that is,
+  \[
+  \hat{y}_v > 0
+  \quad\Longleftrightarrow\quad
+  \exists\, s,w\in V\setminus\{v\},\ s\neq w:\ \kappa_v(s,w)<\infty,
+  \]
+  the existential quantification over pairs of the pair labels of
+  Theorem~\ref{thm:kappa-complete}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+The proof is an induction on the round $\ell$, in the style of the GD-WL simulation
+arguments of Zhang et al.\ \cite{zhang2023biconnectivity}. The only non-standard ingredient
+is the profile bias.
+
+\emph{Base.} On the finite set $\mathcal{G}$, the initial colors $c^0(v)$ take finitely many
+values. Choose $\mathrm{MLP}_{\mathrm{in}}$ to be injective on the finite set of feature
+vectors $\{x_v\}$; this is possible because a one-hidden-layer ReLU network with enough
+units interpolates any finite set. Then $h_v^{(0)}$ determines $c^0(v)$.
+
+\emph{Inductive step.} Assume $h_u^{(\ell)}$ determines $c^\ell(u)$ for every $u$, and that
+$\varphi$ is injective on the finite set of profiles that occur. The T-GD-WL update is a
+hash of the pair $(c^\ell(v), \{\!\!\{(P(v,u),c^\ell(u))\}\!\!\})$. The layer computes the
+multiset with the second block of \eqref{eq:message}: choose
+$\mathrm{MLP}_{\mathrm{msg}}$ to map each distinct pair $(\varphi(v,u),h_u^{(\ell)})$ to a
+distinct standard basis vector, padded to the layer width. Then the unnormalized sum is the
+vector of multiplicities of the pair types, which is injective on the multiset. The score
+\eqref{eq:score} and the attention average are additional features; they are not used for
+injectivity. The update \eqref{eq:update} is a residual MLP with no
+LayerNorm, so $\mathrm{MLP}_{\mathrm{upd}}$ can implement any function on the finite set of
+pairs $(h_v^{(\ell)}, m_v)$ that occurs. Hence $h_v^{(\ell+1)}$ determines
+$c^{\ell+1}(v)$.
+
+\emph{Readout.} After $R$ rounds, $\varphi(s,w)$ is injective on the finite set of pair
+profiles and $h_s^{(R)},h_w^{(R)}$ determine the colors, so
+$\mathrm{MLP}_{\mathrm{out}}$ can implement the hash $\rho(s,w)$ on the finite set, which
+gives (ii).
+
+\emph{Global label.} By Theorem~\ref{thm:kappa-complete}, for every ordered pair $(s,w)$ with
+$s,w\notin\{v\}$ the indicator $\kappa_v(s,w)<\infty$ is exactly the actor-cut label of $v$
+for that pair. On the finite set $\mathcal{G}$, choose $\mathrm{MLP}_{\mathrm{glob}}$ to output
+that indicator (with the reserved symbol for $\infty$ and for unreachable pairs) and
+$\mathrm{MLP}_{\mathrm{act}}$ to threshold $z_v>0$. Then \eqref{eq:global-readout} computes
+exactly the disjunction, which gives (iii). Equivalently, for $R\ge2$, Remark~\ref{rem:why-not-feature} shows that $c^R(v)$
+already determines the whole pair table and hence the label; the per-actor readout is what
+makes the claim hold for $R<2$ as well. Neither route needs to invert a permutation-invariant
+graph state, which is why the readout is indexed by $v$.
+
+Together with the induction on $\ell$, this gives (i)--(iii).
+\end{proof}
+
+\begin{remark}[What the theorem assumes and what it does not]
+\label{rem:equiv-scope}
+The theorem is non-uniform: the network may depend on $\mathcal{G}$ through the width and
+through the finite-set interpolation, and it assumes exact real arithmetic. It also assumes
+that $\varphi$ is computed exactly; in a real implementation $\varphi$ is a learned or
+hand-coded approximation, and the theorem says nothing about the approximation error. What
+the theorem does establish is that the architecture is \emph{expressive enough} for the
+profile: there is no architectural obstruction, only a learning and approximation problem.
+The construction uses the canonical labels of Definitions~\ref{def:dom-profile}
+and~\ref{def:kappa-profile}; the non-uniformity is in the finite-set interpolation and the
+width, not in the use of names. By Lemma~\ref{lem:invariance}, the resulting colors are
+invariant under actor renaming and order-preserving eid renumbering. The baseline of
+Section~\ref{sec:baseline} has an architectural obstruction, which is why
+Theorem~\ref{thm:mlp-s9} applies to it.
+\end{remark}
+
+\subsection{The implemented baseline: \texttt{ActorEventMLP}}
+\label{sec:baseline}
+
+The trained model is a pair of independent MLPs, one over actor features and one over event
+features. It has no message passing, no memory, no attention, and no profile input. Its
+forward pass is
+\begin{equation}
+\hat{y}_v = f_A(x_v), \qquad \hat{y}_e = f_E(x_e),
+\label{eq:mlp}
+\end{equation}
+where $f_A:\R^{20}\to\R$ and $f_E:\R^{19}\to\R$ are two-hidden-layer ReLU MLPs with hidden
+width $64$ and a scalar output (\texttt{dl/models.py}, class \texttt{ActorEventMLP},
+helper \texttt{\_mlp}). The two heads are trained jointly but do not interact; the actor
+prediction for $v$ depends only on $x_v$, and the event prediction for $e$ depends only on
+$x_e$. This is the precise sense in which Theorem~\ref{thm:mlp-s9} applies.
+
+\paragraph{Loss.}
+For a batch of graphs, let $a_i$ and $m^a_i$ be the actor logits and mask, and $b_j$ and
+$m^b_j$ the event logits and mask. The loss is
+\begin{equation}
+\mathcal{L}
+=
+\frac{\sum_i m^a_i\,\mathrm{BCE}_{\omega_A}(a_i,y^a_i)}{\sum_i m^a_i}
++
+\frac{\sum_j m^b_j\,\mathrm{BCE}_{\omega_E}(b_j,y^b_j)}{\sum_j m^b_j},
+\label{eq:loss}
+\end{equation}
+with $\mathrm{BCE}_\omega$ the binary cross-entropy with \texttt{pos\_weight}
+$\omega=\mathrm{clip}(N_{\mathrm{neg}}/N_{\mathrm{pos}},1,10)$ computed separately for the
+actor and event labels (\texttt{dl/train.py}, \texttt{\_pos\_weight};
+\texttt{dl/metrics.py}, \texttt{masked\_bce}). The clipping at $10$ prevents a rare positive
+class from dominating the gradient.
+
+\paragraph{Optimization.}
+The optimizer is Adam \cite{kingma2015adam} with learning rate $10^{-2}$ and full-batch
+updates. The E1 protocol
+(\texttt{train\_model}) runs at most $2{,}000$ epochs, evaluates every $25$ epochs, and
+stops when the validation exact accuracy has not improved for $250$ epochs; the best
+validation state is restored. The E6 protocol (\texttt{train\_overfit}) runs up to
+$2{,}500$ epochs on the fit set, evaluates every $100$ epochs, and stops early when exact
+accuracy reaches $1.0$ or after $800$ stale epochs. Both protocols use hidden width $64$
+and two layers. The exact numbers are in Section~\ref{sec:experiments}.
+
+\paragraph{Exact accuracy.}
+A graph counts as correct only if every actor bit and every event bit matches
+(\texttt{dl/metrics.py}, \texttt{exact\_graph\_correct}). This is stricter than per-node
+accuracy and is the primary metric. The F1 helper \texttt{binary\_f1} returns $0$ when there
+are no positive labels, even for a perfect all-negative prediction; this convention explains
+several zeros in the E1 tables and is stated explicitly there.
+
+\subsection{The implemented features}
+\label{sec:features-impl}
+
+The features are computed by \texttt{dl/features.py}. They are \emph{causal}: the stream is
+first restricted to $t\le t_{\max}$ by \texttt{snapshot}, and no feature uses an event after
+$t_{\max}$. Table~\ref{tab:features} lists the 20 actor and 19 event features. The module
+docstring is explicit that nothing in the file uses a cut label, a
+dominator, or $\kappa$; the features are label-free summaries of the observed stream. This
+is what makes the E1/E6 results a test of what local causal information can do, rather than
+a test of label leakage.
+
+\begin{table}[t]
+\centering
+\small
+\caption{The 20 actor features (\texttt{ACTOR\_COLUMNS}) and the 19 event features
+(\texttt{EVENT\_COLUMNS}) of \texttt{dl/features.py}. All features are computed after the
+$t_{\max}$ cutoff. The ``source/target'' features are zero in the global task, where no
+source or target is marked. Squashing is $x\mapsto x/(1+|x|)$; degrees use $\log(1+x)$.}
+\label{tab:features}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.5cm}p{2.6cm}p{3.8cm}p{0.5cm}p{2.6cm}p{3.8cm}@{}}
+\toprule
+\# & Actor feature & Meaning & \# & Event feature & Meaning\\
+\midrule
+1 & \texttt{is\_source} & $v=s$ & 1 & \texttt{t} & squashed timestamp\\
+2 & \texttt{is\_target} & $v=w$ & 2 & \texttt{gap} & gap to previous event\\
+3 & \texttt{out\_deg} & $\log(1+|\{e:\mathrm{tail}(e)=v\}|)$ & 3 & \texttt{gap\_u} & gap at the tail actor\\
+4 & \texttt{in\_deg} & $\log(1+|\{e:\mathrm{head}(e)=v\}|)$ & 4 & \texttt{gap\_v} & gap at the head actor\\
+5 & \texttt{deg} & out $+$ in degree & 5 & \texttt{out\_deg\_u} & tail out-degree so far\\
+6 & \texttt{out\_nbrs} & distinct out-neighbors & 6 & \texttt{in\_deg\_v} & head in-degree so far\\
+7 & \texttt{in\_nbrs} & distinct in-neighbors & 7 & \texttt{deg\_u} & tail total degree\\
+8 & \texttt{first\_t} & first incident time & 8 & \texttt{deg\_v} & head total degree\\
+9 & \texttt{last\_t} & last incident time & 9 & \texttt{src\_out} & events leaving $s$\\
+10 & \texttt{silence} & $t_{\max}-$ last time & 10 & \texttt{tgt\_in} & events entering $w$\\
+11 & \texttt{arrival} & earliest arrival from $s$ & 11 & \texttt{n\_actors} & $\log(1+n)$\\
+12 & \texttt{arrival\_ok} & arrival is finite & 12 & \texttt{u\_source} & tail is $s$\\
+13 & \texttt{reaches\_target} & some event to $w$ & 13 & \texttt{v\_target} & head is $w$\\
+14 & \texttt{forward\_gap} & min enter/exit gap to $w$ & 14 & \texttt{u\_target} & tail is $w$\\
+15 & \texttt{forward\_ok} & gap $\le\Delta$ & 15 & \texttt{v\_source} & head is $s$\\
+16 & \texttt{n\_actors} & $\log(1+n)$ & 16 & \texttt{from\_source} & reachable from $s$\\
+17 & \texttt{src\_out} & out-degree of $s$ & 17 & \texttt{to\_target} & reaches $w$\\
+18 & \texttt{tgt\_in} & in-degree of $w$ & 18 & \texttt{delta\_inf} & $\Delta=\infty$\\
+19 & \texttt{delta\_inf} & $\Delta=\infty$ & 19 & \texttt{delta\_norm} & squashed $\Delta$\\
+20 & \texttt{delta\_norm} & squashed $\Delta$ & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two design choices deserve comment. First, the actor features include the earliest arrival
+from $s$ (\texttt{arrival}) and a forward gap (\texttt{forward\_gap}), which are the only
+features that carry temporal reachability; they are computed by
+\texttt{core\_features.earliest\_arrival} and \texttt{actor\_forward\_gaps}. They are
+\emph{not} the profile: they summarize one scalar per actor, not the dominator chain or the
+multiplicity profile. Second, the event features include \texttt{from\_source} and
+\texttt{to\_target}, which mark whether the event lies on some $s\to w$ route; this is a
+local reachability bit, not a cut label. The gap between these features and the profile is
+exactly the gap that Section~\ref{sec:limits} measures.
+
+\subsection{Implementation status}
+\label{sec:status}
+
+Table~\ref{tab:status} lists every component, its file or symbol, whether it is implemented
+and tested, and whether it feeds a reported number.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Implementation status. ``Tested'' means covered by the repository test suite or by
+the deterministic checks of Section~\ref{sec:checks}. The last four rows are proposals or
+placeholders and are not used for any reported number.}
+\label{tab:status}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{4.2cm}p{4.1cm}p{3.3cm}p{2.9cm}@{}}
+\toprule
+Component & File / symbol & Status & Used in results\\
+\midrule
+Temporal graph, events, hash & \texttt{tgbiconn/\allowbreak temporal\_\allowbreak graph.py} & implemented, tested & yes\\
+Expansion DAG & \texttt{expansion.py}, \texttt{build\_dag} & implemented, tested & yes\\
+Dominators, idom labels & \texttt{dominators.py} & implemented, tested & yes\\
+Exact actor cuts (oracle) & \texttt{biconnectivity.\allowbreak exact\_\allowbreak actor\_\allowbreak cuts} & implemented, tested & labels only\\
+Conservative actor cuts & \texttt{biconnectivity.\allowbreak conservative\_\allowbreak actor\_\allowbreak cuts} & implemented, tested & yes (baseline)\\
+$\kappa$ by max-flow & \texttt{features.kappa\_flow} & implemented, tested & yes (audit)\\
+Incremental dominators & \texttt{incremental.\allowbreak Incremental\allowbreak Dominators} & implemented, tested & benchmark\\
+Temporal 1-WL & \texttt{dl/temporal\_wl.py} & implemented, tested & S9, search\\
+S9 counterexample & \texttt{dl/counterexample.py} & implemented, tested & S9\\
+Causal features & \texttt{dl/features.py} & implemented, tested & E1, E6\\
+\texttt{ActorEventMLP} & \texttt{dl/models.py} & implemented, trained & E1, E6\\
+Training loops & \texttt{dl/train.py} & implemented, tested & E1, E6\\
+T-GD-WL refinement & this paper, Algorithm~\ref{alg:tgdwl} & proposed & no\\
+Temporal GD-Attention & this paper, \eqref{eq:update} & proposed & no\\
+TGN / TGAT baseline & \texttt{dl/tgn.py} & placeholder & no\\
+Real-world datasets & --- & not executed & no\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The TGN placeholder.}
+\texttt{dl/tgn.py} defines \texttt{TemporalMessagePassing}, a module with a message encoder, a
+GRU cell, and a projection, but its \texttt{forward} method returns
+\texttt{torch.zeros(b, n, hidden)} and ignores its inputs. It is a placeholder, not a
+baseline. No result in this paper is a TGN result, and the S9 corollary is a statement about
+the MP-TGN class, not about the placeholder. We flag this because the file name and the
+class name are easy to misread as an implemented TGN.
+
+\paragraph{Label-free versus oracle-only.}
+The features and the profiles are label-free: they are computed from the stream, the window,
+and $\Delta$. The oracle (\texttt{tgbiconn/oracle.py}) computes the ground-truth cuts by
+brute force and is used only to produce labels and to audit the fast algorithms. No oracle
+output is an input to any model. The distinction matters for the E1/E6 interpretation: a
+model that fails is failing on label-free information, not because it was denied the answer.
+
+\subsection{What is trained, and what is only proposed}
+\label{sec:trained-vs-proposed}
+
+The reader should keep the following ledger in mind for Section~\ref{sec:experiments}.
+\begin{itemize}
+\item \textbf{Trained:} \texttt{ActorEventMLP} on the 20/19 causal features, with the loss
+  \eqref{eq:loss}, the Adam protocol above, and the E1/E6 splits. Every reported accuracy and
+  F1 comes from this model.
+\item \textbf{Computed but not trained:} the structural core (dominators, exact cuts,
+  conservative cuts, $\kappa$), temporal 1-WL, and the S9 labels. These produce labels,
+  audits, and the counterexample, not learned predictions.
+\item \textbf{Proposed and not executed:} T-GD-WL as a joint algorithm, Temporal
+  GD-Attention, and the real-data protocols. Their theorems are about the definitions, and
+  their empirical evaluation is future work.
+\end{itemize}
+
+% ============================================================
+\section{Experiments}
+\label{sec:experiments}
+% ============================================================
+
+This section reports what was executed. It has two kinds of evidence: deterministic
+correctness checks of the structural core, and the E1/E6 learning results for
+\texttt{ActorEventMLP}. It also reports the WL search and the conservative recall, which are
+properties of the algorithms rather than of a trained model. The section ends with an
+explicit list of what was not executed, because the boundary is part of the claim.
+
+\subsection{Correctness checks and reproducibility}
+\label{sec:checks}
+
+The fast algorithms are audited against brute force on random streams. Table~\ref{tab:checks}
+summarizes the checks stored in \texttt{results/metrics/}. The audit comprises $18{,}798$
+\emph{comparisons}, not $18{,}798$ independent instances: $3{,}084$ on $100$ random streams
+plus $100$ static graphs, $6{,}012$ on $40$ streams, and $9{,}702$ on $100$ sequences. In
+total there are $340$ distinct streams, graphs, or sequences and $920$ stream--$\Delta$
+configurations, with zero failures. In addition, $409$ unit and integration tests pass in
+$5.95$ seconds on the development machine. The checks are the reason the labels used to
+train and evaluate the MLP can be trusted; they are not a performance result.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Comparisons of the structural core. Each row compares a fast implementation
+against a brute-force oracle or against \texttt{networkx}. ``Instances'' counts distinct
+streams, static graphs, or sequences; a stream can be reused across checks and values of
+$\Delta$. The totals are $3{,}084$ (random), $6{,}012$ (features), and $9{,}702$
+(incremental), i.e., $18{,}798$ comparisons over $340$ distinct instances ($920$
+stream--$\Delta$ configurations) with zero failures.}
+\label{tab:checks}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lllrr@{}}
+\toprule
+Script & Check & Instances & Comparisons & Failures\\
+\midrule
+\texttt{02\_random\_checks.py} & conservative $\subseteq$ exact actor cuts & $100$ streams & 400 & 0\\
+ & exact actor cuts vs.\ oracle & $100$ streams & 400 & 0\\
+ & event cuts vs.\ oracle & $100$ streams & 400 & 0\\
+ & idom vs.\ \texttt{networkx} & $100$ streams & 1{,}384 & 0\\
+ & T1 vs.\ articulation points & $100$ static graphs & 100 & 0\\
+ & transition cuts vs.\ oracle & $100$ streams & 400 & 0\\
+\midrule
+\texttt{08\_features\_check.py} & criticality vs.\ brute force & $40$ streams & 120 & 0\\
+ & dominance vs.\ \texttt{source\_cuts} & $40$ streams & 432 & 0\\
+ & $\kappa$ flow vs.\ oracle & $40$ streams & 5{,}460 & 0\\
+\midrule
+\texttt{05\_incremental\_check.py} & incremental idom vs.\ recomputation & $100$ sequences & 4{,}851 & 0\\
+ & incremental cuts vs.\ recomputation & $100$ sequences & 4{,}851 & 0\\
+\midrule
+ & \textbf{total} & \textbf{340 unique (920 configs)} & \textbf{18{,}798} & \textbf{0}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two qualifications matter. First, the random checks use $100$ streams and four values of
+$\Delta$; they are strong evidence of correctness on the generator's support, not a proof
+for all temporal graphs. Second, the comparison ``exact actor cuts vs.\ oracle'' confronts
+two implementations of the same definition, a fast one and a brute-force one. It validates
+the implementation against the formal definition, not the definition itself; the definition
+is supported by the proofs in Sections~\ref{sec:prelim} and~\ref{sec:tgdwl}. The checks are
+the empirical guard against implementation drift, not a substitute for the proofs.
+
+\subsection{E1: pair and global exact accuracy}
+\label{sec:e1}
+
+\paragraph{Protocol.}
+E1 uses $120$ synthetic graphs: $20$ each from S1 (T-Hourglass), S2 (T-Cycle), S4 (T-Chain),
+and S5 (T-Diamond), plus $40$ S9 graphs ($20$ triangles and $20$ cycles). The split is a
+two-fold hold-out by mechanism and side, with split seed $42$. S1, S2, and S4 use the same
+$14/3/3$ train/validation/test split in both folds. In fold A, S5 trains on the
+\texttt{order} block and tests on the \texttt{delta} block, and S9 trains on triangles and
+tests on the cycle; fold B swaps the assignments. Within each fold, every graph appears in
+exactly one of the train, validation, or test sets.
+For each task (pair and global) and each fold, five model seeds $\{0,1,2,3,4\}$ are trained,
+for $10$ runs per task. Training uses the E1 protocol of Section~\ref{sec:baseline}: at most
+$2{,}000$ epochs, evaluation every $25$, patience $250$, hidden width $64$, Adam with
+learning rate $10^{-2}$. The pair task marks the queried source and target; the global task
+does not. The aggregate excludes S9, which is reported separately because it is the
+counterexample.
+
+\paragraph{Label conventions.}
+\begin{sloppypar}
+The pair task uses \texttt{graph.labels}, i.e.\
+\texttt{oracle.pair\_cuts(stream,\allowbreak $\Delta$,\allowbreak source,\allowbreak target)}
+for the marked pair; the global task uses \texttt{graph.global\_labels}, i.e.\
+\texttt{oracle.actor\_cuts} and \texttt{oracle.event\_cuts} over all ordered pairs. Event labels are not filtered:
+\texttt{oracle.event\_cuts} prefers a non-trivial witness and falls back to a trivial one,
+then \texttt{oracle.trivial\_event\_cuts} flags the result. Thus the E1 global event labels
+and the global counts in Table~\ref{tab:examples} include trivial-by-degree cuts, while the
+E1 pair labels contain only event cuts for the queried pair. E6 uses the pair labels only
+(via \texttt{synthetic.relabel}), so its event counts are for the queried pair, not for the
+global event-cut set.
+\end{sloppypar}
+
+\begin{table}[t]
+\centering
+\small
+\caption{E1 aggregate excluding S9 ($10$ runs per task: $2$ folds $\times$ $5$ model seeds).
+Exact accuracy requires every actor and event bit of a graph to be correct. ``Weighted''
+uses the per-run test composition (S1/S2/S4 have $3$ graphs each and S5 has $10$, so $19$
+graphs per run); ``macro'' gives each family equal weight. Intervals are $95\%$ cluster
+bootstrap intervals over unique test graphs (S1/S2/S4 $n=3$, S5 $n=20$), not over runs. The
+actor F1 is high in the global task while exact accuracy is low because the existential
+actor labels are dense and the model still misses at least one bit per graph.}
+\label{tab:e1-aggregate}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Task & Weighted exact (\%) & Macro exact (\%) & Actor F1 (\%) & Event F1 (\%)\\
+\midrule
+Pair & $47.9$ $(46.3$--$49.5)$ & $74.7$ $(73.2$--$76.0)$ & $56.3$ $(45.8$--$67.4)$ & $34.0$ $(26.6$--$41.9)$\\
+Global & $27.4$ $(20.0$--$34.2)$ & $43.3$ $(31.7$--$54.2)$ & $95.6$ $(90.0$--$99.1)$ & $55.1$ $(52.7$--$57.5)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{e1_accuracy_by_family.png}
+\caption{Exact graph-level accuracy by family (E1, excluding S9 in the aggregate). Bars are
+means over $10$ runs; error bars are $95\%$ cluster-bootstrap intervals over unique test
+graphs. The S9 panel has no error bars: it is a theorem check, not a statistical estimate.}
+\label{fig:e1-family}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\caption{E1 by family, exact accuracy and F1 (\%). S1, S2, and S4 have $3$ unique test
+graphs, repeated in both folds; S5 has $20$ unique test graphs ($10$ per run). S9 is not
+part of this table: it is a theorem check and is reported separately. The zeros in S1-pair
+event F1 and S2-pair actor F1 are the \texttt{binary\_f1} convention: there are no positive
+labels of that type in the family, and the helper returns $0$ even for a perfect
+all-negative prediction. Exact accuracy is the primary metric for those cells.}
+\label{tab:e1-family}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& & \multicolumn{3}{c}{Pair} & \multicolumn{3}{c}{Global}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Family & $n_{\text{unique}}$ & Exact & Actor F1 & Event F1 & Exact & Actor F1 & Event F1\\
+\midrule
+S1 T-Hourglass & $3$ & $100.0$ & $100.0$ & $0.0$ & $16.7$ & $100.0$ & $0.0$\\
+S2 T-Cycle & $3$ & $100.0$ & $0.0$ & $0.0$ & $56.7$ & $100.0$ & $96.2$\\
+S4 T-Chain & $3$ & $96.7$ & $99.9$ & $100.0$ & $100.0$ & $100.0$ & $100.0$\\
+S5 T-Diamond & $20$ & $2.0$ & $47.0$ & $34.7$ & $0.0$ & $91.7$ & $45.8$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Exact accuracy (\%) of the trained MLP against trivial and structural baselines on
+the same test graphs and masks as E1. ``All-negative'' and ``all-positive'' set every actor
+and event bit to the same value; ``best constant'' is the best of the four actor/event
+constant combinations. ``Conservative'' is the structural baseline: conservative actor cuts
+plus exact event cuts (defined for the global task only). The conservative baseline is
+sound but incomplete for actors; the exact event head is polynomial.}
+\label{tab:e1-baselines}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Family & Task & MLP & All-negative & All-positive & Best constant & Conservative\\
+\midrule
+S1 & Pair & $100.0$ & $0.0$ & $0.0$ & $0.0$ & ---\\
+S2 & Pair & $100.0$ & $100.0$ & $0.0$ & $100.0$ & ---\\
+S4 & Pair & $96.7$ & $0.0$ & $100.0$ & $100.0$ & ---\\
+S5 & Pair & $2.0$ & $0.0$ & $0.0$ & $0.0$ & ---\\
+\midrule
+S1 & Global & $16.7$ & $0.0$ & $0.0$ & $0.0$ & $0.0$\\
+S2 & Global & $56.7$ & $0.0$ & $0.0$ & $0.0$ & $100.0$\\
+S4 & Global & $100.0$ & $0.0$ & $0.0$ & $0.0$ & $100.0$\\
+S5 & Global & $0.0$ & $0.0$ & $0.0$ & $0.0$ & $100.0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{S9 is reported as a consistency check of Theorem~\ref{thm:mlp-s9}, not as a
+statistical estimate; no confidence intervals are attached. Global: the features collide
+and the labels are all-zero on the triangles versus all-one on the cycle, so $0\%$ is the
+theorem's prediction. Pair: all $40$ variants have the same pair labels on both sides,
+$\{\text{actors}:\varnothing,\text{events}:\{0\}\}$; the $0\%$ is a transfer failure of the
+event head, not a label-distribution shift.}
+\label{tab:s9-e1}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Task & Side & Exact (\%) & Actor F1 (\%) & Event F1 (\%)\\
+\midrule
+Pair & both sides & $0.0$ & $0.0$ & $0.0$\\
+Global & triangles & $0.0$ & $0.0$ & $66.7$\\
+Global & cycle & $0.0$ & $0.0$ & $52.5$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{E1 by fold (excluding S9) and the S5 blocks. These are descriptive run-level
+summaries, not graph-level confidence intervals; the intervals shown are over runs and are
+not used for inference. The S5 blocks also change $\Delta$: \texttt{order} uses
+$\Delta=\infty$ and \texttt{delta} uses $\Delta=2$, so the block split confounds mechanism
+and wait.}
+\label{tab:e1-folds}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Slice & Pair exact & Pair actor F1 & Global exact & Global actor F1\\
+\midrule
+Fold A & $48.4$ $(45.5$--$51.3)$ & $81.0$ & $26.3$ & $98.2$\\
+Fold B & $47.4$ $(47.4$--$47.4)$ & $31.6$ & $28.4$ $(24.8$--$32.0)$ & $93.0$\\
+S5 order (pair) & $0.0$ & $0.0$ & --- & ---\\
+S5 delta (pair) & $4.0$ & $94.0$ & --- & ---\\
+S5 order (global) & --- & --- & $0.0$ & $86.7$\\
+S5 delta (global) & --- & --- & $0.0$ & $96.7$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reading the numbers.}
+Table~\ref{tab:e1-aggregate} gives two aggregates. The weighted number answers what fraction
+of the graphs in a run is correct; the macro number gives each family equal weight. Because
+S5 contributes $10$ of the $19$ non-S9 test graphs in every run and has $20$ unique graphs
+overall, the weighted aggregate is dominated by S5. We therefore treat the per-family
+results and the macro average as the primary summary and the weighted number as a
+composition-dependent secondary one.
+
+Table~\ref{tab:e1-family} breaks the result down by family. S1, S2, and S4 have only $3$
+unique test graphs, repeated in both folds, so each graph moves their exact accuracy by about
+$33$ percentage points. Wilson intervals on those $3$ graphs are correspondingly wide: pair
+S1 and S2 $100\%$ $[43.8,100]$, S4 $96.7\%$ $[41.0,99.9]$, S5 $2.0\%$ $[0.2,19.3]$; global
+S1 $16.7\%$ $[1.8,69.0]$, S2 $56.7\%$ $[15.6,90.2]$, S4 $100\%$ $[43.8,100]$, and S5 $0\%$
+$[0,16.1]$. These intervals describe the tested graphs; they are not an estimate of
+performance on a broader population.
+
+\paragraph{Trivial baselines change the reading.}
+Table~\ref{tab:e1-baselines} adds the baselines that the aggregate alone hides. In S2-pair,
+the all-negative predictor also reaches $100\%$, so the model's $100\%$ is trivial. In
+S4-pair, the all-positive predictor reaches $100\%$ and the model reaches $96.7\%$, i.e.\ it
+is below the trivial constant. S1-pair is the only clear pair success: both constants score
+$0\%$ and the model scores $100\%$. In the global task all constant predictors score $0\%$
+exact, because the positive sets are nonempty and mixed. The structural baseline
+(conservative actors plus exact events) scores $100\%$ on S2, S4, and S5, and $0\%$ on S1.
+The MLP beats it only on S1-global ($16.7\%$ versus $0\%$), ties it on S4-global, and loses
+on S2-global ($56.7\%$ versus $100\%$) and S5-global ($0\%$ versus $100\%$). The high global
+actor F1 ($95.6\%$ weighted) is inflated by the dense existential actor labels: an
+all-positive actor head already has a high F1, so the actor F1 is not evidence of structural
+understanding. The exact accuracy and the structural baseline are the meaningful
+comparisons.
+
+\paragraph{S1-global detects a group cut, but S9 does not.}
+In S1-global the actor F1 is $100\%$ and exact accuracy is $16.7\%$, while S1 has no
+positive event labels. If the event head predicted all negative, exact accuracy would be
+$100\%$; it is not, so the event head produces false positives in at least five of the six
+test graphs. The actor head does find $b$, the unique group cut with $\kappa=2$, using local
+degree and temporal-position features. This separates two mechanisms. S1 shows that a group
+cut of multiplicity two can be detected from local features; S9 shows a different failure,
+an exact symmetry under the bijection $\phi$ that no per-node function can break. The S9
+limitation is not evidence that group information is absent in general.
+
+\paragraph{S5 is a transfer failure, not a capacity failure.}
+The S5 hold-out confounds three changes: it trains on one block and tests on the other
+(\texttt{order} versus \texttt{delta}), it changes $\Delta$ ($\infty$ versus $2$), and it
+tests out of distribution. A control with both blocks present in train and test, split
+$14/2/4$ stratified by block and five model seeds, gives $100\%$ pair exact accuracy and
+$50\%$ global exact accuracy on four test graphs (actor F1 $100\%$ in both tasks; event F1
+$100\%$ pair and $90\%$ global). Thus the features and the MLP can fit the S5 pair task when
+the block and the wait are in distribution. The E1 failure on S5 is a failure to transfer
+across the block/$\Delta$ split, not a demonstration that the local features cannot represent
+the mechanism.
+
+\paragraph{S9 is a theorem check, not a statistical result.}
+S9 is excluded from the aggregate and carries no confidence intervals. In the global task,
+Theorem~\ref{thm:mlp-s9} predicts the failure: the actor feature rows collide under $\phi$
+and the labels are all-zero on the triangles versus all-one on the cycle, so $0\%$ on both
+sides is a consistency check. An overfit run on all $40$ E1 variants with three model seeds
+reaches mean exact accuracy $5.0\%$ (maximum $15.0\%$) and a final loss of $0.925$; even
+training on both sides does not fit the two graphs, which is the theorem's point. In the pair
+task the labels are identical on both sides, so the $0\%$ is a transfer failure of the event
+head, not a label-distribution shift. The global event F1 ($59.6\%$ overall) is explained by
+the base rate: the triangle side has six positive events out of twelve, so an all-positive
+event head already scores $2/3$ there, while the cycle side has twelve positives and the
+fitted head recovers about half (triangles $66.7\%$, cycle $52.5\%$). The event head does not
+solve the task; the actor side is the failure that the theorem isolates.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{e1_f1_actor_event.png}
+\caption{Actor and event F1 for E1 (excluding S9). Error bars are $95\%$
+cluster-bootstrap intervals over unique test graphs, not over runs.}
+\label{fig:e1-f1}
+\end{figure}
+
+\paragraph{What the aggregate does and does not show.}
+The aggregate is a lower bound for a feature-based model, not an upper bound for temporal
+GNNs. The clear positive results are narrower than the raw table suggests: S1-pair and
+S4-global are the cases where the model beats the trivial baselines, S2-pair is trivial,
+S4-pair is below the all-positive constant, S2-global is below the structural baseline, and
+S5 is a transfer failure across the block/$\Delta$ split. S9 is a theorem check, not an
+empirical discovery. The model has no message passing and no profile; its failures do not
+transfer to TGNs or to Temporal GD-Attention. A TGN or a Temporal GD-Attention could in
+principle do better, but this paper does not train either, and the comparison is not made.
+
+\subsection{E6: sensitivity of labels to the wait \texorpdfstring{$\Delta$}{Delta}}
+\label{sec:e6}
+
+\paragraph{Protocol.}
+E6 uses $40$ graphs, $10$ from each of S1, S2, S4, and S5, and evaluates the same stream at
+$\Delta\in\{0,1,2,5,\infty\}$. The split is $24$ train, $8$ validation (together $32$ fit),
+and $8$ test, with split seed $42$ and three model seeds. Training uses
+\texttt{train\_overfit} for up to $2{,}500$ epochs, hidden width $64$, and the same loss.
+This is \emph{not} a robustness-to-$\Delta$ experiment. The model receives $\Delta$ as a
+feature (\texttt{delta\_inf}, \texttt{delta\_norm}) and is trained and tested at the same
+$\Delta$; the result measures in-distribution fit at each wait, not transfer from one wait
+to another. The labels themselves are a generator property and can be read without training.
+
+\begin{table}[t]
+\centering
+\small
+\caption{E6 label sensitivity. ``Graphs w/ actor cuts'' and ``w/ event cuts'' count the $40$
+generated graphs whose queried pair $(s,w)$ has at least one actor or event cut (pair
+labels, not global labels). ``Differ from $\infty$'' counts graphs whose pair labels change
+relative to $\Delta=\infty$. The longest continuation wait in these families is $4$ (the
+S5 \texttt{delta} block has $s\to b$ at $1$ and $b\to w$ at $5$), so $\Delta=5$ already
+admits every continuation and coincides with $\Delta=\infty$ by construction.}
+\label{tab:e6-labels}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$\Delta$ & Graphs w/ actor cuts & w/ event cuts & Differ from $\infty$ & Test w/ cuts\\
+\midrule
+$0$ & $0$ & $0$ & $26$ & $0$\\
+$1$ & $30$ & $20$ & $4$ & $6$\\
+$2$ & $30$ & $20$ & $4$ & $6$\\
+$5$ & $26$ & $16$ & $0$ & $5$\\
+$\infty$ & $26$ & $16$ & $0$ & $5$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{E6 model fit at the same $\Delta$ used in training, over all $8$ test graphs.
+``Exact non-empty'' restricts to test graphs with at least one positive cut. The standard
+deviations are $0.0$ across the three model seeds for every entry; with only $8$ test graphs
+and deterministic full-batch fitting, this is a small-benchmark observation, not a general
+stability claim. No entry measures transfer to a different $\Delta$.}
+\label{tab:e6-model}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$\Delta$ & Exact & Exact non-empty & Actor F1 & Event F1\\
+\midrule
+$0$ & $1.000$ & --- & $0.000$ & $0.000$\\
+$1$ & $1.000$ & $1.000$ & $0.750$ & $0.500$\\
+$2$ & $1.000$ & $1.000$ & $0.750$ & $0.500$\\
+$5$ & $0.875$ & $1.000$ & $0.625$ & $0.375$\\
+$\infty$ & $0.875$ & $1.000$ & $0.625$ & $0.375$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reading the numbers.}
+$\Delta=0$ is degenerate, not vacuous: a single event still makes its endpoints reachable,
+and paths of several events remain possible when all of them share a timestamp. What
+disappears on these streams is every continuation: a continuation $e_i\to e_j$ needs
+$\tau(e_j)-\tau(e_i)\le 0$, while $e_i\prec e_j$ forces $\tau(e_j)\ge\tau(e_i)$, so the
+timestamps must be equal; the E6 streams contain no such continuation. Consequently the
+queried pairs are not reachable and their pair labels are empty, so exact accuracy is $1.0$
+for the all-negative predictor. This is not evidence of learning, and
+Table~\ref{tab:e6-model} marks it as such. Trivial event cuts for single events may still
+exist in the global labeling, but they do not enter these pair labels. $\Delta=1$ and
+$\Delta=2$ produce the same cut counts and the same model metrics; the model fits every
+non-empty test graph ($1.000$ exact non-empty) at the same $\Delta$, and the F1 is below one
+because the empty test graphs receive false positives. $\Delta=5$ and $\Delta=\infty$
+produce identical labels on this benchmark (zero graphs differ from $\infty$), so the
+$0.875$ exact accuracy is the same function evaluated on the same labels; the errors are
+again on empty graphs. The practical lesson is about the generator, not about robustness:
+the wait saturates at $4$ on these families, so $\Delta=5$ is already $\Delta=\infty$, and
+$\Delta=0$ is a degenerate regime that should not be reported as a success. A true
+robustness test would train at one $\Delta$ and test at another (a $5\times5$ transfer
+matrix); that experiment was not executed, and the current table does not support a
+robustness claim. The project plan also listed timestamp jitter and spurious or missing
+events under E6; the executed script varies only $\Delta$, so those variants are not
+reported here.
+
+\subsection{WL search and conservative recall}
+\label{sec:approx}
+
+Table~\ref{tab:wlsearch} in Section~\ref{sec:wlsearch} reports the WL search; we summarize
+the interpretation here. With distinct timestamps, no temporal 1-WL collision was found among
+$4{,}305$ reachable pair-relative graphs; with ties, one group was ambiguous, and adding the
+event identifier removed the ambiguity. This is a stress test, not a proof of
+non-collision. The S9 global collision is the constructive counterpart.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Recall of the conservative event-cut approximation against the exact actor cuts,
+over $200$ random streams per $\Delta$ (\texttt{scripts/04\_approximation\_error.py}). The
+approximation is sound (no false positives) but misses every group cut with $\kappa\ge2$;
+R1 is the canonical miss.}
+\label{tab:approx}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$\Delta$ & Exact actor cuts & Conservative & Missed & Recall\\
+\midrule
+$0$ & $21$ & $16$ & $5$ & $0.7619$\\
+$1$ & $69$ & $54$ & $15$ & $0.7826$\\
+$2$ & $90$ & $71$ & $19$ & $0.7889$\\
+$\infty$ & $102$ & $78$ & $24$ & $0.7647$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:approx} reports the recall. It is stable around $0.76$--$0.79$ across $\Delta$,
+which is what Corollary~\ref{cor:conservative-exact} predicts: the misses are group cuts, and
+their frequency does not vanish as the wait grows. The approximation is still useful as a
+cheap sound filter, but it cannot be the final answer for actor cuts. The exact oracle is
+exponential in the worst case; the $\kappa$ flow is the polynomial replacement for the pairs
+that matter.
+
+\subsection{Incremental maintenance}
+\label{sec:incremental}
+
+\texttt{tgbiconn.\allowbreak incremental.\allowbreak Incremental\allowbreak Dominators} maintains the dominator tree under event
+insertion and recomputes the affected labels. A development benchmark over streams of $200$ to
+$2{,}000$ events showed large constant-factor speedups over full recomputation, but wall-clock
+timings depend on the machine and the Python build. We therefore do not report the speedup
+factors as a headline result; the benchmark can be rerun with
+\texttt{scripts/\allowbreak 06\_\allowbreak incremental\_\allowbreak benchmark.\allowbreak py}. The correctness of the incremental
+structure is checked separately: $4{,}851$ idom checks and $4{,}851$ cut checks, zero failures
+(Table~\ref{tab:checks}).
+
+\subsection{What was not executed}
+\label{sec:notexecuted}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Experiments and baselines that are specified but not executed. They are future
+work, not negative results. The E-numbers follow the project plan
+(\texttt{plans/04\_dados\_e\_experimentos.md}).}
+\label{tab:notexecuted}
+\begin{tabular}{@{}p{2.0cm}p{6.2cm}p{4.8cm}@{}}
+\toprule
+Item & What it would test & Status\\
+\midrule
+Real data & generalization beyond synthetic families & not executed; no dataset loader\\
+E2 & ablations: features, window, sources, level, attention & not executed\\
+E3 & link prediction on real benchmarks & not executed\\
+E4 & interpretative case study (SocioPatterns, temporal betweenness
+\cite{tsalouchidou2020temporal,buss2020temporal}) & not executed\\
+E5 & efficiency and scale, including a PINT comparison & not executed; only the incremental note\\
+E7 & negative controls: random features, shuffled dominance, static topology & not executed\\
+T-GD-WL & the algorithm of Section~\ref{sec:tgdwl} & proposed, not wired\\
+Temporal GD-Attention & the architecture of Section~\ref{sec:arch} & proposed, not trained\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The absence of real-data and TGN experiments is the main limitation of the empirical claim.
+The paper's contribution is the structural theory and the counterexample, and the E1/E6
+results are a characterization of a deliberately weak baseline. We state this plainly rather
+than implying a comparison that was not run.
+
+\subsection{Threats to validity}
+\label{sec:threats}
+
+\paragraph{Construct validity.}
+The synthetic families are small and hand-designed. S1, S2, S4, and S5 isolate specific
+mechanisms, but they are not a random sample of temporal graphs, and the E1 accuracy is not
+an estimate of performance on real streams. The S9 counterexample is a single pair of
+six-actor graphs; its role is theoretical, not statistical.
+
+\paragraph{Internal validity.}
+The features are causal and label-free, and the oracle is used only for labels and audits.
+The split is by graph, so there is no leakage of a graph's events across train and test. The
+main internal risk is the F1 convention: a zero can mean either a bad model or an empty
+positive set, and we flag every such cell. Exact accuracy avoids the ambiguity and is the
+primary metric.
+
+\paragraph{External validity.}
+The model is a per-node MLP with no message passing. Its failures do not transfer to TGNs or
+to Temporal GD-Attention, and its successes do not either. The theoretical results are about
+the definitions and the proposed algorithm; the experiments are about the baseline. The gap
+is intentional and is the reason the paper separates the two.
+
+\paragraph{Statistical validity.}
+E1 has two folds and five model seeds, but S1, S2, and S4 test the same $3$ unique graphs in
+both folds. Treating the $10$ runs as independent observations is pseudo-replication: each
+unique graph moves exact accuracy by about $33$ percentage points in those families. The
+aggregate intervals in Table~\ref{tab:e1-aggregate} are therefore cluster-bootstrap
+intervals over unique test graphs, and the per-family Wilson intervals use the unique graph
+counts. The S1/S2/S4 intervals remain very wide because $n=3$; they should not be read as
+general uncertainty about the families. The macro average is the safer aggregate, but it
+still averages four hand-designed families rather than sampling a population. S9-global is
+a theorem check and carries no interval. E6 has three seeds and reports zero standard
+deviation on every entry, which reflects the $8$-graph test set and the deterministic
+full-batch fitting, not a general claim of stability; it also trains and tests at the same
+$\Delta$ and is not a robustness experiment. The WL search is a random stress test with a
+fixed generator, not a proof.
+
+% ============================================================
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+% ============================================================
+
+We asked what graph biconnectivity becomes when the graph is a stream of timestamped events.
+The answer is not a translation of the static theory. Temporal reachability is directed,
+time-dependent, and non-transitive, and the three static characterizations---vertex deletion,
+pair certificates, and block-cut trees---split into three different temporal notions. The
+key object is the actor cut, a \emph{group} of events rather than a single node:
+$v$ separates $s$ from $w$ when the set $S_v$ of events incident to $v$ dominates the target
+in the expansion DAG, and the relevant quantity is the multiplicity $\kappa_v(s,w)$, the
+minimum number of events of $S_v$ that every path must use. This single observation explains
+both the positive and the negative results: event and transition cuts are single-node
+dominators and are captured by the idom chain, while actor cuts are group dominators and
+require $\kappa$.
+
+On the expressivity side, the paper proves three negative results and three positive ones.
+Temporal 1-WL, and every MP-TGN bounded by it, collides on S9, two temporal triangles versus
+a temporal 6-cycle, although the
+global actor-cut labels are disjoint; a per-node MLP cannot fit the global task on S9 even
+with the implemented causal features; and a distance-only refinement is not actor-cut
+expressive, because on the T1 reduction it is SPD-WL, whose wheel/double-cycle counterexample
+we transfer. On the positive side, the dominator profile carries the information needed to
+determine event and transition cuts, the $\kappa$ profile carries the information needed to
+determine actor cuts, and the boolean content of the profiles is contained in temporal 2-FWL
+with source individualization (one run per source). These are information-content results:
+the profiles are constructed to contain the labels, and the contribution is the negative side
+and the R1/R6 separation, not the completeness statements themselves. The resulting
+algorithm, T-GD-WL, is a distance--dominator--multiplicity WL whose three components have
+provably different power.
+
+The empirical part is deliberately modest. The structural core is implemented and audited:
+$18{,}798$ comparisons over $340$ distinct streams/graphs ($920$ stream--$\Delta$
+configurations) with zero failures, plus $409$ tests. The trained model is
+\texttt{ActorEventMLP}, a per-node/per-event MLP over $20$ actor and $19$ event causal
+features with no message passing. On E1 it reaches $47.9\%$ weighted (and $74.7\%$ macro)
+pair exact accuracy and $27.4\%$ weighted (and $43.3\%$ macro) global exact accuracy,
+excluding S9. These aggregates are dominated by S5, which contributes $10$ of the $19$
+non-S9 test graphs per run; the per-family results and the trivial baselines are the
+meaningful comparison. S9-global is a theorem check, not a statistical result, and S9-pair
+has identical labels on both sides. E6 shows that $\Delta=0$ makes the queried pair labels
+empty on these streams and that $\Delta=5$ coincides with $\Delta=\infty$ because the
+longest wait is four; it does not measure robustness to $\Delta$. These numbers are a lower
+bound for a feature-based model, not an upper bound for temporal GNNs, and we have been
+explicit about the difference.
+
+\paragraph{Limitations.}
+The main limitation is that T-GD-WL and Temporal GD-Attention are proposed, not implemented
+or trained. The neural equivalence theorem is non-uniform, assumes exact arithmetic and
+unbounded width, and says nothing about learnability or approximation error. The $\kappa$
+profile costs a max-flow per pair and actor, so the full $n^3$ table is not practical; the
+implementation computes it lazily. The semantic temporal block-cut tree is open: the paper
+formalizes the local group-dominator notion but does not construct the global tree, because
+the appropriate temporal Menger variant is not known. The S9 limitation is stated for
+MP-TGNs; walk-aggregating models such as PINT are not covered. The empirical evaluation uses
+small synthetic graphs, a single split seed for E1, three seeds for E6, and no real data. The
+TGN file in the repository is a placeholder, and no TGN, TGAT, or PINT baseline was trained.
+
+\paragraph{Future work.}
+Five directions follow directly.
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Implement T-GD-WL and Temporal GD-Attention.} The structural pieces exist; the
+  missing work is wiring the profile computation into a training loop and learning the
+  profile embeddings. The first experiment should be S9 and S5, where the baseline is at
+  zero and the theory predicts a difference.
+\item \textbf{Make $\kappa$ differentiable or amortized.} A max-flow is not differentiable,
+  but the min-cut value can be relaxed (entropic regularization, or a learned surrogate
+  trained on exact $\kappa$). The cost table in Section~\ref{sec:tgdwl} shows why this is the
+  bottleneck.
+\item \textbf{Temporal Menger and the semantic block-cut tree.} The naive temporal Menger
+  statement is false \cite{berman1996,kempe2002}, and temporal separators are computationally
+  hard in general \cite{zschoche2020}. The open problem is not to prove the naive equivalence
+  but to determine which notion of temporal disjointness (vertex, event, strict, non-strict)
+  admits a min--max theorem, and whether it yields a block-cut tree for actors. This is the
+  main open theoretical item (N1--N14 in \texttt{docs/definitions.md}).
+\item \textbf{Real data and strong baselines.} The synthetic families isolate mechanisms, but
+  the claim that temporal biconnectivity matters in practice requires real streams and a
+  comparison with TGN \cite{rossi2020tgn}, TGAT \cite{xu2020tgat}, and PINT
+  \cite{souza2022pint}. The protocols are specified in
+  \texttt{plans/04\_dados\_e\_experimentos.md} and were not executed.
+\item \textbf{Streaming and deletion.} The incremental structure handles insertion. Deletion
+  is harder because removing an event can invalidate dominators globally; a fully dynamic
+  algorithm, or a sliding-window approximation with guarantees, is needed for deployment.
+\end{enumerate}
+
+The broader lesson is that biconnectivity is a useful stress test for temporal expressivity
+precisely because it is not a local property. The static theory tells us to look for
+separators; the temporal theory tells us that the separator may be a \emph{set} indexed by an
+actor, and that the right invariant is a multiplicity, not a distance. We hope the formulation
+and the counterexample are useful even before the proposed architecture is trained.
+
+% ============================================================
+\bibliographystyle{plain}
+\bibliography{references}
+
+% ============================================================
+\appendix
+% ============================================================
+
+\section{Proof Details}
+\label{app:proofs}
+
+This appendix collects the details that are sketched in the main text. The proofs of
+Lemma~\ref{lem:a1-a2}, Theorem~\ref{thm:a3}, Theorem~\ref{thm:t1}, and
+Proposition~\ref{prop:nonmonotone} are already complete in Section~\ref{sec:prelim}; the
+proof of Theorem~\ref{thm:s9-collision} is complete in Section~\ref{sec:limits}; we do not
+repeat them.
+
+\subsection{Dominator chain equals dominator set}
+\label{app:dom-chain}
+
+\begin{lemma}
+\label{lem:dom-chain}
+In a flow graph with root $r$, for every node $y$ reachable from $r$,
+\[
+\Dom(y)=\{\text{ancestors of }y\text{ in the dominator tree, including }y\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $T$ be the dominator tree, with $\idom(x)$ the parent of $x$, and let
+$D(y)=\{x:x\text{ dominates }y\}$.
+
+We first record that $D(y)$ is totally ordered by dominance. Suppose $x,z\in D(y)$ are
+incomparable. Take a simple path $P$ from $r$ to $y$; both $x$ and $z$ lie on $P$, and one
+comes first, say $x$ before $z$. Since $x$ does not dominate $z$, there is a path $Q$ from $r$
+to $z$ avoiding $x$. The concatenation of $Q$ with the suffix of $P$ from $z$ to $y$ is a
+walk from $r$ to $y$ that avoids $x$, and hence contains a path from $r$ to $y$ avoiding $x$:
+$Q$ avoids $x$, and the suffix starts at $z$, so it cannot contain $x$, which occurs before
+$z$ on the simple path $P$. This contradicts $x\in D(y)$. Hence $D(y)$ is a chain, and its largest element other than $y$---the one
+dominated by all the other strict dominators---is exactly $\idom(y)$.
+
+Now let $x$ be an ancestor of $y$ in $T$. If $x=y$ there is nothing to prove; otherwise $x$
+is an ancestor of $\idom(y)$. By induction on the depth in $T$, every path from $r$ to
+$\idom(y)$ passes through $x$. Every path from $r$ to $y$ passes through $\idom(y)$ and then
+through $x$, so $x$ dominates $y$.
+
+Conversely, let $x\in D(y)$ with $x\neq y$. Since $D(y)$ is a chain and $\idom(y)$ is its
+largest element other than $y$, $x$ dominates $\idom(y)$; that is, $x\in D(\idom(y))$.
+Conversely, if $x$ dominates $\idom(y)$, every path from $r$ to $y$ passes through
+$\idom(y)$, hence through $x$, so $x$ dominates $y$. Therefore
+$D(y)\setminus\{y\}=D(\idom(y))$, and induction on the depth in $T$ gives
+$D(y)=\{y\}\cup D(\idom(y))$, the set of ancestors of $y$ in $T$ including $y$.
+\end{proof}
+
+\begin{corollary}
+The strict dominators of $\omega_w$ are exactly the nodes on the chain from
+$\idom(\omega_w)$ to $r_s$ (excluding $r_s$), which is the chain enumerated by
+\texttt{\_ancestors}.
+\end{corollary}
+
+\subsection{Correctness of the max-flow computation of \texorpdfstring{$\kappa$}{kappa}}
+\label{app:kappa-flow}
+
+\begin{lemma}
+\label{lem:kappa-flow}
+In the capacitated network of \texttt{features.\_kappa\_in\_DAG}, the maximum flow from
+$r_s$ to $\omega_w$ is at most $|S_v|$ if and only if some subset of $S_v$ separates
+$s$ from $w$; in that case the value equals $\kappa_v(s,w)$.
+\end{lemma}
+
+\begin{proof}
+Split every node $x$ into $x_{\mathrm{in}}\to x_{\mathrm{out}}$ with capacity $1$ if
+$x\in S_v$ and capacity $k+1$ otherwise, where $k=|S_v|$; connect
+$x_{\mathrm{out}}\to y_{\mathrm{in}}$ with capacity $k+1$ for every arc $x\to y$. By the
+max-flow/min-cut theorem \cite{clrs2009}, the maximum flow equals the minimum capacity of an
+$r_s$--$\omega_w$ cut. A cut of capacity at most $k$ cannot use any node of capacity $k+1$,
+so it uses only nodes of $S_v$; its node set is a subset of $S_v$ that intersects every
+path. Conversely, a subset $A\subseteq S_v$ that intersects every path gives a cut of
+capacity $|A|$ by cutting the in/out edges of $A$. Therefore the minimum over subsets of
+$S_v$ equals the maximum flow whenever that flow is at most $k$; if the flow exceeds $k$,
+no subset of $S_v$ separates the pair, and the function returns $\infty$. The value is
+exactly $\kappa_v(s,w)$ by Definition~\ref{def:kappa}.
+\end{proof}
+
+\subsection{Round count for the 2-FWL upper bound}
+\label{app:2fwl-rounds}
+
+\begin{lemma}
+\label{lem:2fwl-rounds}
+On a DAG with $|N|$ nodes, the transitive-closure iteration of
+Theorem~\ref{thm:2fwl} reaches the full closure after $|N|-1$ rounds.
+\end{lemma}
+
+\begin{proof}
+Let $\mathrm{reach}^\ell(x,y)$ be the predicate after $\ell$ rounds. We show by induction
+that it holds exactly when there is a path from $x$ to $y$ of length at most $\ell+1$. The
+base is $\ell=0$: $\mathrm{reach}^0$ is the reflexive-transitive closure of the arc relation
+for paths of length at most one. For the step, $\mathrm{reach}^{\ell+1}$ adds one arc to a
+path of length at most $\ell+1$, giving paths of length at most $\ell+2$. In a DAG, every
+simple path has at most $|N|-1$ arcs, and every path can be made simple without changing its
+endpoints (removing a cycle only shortens it). Hence after $|N|-1$ rounds the predicate is
+exactly reachability.
+\end{proof}
+
+The same bound applies to the deletion recursion $R$ of Theorem~\ref{thm:2fwl}: it also
+adds one arc per round, and every simple path in a DAG has at most $|N|-1$ arcs.
+
+\subsection{Why the numeric \texorpdfstring{$\kappa$}{kappa} is not claimed for 2-FWL}
+\label{app:kappa-2fwl}
+
+Theorem~\ref{thm:2fwl} proves the boolean threshold $\kappa_v(s,w)=1$ for a fixed source.
+The general value is a minimum over subsets, i.e., a min-cut cardinality. Two-variable
+counting logic can express reachability and disjointness of a fixed number of paths, but it
+is not known to express arbitrary min-cut values; a reduction from exact counting would be
+needed, and we do not have one. The safe statement is the one in the theorem: for each fixed
+source, the boolean profile is below 2-FWL, and the numeric profile is left open.
+
+The theorem is per source. The all-sources profile is a ternary relation (source, separator,
+target), and its position in the $k$-FWL hierarchy is open. In particular, we do not claim
+that a single 2-FWL run computes the full profile; 3-FWL may be needed.
+
+\section{Algorithms and Complexity}
+\label{app:algorithms}
+
+\subsection{Dominators on the expansion DAG}
+\label{app:dom-alg}
+
+The implementation uses the Cooper--Harvey--Kennedy algorithm \cite{cooper2006}, a
+simplification of Lengauer--Tarjan \cite{lengauer1979} that is particularly simple on a DAG.
+It sets $\idom(r_s)=r_s$ and initializes every other $\idom$ to a sentinel, then makes a
+single pass over the nodes in topological order (the order \texttt{dag.topo}), setting
+\[
+\idom(x)=\mathrm{intersect}\bigl(\idom(x),\,\idom(y)\bigr)
+\]
+for each predecessor $y$ of $x$, where \texttt{intersect} walks the two partial trees to
+their common ancestor. On a DAG, topological order guarantees that every predecessor of $x$
+is processed before $x$, so one pass suffices; the general iterative CHK algorithm, whose
+worst case is $O(|N|\cdot|A|)$, is not what the implementation runs. On the expansion DAGs
+used here the single pass is near-linear. The correctness is checked against
+\texttt{networkx} on $1{,}384$ random instances (Table~\ref{tab:checks}).
+
+\subsection{From dominators to cuts}
+\label{app:cuts-alg}
+
+For each source $s$, after the dominator tree is built, the event and transition cuts for
+every target are read from the idom chain in $O(|N|+|A|)$ total: each node appears on at most
+one root-to-leaf chain per target, and the implementation walks the chain once per reachable
+target. This is the content of Corollary~\ref{cor:source-cuts-exact}. The all-sources cost is
+$O(n(|N|+|A|))$ for the DAG and dominator computations, plus the same for the chain walks.
+
+\subsection{Multiplicity by max-flow}
+\label{app:kappa-alg}
+
+For one actor $v$ and one pair $(s,w)$, the network has $2|N|$ nodes and
+$O(|N|+|A|)$ arcs. Dinic's algorithm \cite{dinic1970} runs in $O(V^2E)$ in the worst case,
+but the capacities here are $1$ on $S_v$ and $k+1$ elsewhere, and the flow is capped at
+$k+1$; the implementation stops as soon as the cap is exceeded. The all-actors query
+\texttt{kappa\_table} reuses the DAG and the reachability vector and performs one flow per
+actor, so its cost is $n$ times the single-flow cost. The brute-force oracle enumerates
+subsets of $S_v$ and is exponential; it is used only for auditing, on small instances.
+
+\subsection{Incremental maintenance}
+\label{app:incremental-alg}
+
+\texttt{IncrementalDominators} appends an event node, adds its outgoing arcs to later events
+and its sink arc, and updates the dominator tree by re-running the iterative computation on
+the affected suffix. The structure is not a fully dynamic algorithm: it supports insertion,
+not deletion. The correctness is checked against full recomputation on $100$ sequences and
+three values of $\Delta$ ($4{,}851$ idom checks and $4{,}851$ cut checks, zero failures).
+
+\section{Reproducibility}
+\label{app:repro}
+
+\paragraph{Environment.}
+Python 3.12 with NumPy \cite{harris2020numpy}, PyTorch \cite{paszke2019pytorch},
+NetworkX \cite{hagberg2008networkx}, \texttt{pytest}, \texttt{matplotlib}, and
+\texttt{pypdf}/\texttt{pymupdf} for the reference PDF. The repository uses a local
+\texttt{venv312}; the exact package versions are in the environment, not pinned in the
+paper.
+
+\paragraph{Commands.}
+\begin{verbatim}
+# tests
+.\venv312\Scripts\python.exe -m pytest -q
+# all deterministic checks
+.\venv312\Scripts\python.exe scripts\00_check_all.py
+# individual checks
+.\venv312\Scripts\python.exe scripts\02_random_checks.py
+.\venv312\Scripts\python.exe scripts\05_incremental_check.py
+.\venv312\Scripts\python.exe scripts\08_features_check.py
+# benchmarks (write to results/raw/)
+.\venv312\Scripts\python.exe scripts\03_scale_benchmark.py
+.\venv312\Scripts\python.exe scripts\06_incremental_benchmark.py
+# WL search and S9
+.\venv312\Scripts\python.exe scripts\11_wl_search.py
+# E1: evaluate, consolidate, baselines, S5 control, figures
+.\venv312\Scripts\python.exe scripts\15_e1_evaluation.py
+.\venv312\Scripts\python.exe scripts\16_consolidate_e1.py
+.\venv312\Scripts\python.exe scripts\19_e1_baselines.py
+.\venv312\Scripts\python.exe scripts\20_e1_s5_control.py
+.\venv312\Scripts\python.exe scripts\18_e1_figures.py
+# E6: label sensitivity to Delta
+.\venv312\Scripts\python.exe scripts\17_e6_robustness.py
+\end{verbatim}
+
+\paragraph{Seeds and splits.}
+E1 uses split seed $42$, model seeds $\{0,1,2,3,4\}$, and the two folds stored in
+\texttt{results/metrics/e1\_runs.json}. E6 uses split seed $42$, model seeds $\{0,1,2\}$,
+and the $24/8/8$ train/validation/test split stored in
+\texttt{results/metrics/e6\_delta\_robustness.json}. The random checks use seeds $20261120$
+(random), $20261125$ (features), and $20261123$ (incremental); the WL search uses the
+generator seed stored in \texttt{results/metrics/wl\_search.json}.
+
+\paragraph{Artifacts.}
+The result JSONs are in \texttt{results/metrics/}; the figures are in
+\texttt{results/figures/}. The paper source is \texttt{paper/main.tex}. The document is
+compiled from \texttt{paper/} with \texttt{pdflatex}, \texttt{bibtex}, and two further
+\texttt{pdflatex} passes (the graphics path also supports the repository root).
+
+\section{Notation}
+\label{app:notation}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}p{3.2cm}p{9.0cm}@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$G=(V,E,\tau)$ & temporal graph; $V$ actors, $E$ events, $\tau(e)$ timestamp\\
+$W=[t_0,t_1]$ & observation window\\
+$\Delta$ & maximum wait between consecutive events\\
+$s\rightsquigarrow^W_\Delta w$ & time-respecting path from $s$ to $w$ in $G|_W$\\
+$S_v$ & set of events incident to actor $v$\\
+$\kappa_v(s,w)$ & minimum $|A|$, $A\subseteq S_v$, meeting every $s\to w$ path\\
+$D^s_{\mathrm{ev}}$ & expansion DAG for source $s$\\
+$\D^s_{\mathrm{ev}}$ & subdivided expansion DAG (arc nodes)\\
+$r_s,\omega_w$ & artificial root and sink\\
+$\idom(x)$ & immediate dominator of $x$\\
+$\Dom(y)$ & set of dominators of $y$\\
+$P_{\mathrm{dist}}$ & $(\delta,\lambda,\eta)$ distance profile\\
+$P_{\mathrm{dom}}$ & dominator chain profile\\
+$P_\kappa$ & multiplicity multiset profile\\
+$P=(P_{\mathrm{dist}},P_{\mathrm{dom}},P_\kappa)$ & temporal pair profile\\
+$\hash(\cdot)$ & deterministic hash (BLAKE2b, 64 bits in the implementation)\\
+$\{\!\!\{\cdot\}\!\!\}$ & multiset\\
+$\ind{\cdot}$ & indicator\\
+$\mathrm{sig}_R$ & WL signature after $R$ rounds\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Claim Ledger}
+\label{app:ledger}
+
+Table~\ref{tab:ledger} is the audit trail: each claim, its status, and the theorem, test, or
+artifact that supports it.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Each claim of the paper with its status and evidence. ``Proved'' means a complete
+proof in the text or appendix; ``tested'' means an implementation audit; ``proposed'' means
+defined but not executed; ``open'' means no proof and no implementation.}
+\label{tab:ledger}
+\begin{tabular}{@{}p{5.4cm}p{2.2cm}p{6.0cm}@{}}
+\toprule
+Claim & Status & Evidence\\
+\midrule
+A1 $\Leftrightarrow$ A2 $\Leftrightarrow$ A3 & proved & Lemma~\ref{lem:a1-a2}, Theorem~\ref{thm:a3}\\
+Transition $\Rightarrow$ event $\Rightarrow$ actor & proved & Proposition~\ref{prop:hierarchy}; R1--R3\\
+T1 static reduction & proved, tested & Theorem~\ref{thm:t1}; 100 checks\\
+Non-monotonicity under $W$ & proved & Proposition~\ref{prop:nonmonotone}; R8a/R8b\\
+S9 temporal 1-WL collision & proved, tested & Theorem~\ref{thm:s9-collision}; rounds 0--7\\
+S9 global labels differ & tested & Table~\ref{tab:s9-labels}; \texttt{wl\_counterexample.json}\\
+Per-node MLP cannot fit S9-global & proved, tested & Theorem~\ref{thm:mlp-s9}; feature equality\\
+Distance-only refinement is not actor-cut expressive & proved & Theorem~\ref{thm:dist-insufficient}\\
+Dominator completeness (event/transition) & proved, tested & Theorem~\ref{thm:dom-complete}\\
+Dominator insufficiency (actor) & proved, tested & Proposition~\ref{prop:dom-actor}; R1/R6\\
+$\kappa$ completeness (actor) & proved, tested & Theorem~\ref{thm:kappa-complete}; 5{,}460 checks\\
+Boolean profile $\le$ temporal 2-FWL (per source) & proved (sketch) & Theorem~\ref{thm:2fwl}; Appendix~\ref{app:2fwl-rounds}\\
+All-sources boolean profile $\le$ 2-FWL & open & Remark~\ref{rem:2fwl-scope}\\
+Numeric $\kappa \le$ 2-FWL & open & Appendix~\ref{app:kappa-2fwl}\\
+T-GD-WL algorithm & proposed & Algorithm~\ref{alg:tgdwl}; not wired\\
+Temporal GD-Attention & proposed & Equations~\eqref{eq:update}--\eqref{eq:global-readout}\\
+Neural equivalence & proved (non-uniform) & Theorem~\ref{thm:neural-equiv}\\
+Global actor label from the per-actor readout & proved (non-uniform) & Theorem~\ref{thm:neural-equiv}(iii)\\
+E1/E6 results & tested & Tables~\ref{tab:e1-aggregate}--\ref{tab:e6-model}\\
+Real data and TGN baselines & not executed & Table~\ref{tab:notexecuted}\\
+Semantic temporal block-cut tree & open & Section~\ref{sec:blockcut}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

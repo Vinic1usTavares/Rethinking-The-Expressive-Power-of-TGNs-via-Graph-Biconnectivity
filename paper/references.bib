@@ -1,11 +1,12 @@
 % References for "Temporal Graph Biconnectivity".
 % Compile from paper/ with: pdflatex main; bibtex main; pdflatex main; pdflatex main
 
-@article{zhang2024biconnectivity,
-  author  = {Zhang, Bohang and Luo, Shengjie and Wang, Liwei and He, Di},
-  title   = {Rethinking the Expressive Power of {GNNs} via Graph Biconnectivity},
-  journal = {arXiv preprint arXiv:2301.09505},
-  year    = {2024}
+@inproceedings{zhang2023biconnectivity,
+  author    = {Zhang, Bohang and Luo, Shengjie and Wang, Liwei and He, Di},
+  title     = {Rethinking the Expressive Power of {GNNs} via Graph Biconnectivity},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2023},
+  note      = {arXiv:2301.09505}
 }
 
 @inproceedings{souza2022pint,
@@ -47,13 +48,12 @@
   year    = {1979}
 }
 
-@article{cooper2001,
-  author  = {Cooper, Keith D. and Harvey, Timothy J. and Kennedy, Ken},
-  title   = {A Simple, Fast Dominance Algorithm},
-  journal = {Software Practice and Experience},
-  volume  = {4},
-  pages   = {1--10},
-  year    = {2001}
+@techreport{cooper2006,
+  author      = {Cooper, Keith D. and Harvey, Timothy J. and Kennedy, Ken},
+  title       = {A Simple, Fast Dominance Algorithm},
+  institution = {Rice University},
+  number      = {TR06-33870},
+  year        = {2006}
 }
 
 @article{menger1927,
@@ -187,9 +187,74 @@
   year      = {2008}
 }
 
-@article{bu2019temporal,
-  author  = {Bu, Jianhua and Sun, Yuxia and Yang, Jianye},
+@article{tsalouchidou2020temporal,
+  author  = {Tsalouchidou, Ioanna and Baeza-Yates, Ricardo and Bonchi, Francesco
+             and Liao, Kewen and Sellis, Timos},
   title   = {Temporal Betweenness Centrality in Dynamic Graphs},
   journal = {International Journal of Data Science and Analytics},
-  year    = {2019}
+  volume  = {9},
+  number  = {3},
+  pages   = {257--272},
+  year    = {2020},
+  doi     = {10.1007/s41060-019-00189-x}
+}
+
+@inproceedings{buss2020temporal,
+  author    = {Bu{\ss}, Sebastian and Molter, Hendrik and Niedermeier, Rolf and Rymar, Maciej},
+  title     = {Algorithmic Aspects of Temporal Betweenness},
+  booktitle = {Proceedings of the 26th ACM SIGKDD International Conference on Knowledge
+               Discovery and Data Mining (KDD)},
+  pages     = {2084--2092},
+  year      = {2020}
+}
+
+@article{berman1996,
+  author  = {Berman, Kenneth A.},
+  title   = {Vulnerability of Scheduled Networks and a Generalization of {M}enger's Theorem},
+  journal = {Networks},
+  volume  = {28},
+  number  = {3},
+  pages   = {125--134},
+  year    = {1996}
+}
+
+@article{kempe2002,
+  author  = {Kempe, David and Kleinberg, Jon and Kumar, Amit},
+  title   = {Connectivity and Inference Problems for Temporal Networks},
+  journal = {Journal of Computer and System Sciences},
+  volume  = {64},
+  number  = {4},
+  pages   = {820--842},
+  year    = {2002},
+  doi     = {10.1006/jcss.2002.1829}
+}
+
+@article{zschoche2020,
+  author  = {Zschoche, Philipp and Fluschnik, Till and Molter, Hendrik and Niedermeier, Rolf},
+  title   = {The Complexity of Finding Small Separators in Temporal Graphs},
+  journal = {Journal of Computer and System Sciences},
+  volume  = {107},
+  pages   = {72--92},
+  year    = {2020}
+}
+
+@article{ford1958,
+  author  = {Ford, Jr., L. R. and Fulkerson, D. R.},
+  title   = {Constructing Maximal Dynamic Flows from Static Flows},
+  journal = {Operations Research},
+  volume  = {6},
+  number  = {3},
+  pages   = {419--433},
+  year    = {1958}
+}
+
+@incollection{skutella2009,
+  author    = {Skutella, Martin},
+  title     = {An Introduction to Network Flows over Time},
+  booktitle = {Research Trends in Combinatorial Optimization},
+  editor    = {Cook, William and Lov{\'a}sz, L{\'a}szl{\'o} and Vygen, Jens},
+  publisher = {Springer},
+  pages     = {451--482},
+  year      = {2009},
+  doi       = {10.1007/978-3-540-76796-1_21}
 }
