@@ -52,21 +52,35 @@ Benchmarks (gravam em `results/raw/`):
 | `metrics/e1_pair_evaluation.json` | E1-pair: agregado sem S9, por família, por fold e S9 à parte | `scripts/16_consolidate_e1.py` |
 | `metrics/e1_global_evaluation.json` | E1-global: mesma estrutura do E1-pair | `scripts/16_consolidate_e1.py` |
 | `metrics/e1_consolidated_report.json` | relatório único com config, folds, tarefas e resumo | `scripts/16_consolidate_e1.py` |
-| `metrics/e6_delta_robustness.json` | acurácia exata e F1 por `Δ`, com 40 grafos (S1/S2/S4/S5), split disjunto e 3 seeds de modelo | `scripts/17_e6_robustness.py` |
+| `metrics/e1_baselines.json` | baselines triviais (all-negative, all-positive, melhor constante) e estrutural (ator conservador + evento exato) por família/tarefa | `scripts/19_e1_baselines.py` |
+| `metrics/e1_s5_control.json` | controle in-distribution do S5 com `order` e `delta` no mesmo `Δ` (14/2/4, 5 seeds) | `scripts/20_e1_s5_control.py` |
+| `metrics/e6_delta_robustness.json` | sensibilidade dos rótulos a `Δ` e ajuste do modelo no mesmo `Δ`, 40 grafos (S1/S2/S4/S5), split disjunto e 3 seeds | `scripts/17_e6_robustness.py` |
 
 E1 usa 120 grafos: S1/S2/S4 com 20 estruturas cada e split 14/3/3; S5 e S9 com
-hold-out 2-fold por mecanismo/lado; S9 fora do agregado. Resultado principal:
-47,9% no E1-pair e 27,4% no E1-global (agregado sem S9, 5 seeds por fold);
-S9 fica em 0,0% nos dois lados. O S5 usa `Δ=∞` em `order` e `Δ=2` em `delta`,
-então o hold-out estrito mistura transferência de mecanismo com mudança de `Δ`;
-ver `plans/04_dados_e_experimentos.md` §4.
+hold-out 2-fold por mecanismo/lado; S9 fora do agregado. Os agregados agora vêm
+em duas formas: ponderada por grafo (47,9% pair, 27,4% global, sem S9) e macro por
+família (74,7% pair, 43,3% global), com ICs de cluster bootstrap sobre grafos de
+teste únicos (S1/S2/S4 têm apenas 3 grafos únicos cada; S5 tem 20). O macro é o
+agregado mais seguro, mas o S5 domina 10 dos 19 grafos de teste não-S9 por run.
+S9-global é uma checagem de teorema (sem IC): o overfit de 40 variantes dá 5,0%
+médio e no máximo 15,0%, nunca 100%, consistente com a prova. S9-pair tem rótulos
+`{actors: ∅, events: {0}}` idênticos nos dois lados, então 0% ali não mede
+separação. O S5 usa `Δ=∞` em `order` e `Δ=2` em `delta`, então o hold-out
+estrito mistura transferência de mecanismo com mudança de `Δ`; ver
+`plans/04_dados_e_experimentos.md` §4 e o controle in-distribution em
+`e1_s5_control.json`.
+
+E6 varia apenas `Δ`: não mede robustez/transferência entre `Δ`. `Δ=0` degenera
+(rótulos de par vazios) e `Δ=5 ≡ Δ=∞` porque a maior espera é 4; o modelo é
+treinado e testado no mesmo `Δ`. Jitter temporal e eventos espúrios/ausentes,
+previstos no plano, não foram executados.
 
 Figuras de E1 (PNG 300 dpi + PDF, geradas só a partir dos JSONs acima):
 
 | Arquivo | Conteúdo |
 |---|---|
-| `figures/e1_accuracy_by_task.*` | acurácia exata por tarefa, com IC 95% |
-| `figures/e1_accuracy_by_family.*` | acurácia por família; S9 em painel separado |
+| `figures/e1_accuracy_by_task.*` | acurácia exata por tarefa, com IC 95% de cluster bootstrap |
+| `figures/e1_accuracy_by_family.*` | acurácia por família com ICs de Wilson; S9 em painel separado, sem barras de erro |
 | `figures/e1_f1_actor_event.*` | F1 de ator e de evento por tarefa |
 | `figures/e1_training_curves.*` | loss e acurácia por época, média ± desvio entre runs (treino/validação de S1/S2/S4) |
 | `figures/e1_s9_counterexample.*` | S9 global por lado e distribuição de desfechos |

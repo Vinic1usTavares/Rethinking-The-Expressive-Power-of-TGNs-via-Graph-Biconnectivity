@@ -1,0 +1,457 @@
+{
+  "experiment": "E1-S5-control",
+  "description": "S5 com ambos os blocos no treino e no teste, split 14/2/4 estratificado por bloco; 5 seeds de modelo.",
+  "split": {
+    "train": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "val": [
+      1,
+      8
+    ],
+    "test": [
+      0,
+      2,
+      13,
+      19
+    ],
+    "test_blocks": [
+      "order",
+      "order",
+      "delta",
+      "delta"
+    ]
+  },
+  "model_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "tasks": {
+    "pair": {
+      "aggregate": {
+        "n": 5,
+        "exact": 1.0,
+        "actor_f1": 1.0,
+        "event_f1": 1.0
+      },
+      "runs": [
+        {
+          "model_seed": 0,
+          "best_epoch": 2000,
+          "epochs_run": 2000,
+          "n": 4,
+          "exact": 1.0,
+          "actor_f1": 1.0,
+          "event_f1": 1.0,
+          "per_graph": [
+            {
+              "index": 0,
+              "block": "order",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            },
+            {
+              "index": 2,
+              "block": "order",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            },
+            {
+              "index": 13,
+              "block": "delta",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            },
+            {
+              "index": 19,
+              "block": "delta",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            }
+          ]
+        },
+        {
+          "model_seed": 1,
+          "best_epoch": 2000,
+          "epochs_run": 2000,
+          "n": 4,
+          "exact": 1.0,
+          "actor_f1": 1.0,
+          "event_f1": 1.0,
+          "per_graph": [
+            {
+              "index": 0,
+              "block": "order",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            },
+            {
+              "index": 2,
+              "block": "order",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            },
+            {
+              "index": 13,
+              "block": "delta",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            },
+            {
+              "index": 19,
+              "block": "delta",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            }
+          ]
+        },
+        {
+          "model_seed": 2,
+          "best_epoch": 2000,
+          "epochs_run": 2000,
+          "n": 4,
+          "exact": 1.0,
+          "actor_f1": 1.0,
+          "event_f1": 1.0,
+          "per_graph": [
+            {
+              "index": 0,
+              "block": "order",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            },
+            {
+              "index": 2,
+              "block": "order",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            },
+            {
+              "index": 13,
+              "block": "delta",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            },
+            {
+              "index": 19,
+              "block": "delta",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            }
+          ]
+        },
+        {
+          "model_seed": 3,
+          "best_epoch": 2000,
+          "epochs_run": 2000,
+          "n": 4,
+          "exact": 1.0,
+          "actor_f1": 1.0,
+          "event_f1": 1.0,
+          "per_graph": [
+            {
+              "index": 0,
+              "block": "order",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            },
+            {
+              "index": 2,
+              "block": "order",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            },
+            {
+              "index": 13,
+              "block": "delta",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            },
+            {
+              "index": 19,
+              "block": "delta",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            }
+          ]
+        },
+        {
+          "model_seed": 4,
+          "best_epoch": 2000,
+          "epochs_run": 2000,
+          "n": 4,
+          "exact": 1.0,
+          "actor_f1": 1.0,
+          "event_f1": 1.0,
+          "per_graph": [
+            {
+              "index": 0,
+              "block": "order",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            },
+            {
+              "index": 2,
+              "block": "order",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            },
+            {
+              "index": 13,
+              "block": "delta",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            },
+            {
+              "index": 19,
+              "block": "delta",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    "global": {
+      "aggregate": {
+        "n": 5,
+        "exact": 0.5,
+        "actor_f1": 1.0,
+        "event_f1": 0.9
+      },
+      "runs": [
+        {
+          "model_seed": 0,
+          "best_epoch": 2000,
+          "epochs_run": 2000,
+          "n": 4,
+          "exact": 0.5,
+          "actor_f1": 1.0,
+          "event_f1": 0.9,
+          "per_graph": [
+            {
+              "index": 0,
+              "block": "order",
+              "exact": false,
+              "actor_f1": 1.0,
+              "event_f1": 0.8
+            },
+            {
+              "index": 2,
+              "block": "order",
+              "exact": false,
+              "actor_f1": 1.0,
+              "event_f1": 0.8
+            },
+            {
+              "index": 13,
+              "block": "delta",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            },
+            {
+              "index": 19,
+              "block": "delta",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            }
+          ]
+        },
+        {
+          "model_seed": 1,
+          "best_epoch": 76,
+          "epochs_run": 326,
+          "n": 4,
+          "exact": 0.5,
+          "actor_f1": 1.0,
+          "event_f1": 0.9,
+          "per_graph": [
+            {
+              "index": 0,
+              "block": "order",
+              "exact": false,
+              "actor_f1": 1.0,
+              "event_f1": 0.8
+            },
+            {
+              "index": 2,
+              "block": "order",
+              "exact": false,
+              "actor_f1": 1.0,
+              "event_f1": 0.8
+            },
+            {
+              "index": 13,
+              "block": "delta",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            },
+            {
+              "index": 19,
+              "block": "delta",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            }
+          ]
+        },
+        {
+          "model_seed": 2,
+          "best_epoch": 51,
+          "epochs_run": 301,
+          "n": 4,
+          "exact": 0.5,
+          "actor_f1": 1.0,
+          "event_f1": 0.9,
+          "per_graph": [
+            {
+              "index": 0,
+              "block": "order",
+              "exact": false,
+              "actor_f1": 1.0,
+              "event_f1": 0.8
+            },
+            {
+              "index": 2,
+              "block": "order",
+              "exact": false,
+              "actor_f1": 1.0,
+              "event_f1": 0.8
+            },
+            {
+              "index": 13,
+              "block": "delta",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            },
+            {
+              "index": 19,
+              "block": "delta",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            }
+          ]
+        },
+        {
+          "model_seed": 3,
+          "best_epoch": 101,
+          "epochs_run": 351,
+          "n": 4,
+          "exact": 0.5,
+          "actor_f1": 1.0,
+          "event_f1": 0.9,
+          "per_graph": [
+            {
+              "index": 0,
+              "block": "order",
+              "exact": false,
+              "actor_f1": 1.0,
+              "event_f1": 0.8
+            },
+            {
+              "index": 2,
+              "block": "order",
+              "exact": false,
+              "actor_f1": 1.0,
+              "event_f1": 0.8
+            },
+            {
+              "index": 13,
+              "block": "delta",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            },
+            {
+              "index": 19,
+              "block": "delta",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            }
+          ]
+        },
+        {
+          "model_seed": 4,
+          "best_epoch": 1801,
+          "epochs_run": 2000,
+          "n": 4,
+          "exact": 0.5,
+          "actor_f1": 1.0,
+          "event_f1": 0.9,
+          "per_graph": [
+            {
+              "index": 0,
+              "block": "order",
+              "exact": false,
+              "actor_f1": 1.0,
+              "event_f1": 0.8
+            },
+            {
+              "index": 2,
+              "block": "order",
+              "exact": false,
+              "actor_f1": 1.0,
+              "event_f1": 0.8
+            },
+            {
+              "index": 13,
+              "block": "delta",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            },
+            {
+              "index": 19,
+              "block": "delta",
+              "exact": true,
+              "actor_f1": 1.0,
+              "event_f1": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

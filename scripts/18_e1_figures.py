@@ -26,8 +26,8 @@ DPI = 300
 
 TASKS = ("pair", "global")
 TASK_LABELS = {
-    "pair": "E1-pair\n(par consultado)",
-    "global": "E1-global\n(cortes existenciais)",
+    "pair": "E1-pair\n(queried pair)",
+    "global": "E1-global\n(existential cuts)",
 }
 COLORS = {"pair": "#2b6cb0", "global": "#c05621"}
 FAMILY_LABELS = {
@@ -68,18 +68,23 @@ def footer(fig: plt.Figure, report: dict, note: str = "") -> None:
     n_seeds = len(config["model_seeds"])
     n_folds = len(config["folds"])
     text = (
-        f"{n_graphs} grafos | {n_seeds} seeds de modelo x {n_folds} folds | "
-        "reproducao: python scripts/18_e1_figures.py"
+        f"{n_graphs} graphs | {n_seeds} model seeds x {n_folds} folds | "
+        "reproduction: python scripts/18_e1_figures.py"
     )
     if note:
         text = f"{note} | {text}"
     fig.text(0.5, 0.005, text, ha="center", va="bottom", fontsize=7, color="0.35")
 
 
+def _interval(stat: dict) -> tuple[float, float]:
+    interval = stat.get("bootstrap_ci95") or stat.get("ci95")
+    return float(interval[0]), float(interval[1])
+
+
 def error_bars(stats: list[dict]) -> np.ndarray:
     means = np.array([s["mean"] for s in stats], dtype=float)
-    lows = np.array([s["ci95"][0] for s in stats], dtype=float)
-    highs = np.array([s["ci95"][1] for s in stats], dtype=float)
+    lows = np.array([_interval(s)[0] for s in stats], dtype=float)
+    highs = np.array([_interval(s)[1] for s in stats], dtype=float)
     return np.vstack([means - lows, highs - means])
 
 
@@ -89,7 +94,7 @@ def annotate_bars(ax, bars, stats: list[dict], fmt: str = "{:.1f}%") -> None:
         if value is None:
             continue
         text = fmt.format(100.0 * value) if fmt.endswith("%") else fmt.format(value)
-        top = max(bar.get_height(), stat_["ci95"][1])
+        top = max(bar.get_height(), _interval(stat_)[1])
         ax.text(
             bar.get_x() + bar.get_width() / 2.0,
             top + 0.015,
@@ -133,9 +138,13 @@ def figure_accuracy_by_task(report: dict, tasks: dict) -> None:
     )
     annotate_bars(ax, bars, stats)
     ax.set_xticks(x, [TASK_LABELS[t] for t in TASKS])
-    style_axis(ax, "Acuracia exata graph-level", "E1: acuracia exata por tarefa (sem S9)")
+    style_axis(ax, "Exact graph-level accuracy", "E1: exact accuracy by task (without S9)")
     fig.tight_layout(rect=(0, 0.08, 1, 1))
-    footer(fig, report, note="agregado exclui S9; barras de erro = IC 95% entre runs")
+    footer(
+        fig,
+        report,
+        note="graph-weighted aggregate, without S9; bars = graph bootstrap",
+    )
     save(fig, "e1_accuracy_by_task")
 
 
@@ -174,14 +183,14 @@ def figure_accuracy_by_family(report: dict, tasks: dict) -> None:
     ax_left.set_xticks(x, [FAMILY_LABELS[f] for f in families])
     style_axis(
         ax_left,
-        "Acuracia exata graph-level",
-        "S1, S2, S4 e S5: acuracia por familia",
+        "Exact graph-level accuracy",
+        "S1, S2, S4 and S5: accuracy by family",
     )
     ax_left.set_ylim(0.0, 1.28)
     ax_left.legend(frameon=False, fontsize=8, loc="upper left")
 
     sides = ["triangles", "cycle"]
-    side_labels = ["triangulos", "ciclo"]
+    side_labels = ["triangles", "cycle"]
     x_s9 = np.arange(len(sides))
     for offset, task in zip((-width / 2.0, width / 2.0), TASKS):
         stats = [tasks[task]["s9_by_side"][side]["exact"] for side in sides]
@@ -194,28 +203,23 @@ def figure_accuracy_by_family(report: dict, tasks: dict) -> None:
             linewidth=0.5,
             hatch="//",
         )
-        ax_right.errorbar(
-            x_s9 + offset,
-            [s["mean"] for s in stats],
-            yerr=error_bars(stats),
-            fmt="none",
-            ecolor="black",
-            elinewidth=0.9,
-            capsize=3,
-        )
         annotate_bars(ax_right, bars, stats, fmt="{:.0f}%")
     ax_right.set_xticks(x_s9, side_labels)
-    style_axis(ax_right, "", "S9 (fora do agregado)")
+    style_axis(ax_right, "", "S9 (outside the aggregate)")
     ax_right.set_ylim(0.0, 1.10)
 
     fig.tight_layout(rect=(0, 0.04, 1, 1))
-    footer(fig, report, note="S9 destacado; barras de erro = IC 95% entre runs")
+    footer(
+        fig,
+        report,
+        note="S9 is a theorem check, no CI; other bars = graph bootstrap",
+    )
     save(fig, "e1_accuracy_by_family")
 
 
 def figure_f1_actor_event(report: dict, tasks: dict) -> None:
     metrics = ("actor_f1", "event_f1")
-    metric_labels = ("Ator", "Evento")
+    metric_labels = ("Actor", "Event")
     metric_colors = ("#2f855a", "#805ad5")
     x = np.arange(len(TASKS))
     width = 0.36
@@ -245,11 +249,15 @@ def figure_f1_actor_event(report: dict, tasks: dict) -> None:
         )
         annotate_bars(ax, bars, stats, fmt="{:.3f}")
     ax.set_xticks(x, [TASK_LABELS[t] for t in TASKS])
-    style_axis(ax, "F1", "E1: F1 de ator e de evento (sem S9)")
+    style_axis(ax, "F1", "E1: actor and event F1 (without S9)")
     ax.set_ylim(0.0, 1.18)
     ax.legend(frameon=False, fontsize=8, loc="upper left")
     fig.tight_layout(rect=(0, 0.08, 1, 1))
-    footer(fig, report, note="agregado exclui S9; barras de erro = IC 95% entre runs")
+    footer(
+        fig,
+        report,
+        note="graph-weighted aggregate, without S9; bars = graph bootstrap",
+    )
     save(fig, "e1_f1_actor_event")
 
 
@@ -277,8 +285,8 @@ def _curve(task_runs: list[dict], metric: str) -> tuple[np.ndarray, np.ndarray, 
 def figure_training_curves(report: dict, runs: list[dict]) -> None:
     fig, axes = plt.subplots(2, 2, figsize=(9.0, 6.4), sharex="col")
     panels = (
-        ("train_loss", "Treino", "#2b6cb0"),
-        ("val_loss", "Validacao", "#c05621"),
+        ("train_loss", "Train", "#2b6cb0"),
+        ("val_loss", "Validation", "#c05621"),
     )
     for column, task in enumerate(TASKS):
         task_runs = [run for run in runs if run["task"] == task]
@@ -293,24 +301,24 @@ def figure_training_curves(report: dict, runs: list[dict]) -> None:
                 ax.set_ylabel("Loss (BCE)")
                 ax.legend(frameon=False, fontsize=8)
             else:
-                ax.set_ylabel("Acuracia exata")
-                ax.set_xlabel("Epoca")
+                ax.set_ylabel("Exact accuracy")
+                ax.set_xlabel("Epoch")
                 ax.set_ylim(0.0, 1.05)
             ax.grid(alpha=0.25, linewidth=0.7)
             ax.set_axisbelow(True)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
-    footer(fig, report, note="media ± desvio entre runs; avaliacao a cada 25 epocas")
+    footer(fig, report, note="mean ± standard deviation across runs; evaluation every 25 epochs")
     save(fig, "e1_training_curves")
 
 
 def figure_s9_counterexample(report: dict, tasks: dict, runs: list[dict]) -> None:
     sides = ["triangles", "cycle"]
-    side_labels = ["triangulos", "ciclo"]
+    side_labels = ["triangles", "cycle"]
     task = "global"
     x = np.arange(len(sides))
     stats = [tasks[task]["s9_by_side"][side]["exact"] for side in sides]
 
-    counts = {side: {"correto": 0, "incorreto": 0} for side in sides}
+    counts = {side: {"correct": 0, "incorrect": 0} for side in sides}
     for run in runs:
         if run["task"] != task:
             continue
@@ -318,7 +326,7 @@ def figure_s9_counterexample(report: dict, tasks: dict, runs: list[dict]) -> Non
         for graph in run["test"]["per_graph"]:
             if graph["family"] != "S9":
                 continue
-            counts[side]["correto" if graph["exact"] else "incorreto"] += 1
+            counts[side]["correct" if graph["exact"] else "incorrect"] += 1
 
     fig, (ax_left, ax_right) = plt.subplots(
         1, 2, figsize=(8.8, 4.2), gridspec_kw={"width_ratios": [1.0, 1.35]}
@@ -332,22 +340,17 @@ def figure_s9_counterexample(report: dict, tasks: dict, runs: list[dict]) -> Non
         edgecolor="black",
         linewidth=0.6,
     )
-    ax_left.errorbar(
-        x,
-        [s["mean"] for s in stats],
-        yerr=error_bars(stats),
-        fmt="none",
-        ecolor="black",
-        elinewidth=1.0,
-        capsize=5,
-    )
     annotate_bars(ax_left, bars, stats, fmt="{:.1f}%")
     ax_left.set_xticks(x, side_labels)
-    style_axis(ax_left, "Acuracia exata graph-level", "S9 global: acuracia por lado")
+    style_axis(
+        ax_left,
+        "Exact graph-level accuracy",
+        "S9 global: prediction of the theorem",
+    )
 
-    correct = [counts[side]["correto"] for side in sides]
-    incorrect = [counts[side]["incorreto"] for side in sides]
-    ax_right.barh(x, correct, color="#2f855a", edgecolor="black", linewidth=0.5, label="correto")
+    correct = [counts[side]["correct"] for side in sides]
+    incorrect = [counts[side]["incorrect"] for side in sides]
+    ax_right.barh(x, correct, color="#2f855a", edgecolor="black", linewidth=0.5, label="correct")
     ax_right.barh(
         x,
         incorrect,
@@ -355,27 +358,31 @@ def figure_s9_counterexample(report: dict, tasks: dict, runs: list[dict]) -> Non
         color="#cbd5e0",
         edgecolor="black",
         linewidth=0.5,
-        label="incorreto",
+        label="incorrect",
     )
     for index, side in enumerate(sides):
         total = correct[index] + incorrect[index]
         ax_right.text(
             total + 1.5,
             index,
-            f"{correct[index]}/{total} corretos",
+            f"{correct[index]}/{total} correct",
             va="center",
             fontsize=8,
         )
     ax_right.set_yticks(x, side_labels)
-    ax_right.set_xlabel("Desfecho por grafo (contagem entre runs)")
+    ax_right.set_xlabel("Outcome per graph (count across runs)")
     ax_right.set_xlim(0, max(correct[i] + incorrect[i] for i in range(len(sides))) * 1.35)
-    ax_right.set_title("Distribuicao de desfechos no teste", fontsize=10)
+    ax_right.set_title("Distribution of test outcomes", fontsize=10)
     ax_right.legend(frameon=False, fontsize=8, loc="lower right")
     ax_right.grid(axis="x", alpha=0.25, linewidth=0.7)
     ax_right.set_axisbelow(True)
 
     fig.tight_layout(rect=(0, 0.05, 1, 1))
-    footer(fig, report, note="S9 fora do agregado; tarefa global")
+    footer(
+        fig,
+        report,
+        note="S9 outside the aggregate; global task; no CI (theorem check)",
+    )
     save(fig, "e1_s9_counterexample")
 
 
@@ -393,7 +400,7 @@ def main() -> None:
     figure_training_curves(report, runs)
     figure_s9_counterexample(report, tasks, runs)
 
-    print(f"figuras salvas em {FIGURES}")
+    print(f"figures saved to {FIGURES}")
 
 
 if __name__ == "__main__":

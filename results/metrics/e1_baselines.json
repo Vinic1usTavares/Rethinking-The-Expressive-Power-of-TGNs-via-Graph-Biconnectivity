@@ -1,0 +1,168 @@
+{
+  "experiment": "E1-baselines",
+  "description": "Baselines triviais (tudo negativo, tudo positivo, melhor constante) e baseline estrutural (ator conservador + evento exato) nos mesmos grafos de teste do E1.",
+  "families": [
+    "S1",
+    "S2",
+    "S4",
+    "S5",
+    "S9"
+  ],
+  "split_seed": 42,
+  "tasks": {
+    "pair": {
+      "S1": {
+        "n_unique": 3,
+        "n_test_per_run": 3,
+        "all_negative": 0.0,
+        "all_positive": 0.0,
+        "best_constant": 0.0,
+        "best_constant_name": "a0e0",
+        "conservative": null,
+        "constants": {
+          "a0e0": 0.0,
+          "a0e1": 0.0,
+          "a1e0": 0.0,
+          "a1e1": 0.0
+        }
+      },
+      "S2": {
+        "n_unique": 3,
+        "n_test_per_run": 3,
+        "all_negative": 1.0,
+        "all_positive": 0.0,
+        "best_constant": 1.0,
+        "best_constant_name": "a0e0",
+        "conservative": null,
+        "constants": {
+          "a0e0": 1.0,
+          "a0e1": 0.0,
+          "a1e0": 0.0,
+          "a1e1": 0.0
+        }
+      },
+      "S4": {
+        "n_unique": 3,
+        "n_test_per_run": 3,
+        "all_negative": 0.0,
+        "all_positive": 1.0,
+        "best_constant": 1.0,
+        "best_constant_name": "a1e1",
+        "conservative": null,
+        "constants": {
+          "a0e0": 0.0,
+          "a0e1": 0.0,
+          "a1e0": 0.0,
+          "a1e1": 1.0
+        }
+      },
+      "S5": {
+        "n_unique": 20,
+        "n_test_per_run": 10,
+        "all_negative": 0.0,
+        "all_positive": 0.0,
+        "best_constant": 0.0,
+        "best_constant_name": "a0e0",
+        "conservative": null,
+        "constants": {
+          "a0e0": 0.0,
+          "a0e1": 0.0,
+          "a1e0": 0.0,
+          "a1e1": 0.0
+        }
+      },
+      "S9": {
+        "n_unique": 40,
+        "n_test_per_run": 20,
+        "all_negative": 0.0,
+        "all_positive": 0.0,
+        "best_constant": 0.0,
+        "best_constant_name": "a0e0",
+        "conservative": null,
+        "constants": {
+          "a0e0": 0.0,
+          "a0e1": 0.0,
+          "a1e0": 0.0,
+          "a1e1": 0.0
+        }
+      }
+    },
+    "global": {
+      "S1": {
+        "n_unique": 3,
+        "n_test_per_run": 3,
+        "all_negative": 0.0,
+        "all_positive": 0.0,
+        "best_constant": 0.0,
+        "best_constant_name": "a0e0",
+        "conservative": 0.0,
+        "constants": {
+          "a0e0": 0.0,
+          "a0e1": 0.0,
+          "a1e0": 0.0,
+          "a1e1": 0.0
+        }
+      },
+      "S2": {
+        "n_unique": 3,
+        "n_test_per_run": 3,
+        "all_negative": 0.0,
+        "all_positive": 0.0,
+        "best_constant": 0.0,
+        "best_constant_name": "a0e0",
+        "conservative": 1.0,
+        "constants": {
+          "a0e0": 0.0,
+          "a0e1": 0.0,
+          "a1e0": 0.0,
+          "a1e1": 0.0
+        }
+      },
+      "S4": {
+        "n_unique": 3,
+        "n_test_per_run": 3,
+        "all_negative": 0.0,
+        "all_positive": 0.0,
+        "best_constant": 0.0,
+        "best_constant_name": "a0e0",
+        "conservative": 1.0,
+        "constants": {
+          "a0e0": 0.0,
+          "a0e1": 0.0,
+          "a1e0": 0.0,
+          "a1e1": 0.0
+        }
+      },
+      "S5": {
+        "n_unique": 20,
+        "n_test_per_run": 10,
+        "all_negative": 0.0,
+        "all_positive": 0.0,
+        "best_constant": 0.0,
+        "best_constant_name": "a0e0",
+        "conservative": 1.0,
+        "constants": {
+          "a0e0": 0.0,
+          "a0e1": 0.0,
+          "a1e0": 0.0,
+          "a1e1": 0.0
+        }
+      },
+      "S9": {
+        "n_unique": 40,
+        "n_test_per_run": 20,
+        "all_negative": 0.0,
+        "all_positive": 0.5,
+        "best_constant": 0.5,
+        "best_constant_name": "a1e1",
+        "conservative": 0.5,
+        "constants": {
+          "a0e0": 0.0,
+          "a0e1": 0.0,
+          "a1e0": 0.0,
+          "a1e1": 0.5
+        }
+      }
+    }
+  }
+}

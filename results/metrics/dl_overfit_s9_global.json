@@ -1,9 +1,42 @@
 {
   "family": "S9",
   "task": "global",
-  "num_graphs": 10,
-  "exact_accuracy": 0.0,
-  "f1_actor": 0.4,
-  "f1_event": 0.9,
-  "final_loss": 0.9242332577705383
+  "num_graphs": 40,
+  "model_seeds": [
+    0,
+    1,
+    2
+  ],
+  "exact_accuracy_mean": 0.049999999999999996,
+  "exact_accuracy_max": 0.15,
+  "exact_accuracy_std": 0.08660254037844387,
+  "f1_actor_mean": 0.49876398646890463,
+  "f1_event_mean": 0.884839357429719,
+  "final_loss_mean": 0.9246317744255066,
+  "runs": [
+    {
+      "model_seed": 0,
+      "epochs_run": 1101,
+      "exact_accuracy": 0.0,
+      "f1_actor": 0.5081967213114755,
+      "f1_event": 0.9,
+      "final_loss": 0.9244698882102966
+    },
+    {
+      "model_seed": 1,
+      "epochs_run": 801,
+      "exact_accuracy": 0.15,
+      "f1_actor": 0.5238095238095238,
+      "f1_event": 0.8750000000000001,
+      "final_loss": 0.9251874685287476
+    },
+    {
+      "model_seed": 2,
+      "epochs_run": 801,
+      "exact_accuracy": 0.0,
+      "f1_actor": 0.4642857142857143,
+      "f1_event": 0.8795180722891566,
+      "final_loss": 0.9242379665374756
+    }
+  ]
 }
