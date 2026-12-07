@@ -850,12 +850,12 @@ the implementation does not claim a collision for the pair-relative task.
 \node[v] (u2) at (2.7,0) {$u_2$};
 \node[v] (v2) at (4.2,0) {$v_2$};
 \node[v] (w2) at (3.45,1.3) {$w_2$};
-\draw[->] (u1) -- node[lab,below] {3} (v1);
-\draw[->] (u1) -- node[lab,left] {2} (w1);
-\draw[->] (v1) -- node[lab,right] {1} (w1);
-\draw[->] (u2) -- node[lab,below] {3} (v2);
-\draw[->] (u2) -- node[lab,left] {2} (w2);
-\draw[->] (v2) -- node[lab,right] {1} (w2);
+\draw[<->] (u1) -- node[lab,below] {3} (v1);
+\draw[<->] (u1) -- node[lab,left] {2} (w1);
+\draw[<->] (v1) -- node[lab,right] {1} (w1);
+\draw[<->] (u2) -- node[lab,below] {3} (v2);
+\draw[<->] (u2) -- node[lab,left] {2} (w2);
+\draw[<->] (v2) -- node[lab,right] {1} (w2);
 \node[font=\tiny] at (0.75,-0.55) {triangle 1};
 \node[font=\tiny] at (3.45,-0.55) {triangle 2};
 \end{tikzpicture}
@@ -876,12 +876,12 @@ the implementation does not claim a collision for the pair-relative task.
 \node[v] (u2) at (1.5,2.6) {$u_2'$};
 \node[v] (w2) at (0,2.6) {$w_2'$};
 \node[v] (v2) at (-0.75,1.3) {$v_2'$};
-\draw[->] (u1) -- node[lab,below] {2} (w1);
-\draw[->] (w1) -- node[lab,right] {1} (v1);
-\draw[->] (v1) -- node[lab,right] {3} (u2);
-\draw[->] (u2) -- node[lab,above] {2} (w2);
-\draw[->] (w2) -- node[lab,left] {1} (v2);
-\draw[->] (v2) -- node[lab,left] {3} (u1);
+\draw[<->] (u1) -- node[lab,below] {2} (w1);
+\draw[<->] (w1) -- node[lab,right] {1} (v1);
+\draw[<->] (v1) -- node[lab,right] {3} (u2);
+\draw[<->] (u2) -- node[lab,above] {2} (w2);
+\draw[<->] (w2) -- node[lab,left] {1} (v2);
+\draw[<->] (v2) -- node[lab,left] {3} (u1);
 \end{tikzpicture}
 \caption*{(b) One temporal 6-cycle.}
 \end{minipage}
